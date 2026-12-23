@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -154,13 +153,6 @@
     .phase-toggle.on { background: var(--accent); }
     .phase-toggle.on::after { transform: translateX(12px); background: #09090B; }
 
-    .logo-stage-inner { will-change: transform, opacity, filter, clip-path; transform-origin: center center; }
-    .logo-stage-inner svg { width: 100%; height: 100%; overflow: visible; display: block; }
-    .sheen-overlay {
-      background: linear-gradient(110deg, transparent 28%, rgba(255,255,255,0.8) 48%, rgba(255,255,255,0.12) 56%, transparent 72%);
-      mix-blend-mode: overlay;
-      pointer-events: none;
-    }
     .safe-area-box {
       border: 1px dashed rgba(255,255,255,0.22);
       box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25);
@@ -249,30 +241,30 @@
 
   <main class="flex-1 flex min-h-0 overflow-hidden">
 
-    <aside id="panelAnimate" class="mobile-hidden lg:flex flex-col w-full lg:w-[320px] shrink-0 border-r panel-bg min-h-0">
+    <aside id="panelAnimate" class="mobile-hidden lg:flex flex-col w-full lg:w-[324px] shrink-0 border-r panel-bg min-h-0">
       <div class="px-3 pt-3 pb-2.5 border-b border-hairline space-y-2.5">
         <div class="grid grid-cols-3 gap-1 p-1 rounded-xl surface-bg border border-hairline">
           <button data-cat="in" class="cat-tab-btn py-1.5 px-1.5 rounded-lg text-[11px] font-medium transition bg-[var(--bg-panel)] text-[var(--text-primary)] shadow-sm flex items-center justify-center gap-1">
             <span id="dotIn" class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
             <span>Build In</span>
-            <span class="text-[9.5px] tabular opacity-60">150</span>
+            <span class="text-[9.5px] tabular opacity-60">45</span>
           </button>
           <button data-cat="inplace" class="cat-tab-btn py-1.5 px-1.5 rounded-lg text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition flex items-center justify-center gap-1">
             <span id="dotInplace" class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
             <span>In Place</span>
-            <span class="text-[9.5px] tabular opacity-60">120</span>
+            <span class="text-[9.5px] tabular opacity-60">35</span>
           </button>
           <button data-cat="out" class="cat-tab-btn py-1.5 px-1.5 rounded-lg text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition flex items-center justify-center gap-1">
             <span id="dotOut" class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
             <span>Build Out</span>
-            <span class="text-[9.5px] tabular opacity-60">150</span>
+            <span class="text-[9.5px] tabular opacity-60">40</span>
           </button>
         </div>
 
         <div class="flex items-center gap-1.5">
           <div class="relative flex-1">
             <i class="ph ph-magnifying-glass text-[13px] text-mut absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="presetSearch" type="text" placeholder="Search 420 animations (/)" class="w-full surface-bg border border-hairline rounded-lg pl-7 pr-6 py-1.5 text-[11.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] transition" />
+            <input id="presetSearch" type="text" placeholder="Search 120 animations (/)" class="w-full surface-bg border border-hairline rounded-lg pl-7 pr-6 py-1.5 text-[11.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] transition" />
             <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-mut hover:text-[var(--text-primary)]">
               <i class="ph ph-x text-[11px]"></i>
             </button>
@@ -287,22 +279,27 @@
 
         <div id="filterPills" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
           <button data-tag="All" class="filter-pill active shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">All</button>
-          <button data-tag="Vector Draw" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Vector Draw</button>
-          <button data-tag="Path Assembly" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Path Assembly</button>
-          <button data-tag="Clip & Wipe" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Clip & Wipe</button>
+          <button data-tag="Vector" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Vector</button>
+          <button data-tag="Clip & Mask" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Clip & Mask</button>
+          <button data-tag="Slices & Grid" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Slices & Grid</button>
           <button data-tag="Optical" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Optical</button>
-          <button data-tag="3D Depth" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">3D Depth</button>
+          <button data-tag="3D Tilt" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">3D Tilt</button>
           <button data-tag="Kinetic" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Kinetic</button>
-          <button data-tag="Glitch & Tech" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Glitch & Tech</button>
-          <button data-tag="Organic" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Organic</button>
-          <button data-tag="Minimal" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Minimal</button>
+          <button data-tag="Glitch & Wave" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Glitch & Wave</button>
         </div>
 
-        <div class="flex items-center justify-between px-0.5">
-          <span id="catCountLabel" class="text-[10.5px] text-mut tabular">150 of 150 presets</span>
-          <button id="btnRandomize" class="text-[10.5px] text-sec hover:text-[var(--accent)] flex items-center gap-1 transition">
-            <i class="ph ph-shuffle text-[12px]"></i> Randomize
-          </button>
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <span id="catCountLabel" class="text-[10.5px] text-mut tabular">45 of 45 presets</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btnAuditAll" title="Run deterministic audit across all 120 presets" class="px-2 py-0.5 rounded-full surface-bg border border-hairline surface-hover text-[10px] font-semibold text-sec hover:text-[var(--text-primary)] flex items-center gap-1 transition tabular">
+              <i class="ph ph-shield-check text-[11px]"></i>
+              <span id="auditBadgeText">Audit</span>
+            </button>
+            <button id="btnRandomize" class="text-[10.5px] text-sec hover:text-[var(--accent)] flex items-center gap-1 transition">
+              <i class="ph ph-shuffle text-[12px]"></i>
+              <span>Random</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -313,6 +310,8 @@
     <section id="panelPreview" class="flex-1 flex flex-col min-w-0 min-h-0 bg-[#050507]">
       <div id="stageViewport" class="flex-1 min-h-0 p-4 sm:p-8 flex items-center justify-center overflow-hidden relative">
         <div id="stageFrame" class="relative rounded-2xl overflow-hidden shadow-2xl border border-hairline flex items-center justify-center transition-[width,height] duration-150" style="background-color: #09090B;">
+          <canvas id="stageCanvas" class="w-full h-full block"></canvas>
+
           <div id="safeAreaOverlay" class="hidden pointer-events-none absolute inset-[8%] rounded-lg safe-area-box z-20">
             <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-white/15"></div>
             <div class="absolute top-1/2 left-0 right-0 h-[1px] bg-white/15"></div>
@@ -320,20 +319,13 @@
           <div id="snapGuideV" class="hidden pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] bg-[var(--accent)] z-30"></div>
           <div id="snapGuideH" class="hidden pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] bg-[var(--accent)] z-30"></div>
 
-          <div id="emptyStageDrop" class="z-20 flex flex-col items-center justify-center gap-3 p-8 rounded-2xl border border-dashed border-[var(--border-strong)] bg-black/50 backdrop-blur-sm cursor-pointer hover:border-[var(--accent)] transition max-w-[300px]">
+          <div id="emptyStageDrop" class="absolute z-20 flex flex-col items-center justify-center gap-3 p-8 rounded-2xl border border-dashed border-[var(--border-strong)] bg-black/55 backdrop-blur-sm cursor-pointer hover:border-[var(--accent)] transition max-w-[300px]">
             <div class="w-12 h-12 rounded-xl surface-bg border border-hairline flex items-center justify-center">
               <i class="ph ph-upload-simple text-[22px] text-[var(--accent)]"></i>
             </div>
             <div class="text-center">
               <p class="text-[13.5px] font-semibold">Drop your logo here</p>
               <p class="text-[11.5px] text-mut mt-1">SVG, PNG, JPG, or WebP</p>
-            </div>
-          </div>
-
-          <div id="logoAnchor" class="hidden absolute z-10 cursor-grab active:cursor-grabbing flex items-center justify-center" style="left: 50%; top: 50%; transform: translate(-50%, -50%);">
-            <div id="logoStageInner" class="logo-stage-inner relative flex items-center justify-center overflow-visible">
-              <div id="logoContent" class="w-full h-full flex items-center justify-center"></div>
-              <div id="sheenLayer" class="sheen-overlay absolute inset-0 opacity-0 rounded-xl"></div>
             </div>
           </div>
 
@@ -405,7 +397,7 @@
           </div>
 
           <div class="tabular text-[12px] text-sec shrink-0 flex items-center gap-2">
-            <span id="timeReadout" class="text-[var(--text-primary)] font-medium">00:00.00 / 00:04.20</span>
+            <span id="timeReadout" class="text-[var(--text-primary)] font-medium">00:00.00 / 00:04.90</span>
             <span id="frameCounter" class="hidden sm:inline text-[10.5px] text-mut px-1.5 py-0.5 rounded surface-bg border border-hairline">F000</span>
           </div>
         </div>
@@ -465,26 +457,6 @@
         <hr class="border-hairline" />
 
         <div class="space-y-3">
-          <h2 class="text-[10px] font-semibold uppercase tracking-[0.08em] text-mut">Vector Stagger</h2>
-          <div>
-            <div class="flex items-center justify-between mb-1"><span class="text-[12px] text-sec">Stagger Spread</span><span id="valStagger" class="text-[11px] tabular text-mut">40%</span></div>
-            <input id="sliderStagger" type="range" min="0" max="100" step="5" value="40" class="studio-slider" />
-          </div>
-          <div>
-            <label class="block text-[12px] text-sec mb-1.5">Stagger Order</label>
-            <select id="staggerOrderSelect" class="w-full surface-bg border border-hairline rounded-lg px-2.5 py-2 text-[12px] outline-none cursor-pointer">
-              <option value="start" selected>Sequential</option>
-              <option value="end">Reverse</option>
-              <option value="center">Center-Out</option>
-              <option value="edges">Edges-In</option>
-              <option value="random">Random</option>
-            </select>
-          </div>
-        </div>
-
-        <hr class="border-hairline" />
-
-        <div class="space-y-3">
           <h2 class="text-[10px] font-semibold uppercase tracking-[0.08em] text-mut">Easing Curve</h2>
           <select id="easingSelect" class="w-full surface-bg border border-hairline rounded-lg px-2.5 py-2 text-[12px] outline-none cursor-pointer">
             <option value="apple" data-cp="0.22,1,0.36,1" selected>Apple Smooth</option>
@@ -531,8 +503,8 @@
             <input id="sliderPosY" type="range" min="0" max="100" step="1" value="50" class="studio-slider" />
           </div>
           <div>
-            <div class="flex items-center justify-between mb-1"><span class="text-[12px] text-sec">Scale</span><span id="valScale" class="text-[11px] tabular text-mut">45%</span></div>
-            <input id="sliderScale" type="range" min="10" max="250" step="1" value="45" class="studio-slider" />
+            <div class="flex items-center justify-between mb-1"><span class="text-[12px] text-sec">Scale</span><span id="valScale" class="text-[11px] tabular text-mut">48%</span></div>
+            <input id="sliderScale" type="range" min="10" max="200" step="1" value="48" class="studio-slider" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-1"><span class="text-[12px] text-sec">Rotation</span><span id="valRotation" class="text-[11px] tabular text-mut">0°</span></div>
@@ -557,10 +529,6 @@
               </label>
               <button id="toggleTint" class="phase-toggle"></button>
             </div>
-          </div>
-          <div id="tintIntensityWrap" class="opacity-40">
-            <div class="flex items-center justify-between mb-1"><span class="text-[11.5px] text-sec">Tint Intensity</span><span id="valTintIntensity" class="text-[11px] tabular text-mut">100%</span></div>
-            <input id="sliderTintIntensity" type="range" min="10" max="100" step="5" value="100" class="studio-slider" />
           </div>
 
           <div class="flex items-center justify-between pt-1">
@@ -615,7 +583,7 @@
             <button data-format="webm" class="fmt-card p-2.5 rounded-xl surface-bg border border-[var(--accent)] text-left transition">
               <i class="ph ph-film-strip text-[17px] text-[var(--accent)]"></i>
               <p class="text-[12px] font-semibold mt-1.5">Video</p>
-              <p class="text-[10px] text-mut">.webm (VP9/VP8)</p>
+              <p class="text-[10px] text-mut">.webm / .mp4</p>
             </button>
             <button data-format="gif" class="fmt-card p-2.5 rounded-xl surface-bg border border-hairline text-left transition">
               <i class="ph ph-gif text-[17px] text-sec"></i>
@@ -706,216 +674,173 @@
 
   <script>
     const CAT_ICONS = {
-      'Vector Draw': 'ph-pen-nib',
-      'Path Assembly': 'ph-squares-four',
-      'Clip & Wipe': 'ph-scissors',
+      'Vector': 'ph-pen-nib',
+      'Clip & Mask': 'ph-scissors',
+      'Slices & Grid': 'ph-squares-four',
       'Optical': 'ph-aperture',
-      '3D Depth': 'ph-cube',
+      '3D Tilt': 'ph-cube',
       'Kinetic': 'ph-lightning',
-      'Glitch & Tech': 'ph-cpu',
-      'Organic': 'ph-wind',
-      'Minimal': 'ph-sparkle'
+      'Glitch & Wave': 'ph-wave-sine'
     };
 
-    const IN_SPECS = [
-      ['Precision Stroke Draw', 'Vector Draw', true, 'draw', { dir: 1, mode: 'seq' }],
-      ['Simultaneous Outline', 'Vector Draw', true, 'draw', { dir: 1, mode: 'sync' }],
-      ['Center-Out Symmetry Draw', 'Vector Draw', true, 'draw', { dir: 1, mode: 'center' }],
-      ['Reverse Perimeter Trace', 'Vector Draw', true, 'draw', { dir: -1, mode: 'end' }],
-      ['Calligraphy Weight Ramp', 'Vector Draw', true, 'draw', { dir: 1, mode: 'weight' }],
-      ['Dashed Blueprint March', 'Vector Draw', true, 'draw', { dir: 1, mode: 'dash' }],
-      ['Outline-to-Fill Crossfade', 'Vector Draw', true, 'draw', { dir: 1, mode: 'fillfade' }],
-      ['Double-Pass Ink Trace', 'Vector Draw', true, 'draw', { dir: -1, mode: 'double' }],
-      ['Neon Laser Draw', 'Vector Draw', true, 'draw', { dir: 1, mode: 'glow' }],
-      ['Dotted Stitch Reveal', 'Vector Draw', true, 'draw', { dir: 1, mode: 'dot' }],
-      ['Wireframe Sketch Build', 'Vector Draw', true, 'draw', { dir: 1, mode: 'wire' }],
-      ['Architectural CAD Draft', 'Vector Draw', true, 'draw', { dir: -1, mode: 'cad' }],
-      ['Ink Bleed Expansion', 'Vector Draw', true, 'draw', { dir: 1, mode: 'bleed' }],
-      ['Split-Hemisphere Draw', 'Vector Draw', true, 'draw', { dir: 1, mode: 'hemi' }],
-      ['Alternating Polarity Draw', 'Vector Draw', true, 'draw', { dir: 1, mode: 'alt' }],
-      ['Micro-Segment Weave', 'Vector Draw', true, 'draw', { dir: -1, mode: 'micro' }],
-      ['Compass Arc Draw', 'Vector Draw', true, 'draw', { dir: 1, mode: 'arc' }],
-      ['Spiral Length-Sorted Draw', 'Vector Draw', true, 'draw', { dir: 1, mode: 'spiral' }],
-      ['Radial Explosion Assemble', 'Path Assembly', true, 'assemble', { mode: 'radial', dist: 140 }],
-      ['Implosion Magnetic Snap', 'Path Assembly', true, 'assemble', { mode: 'implode', dist: 110 }],
-      ['Gravity Rain Drop', 'Path Assembly', true, 'assemble', { mode: 'drop', y: -150 }],
-      ['Anti-Gravity Rise', 'Path Assembly', true, 'assemble', { mode: 'rise', y: 150 }],
-      ['Horizontal Cascade Left', 'Path Assembly', true, 'assemble', { mode: 'slide', x: -160 }],
-      ['Horizontal Cascade Right', 'Path Assembly', true, 'assemble', { mode: 'slide', x: 160 }],
-      ['Diagonal Sheet Glide', 'Path Assembly', true, 'assemble', { mode: 'diag', x: -120, y: -120 }],
-      ['Spiral Vortex Convergence', 'Path Assembly', true, 'assemble', { mode: 'vortex', rot: 220 }],
-      ['Origami Hinge Unfold', 'Path Assembly', true, 'assemble', { mode: 'hinge', rx: -95 }],
-      ['Shutter Slat Assembly', 'Path Assembly', true, 'assemble', { mode: 'slat', sx: 0 }],
-      ['Mosaic Tile Flip', 'Path Assembly', true, 'assemble', { mode: 'tile', ry: 110 }],
-      ['Orbital Dock-In', 'Path Assembly', true, 'assemble', { mode: 'orbit', rot: -180 }],
-      ['Spring Scatter Converge', 'Path Assembly', true, 'assemble', { mode: 'scatter', dist: 170 }],
-      ['Typewriter Path Pop', 'Path Assembly', true, 'assemble', { mode: 'pop', s: 0.05 }],
-      ['Domino Wave Cascade', 'Path Assembly', true, 'assemble', { mode: 'domino', rot: 45 }],
-      ['Concentric Ring Lock', 'Path Assembly', true, 'assemble', { mode: 'ring', s: 1.7 }],
-      ['Zipper Interleave Snap', 'Path Assembly', true, 'assemble', { mode: 'zipper', x: 110 }],
-      ['Accordion Expand', 'Path Assembly', true, 'assemble', { mode: 'accordion', sy: 0 }],
-      ['Depth-Sorted Z-Zoom', 'Path Assembly', true, 'assemble', { mode: 'zzoom', s: 2.1 }],
-      ['Prism Fan-Out', 'Path Assembly', true, 'assemble', { mode: 'fan', rot: -65 }],
-      ['Circular Iris Open', 'Clip & Wipe', false, 'clip', { from: 'circle(0% at 50% 50%)', to: 'circle(85% at 50% 50%)' }],
-      ['Diamond Aperture Open', 'Clip & Wipe', false, 'clip', { from: 'polygon(50% 50%,50% 50%,50% 50%,50% 50%)', to: 'polygon(50% -35%,135% 50%,50% 135%,-35% 50%)' }],
-      ['Horizontal Razor Slit', 'Clip & Wipe', false, 'clip', { from: 'inset(50% 0% 50% 0%)', to: 'inset(0% 0% 0% 0%)' }],
-      ['Vertical Razor Slit', 'Clip & Wipe', false, 'clip', { from: 'inset(0% 50% 0% 50%)', to: 'inset(0% 0% 0% 0%)' }],
-      ['Diagonal Slash Wipe', 'Clip & Wipe', false, 'clip', { from: 'polygon(0% 0%,0% 0%,0% 100%,0% 100%)', to: 'polygon(0% 0%,100% 0%,100% 100%,0% 100%)' }],
-      ['Left Curtain Reveal', 'Clip & Wipe', false, 'clip', { from: 'inset(0% 100% 0% 0%)', to: 'inset(0% 0% 0% 0%)' }],
-      ['Right Curtain Reveal', 'Clip & Wipe', false, 'clip', { from: 'inset(0% 0% 0% 100%)', to: 'inset(0% 0% 0% 0%)' }],
-      ['Top Letterbox Open', 'Clip & Wipe', false, 'clip', { from: 'inset(100% 0% 0% 0%)', to: 'inset(0% 0% 0% 0%)' }],
-      ['Bottom Letterbox Open', 'Clip & Wipe', false, 'clip', { from: 'inset(0% 0% 100% 0%)', to: 'inset(0% 0% 0% 0%)' }],
-      ['Chevron Wipe Reveal', 'Clip & Wipe', false, 'clip', { from: 'polygon(0% 50%,0% 50%,0% 50%,0% 50%)', to: 'polygon(0% 0%,100% 0%,100% 100%,0% 100%)' }],
-      ['Apple Optical Focus Pull', 'Optical', false, 'optical', { blur: 26, s: 1.18 }],
-      ['Chromatic RGB Converge', 'Optical', false, 'optical', { rgb: 16 }],
-      ['Specular Metallic Sheen', 'Optical', false, 'optical', { sheen: true, y: 24 }],
-      ['Luminance Flare Bloom', 'Optical', false, 'optical', { bright: 3.2, blur: 14 }],
-      ['Film Exposure Fade', 'Optical', false, 'optical', { bright: 0.15, blur: 8 }],
-      ['Lens-Breathing Settle', 'Optical', false, 'optical', { blur: 18, s: 0.84 }],
-      ['Anamorphic Stretch Settle', 'Optical', false, 'optical', { sx: 1.9, sy: 0.35, blur: 12 }],
-      ['Contrast Crush Reveal', 'Optical', false, 'optical', { contrast: 3.5, blur: 10 }],
-      ['Perspective Card Flip Y', '3D Depth', false, 'depth', { ry: 180, s: 0.72 }],
-      ['Perspective Card Flip X', '3D Depth', false, 'depth', { rx: -180, s: 0.72 }],
-      ['Horizon Tilt Rise', '3D Depth', false, 'depth', { rx: 75, y: 50 }],
-      ['Isometric Unfold', '3D Depth', false, 'depth', { rx: 45, ry: -45, s: 0.65 }],
-      ['Turntable Spin Settle', '3D Depth', false, 'depth', { ry: -120, rot: -25 }],
-      ['Door-Hinge Swing In', '3D Depth', false, 'depth', { ry: 95, x: -40 }],
-      ['Deep Z-Axis Fly-Through', '3D Depth', false, 'depth', { s: 0.12, blur: 14 }],
-      ['Floating Glass Tilt', '3D Depth', false, 'depth', { rx: -35, ry: 35, y: -30 }],
-      ['Elastic Spring Pop', 'Kinetic', false, 'kinetic', { s: 0.2, spring: true }],
-      ['Overshoot Slide North', 'Kinetic', false, 'kinetic', { y: 90, skewY: 6 }],
-      ['Overshoot Slide South', 'Kinetic', false, 'kinetic', { y: -90, skewY: -6 }],
-      ['Overshoot Slide East', 'Kinetic', false, 'kinetic', { x: -110, skewX: -18 }],
-      ['Overshoot Slide West', 'Kinetic', false, 'kinetic', { x: 110, skewX: 18 }],
-      ['Squash & Stretch Bounce', 'Kinetic', false, 'kinetic', { sx: 1.45, sy: 0.55, y: -65 }],
-      ['Rubber-Band Snap', 'Kinetic', false, 'kinetic', { sx: 1.6, sy: 0.65 }],
-      ['Recoil Punch Lock', 'Kinetic', false, 'kinetic', { s: 1.45, rot: -12 }],
-      ['Digital Scanline Build', 'Glitch & Tech', false, 'glitch', { mode: 'scan' }],
-      ['CRT Power-On Beam', 'Glitch & Tech', false, 'glitch', { mode: 'crt' }],
-      ['Chromatic Glitch Lock', 'Glitch & Tech', false, 'glitch', { mode: 'rgb' }],
-      ['Hologram Materialize', 'Glitch & Tech', false, 'glitch', { mode: 'holo' }],
-      ['Organic Breath Rise', 'Organic', false, 'minimal', { y: 28, s: 0.94 }],
-      ['Pure Minimal Fade', 'Minimal', false, 'minimal', { y: 0, s: 1 }],
-      ['Subtle Micro-Scale In', 'Minimal', false, 'minimal', { y: 0, s: 0.92 }],
-      ['Silk Drift Up', 'Minimal', false, 'minimal', { y: 18, s: 0.98 }]
+    const IN_PRESETS = [
+      { id: 'in_stroke_seq', name: 'Sequential Stroke Draw', tag: 'Vector', svg: true, fn: 'strokeDraw', cfg: { mode: 'seq', dir: 1 } },
+      { id: 'in_stroke_sync', name: 'Simultaneous Outline', tag: 'Vector', svg: true, fn: 'strokeDraw', cfg: { mode: 'sync', dir: 1 } },
+      { id: 'in_stroke_rev', name: 'Reverse Perimeter Trace', tag: 'Vector', svg: true, fn: 'strokeDraw', cfg: { mode: 'seq', dir: -1 } },
+      { id: 'in_stroke_dash', name: 'Dashed Blueprint Trace', tag: 'Vector', svg: true, fn: 'strokeDraw', cfg: { mode: 'dash', dir: 1 } },
+      { id: 'in_stroke_fill', name: 'Outline-to-Fill Reveal', tag: 'Vector', svg: true, fn: 'strokeDraw', cfg: { mode: 'fillfade', dir: 1 } },
+      { id: 'in_part_radial', name: 'Radial Part Converge', tag: 'Vector', svg: true, fn: 'partAssemble', cfg: { mode: 'radial', dist: 0.9 } },
+      { id: 'in_part_drop', name: 'Gravity Part Drop', tag: 'Vector', svg: true, fn: 'partAssemble', cfg: { mode: 'drop', dist: 1.0 } },
+      { id: 'in_part_rise', name: 'Anti-Gravity Part Rise', tag: 'Vector', svg: true, fn: 'partAssemble', cfg: { mode: 'rise', dist: 1.0 } },
+      { id: 'in_part_zipper', name: 'Zipper Part Interleave', tag: 'Vector', svg: true, fn: 'partAssemble', cfg: { mode: 'zipper', dist: 1.1 } },
+      { id: 'in_part_spin', name: 'Spiral Part Lock-In', tag: 'Vector', svg: true, fn: 'partAssemble', cfg: { mode: 'spin', dist: 0.7 } },
+      { id: 'in_iris_open', name: 'Circular Iris Open', tag: 'Clip & Mask', svg: false, fn: 'irisClip', cfg: { shape: 'circle', dir: 1 } },
+      { id: 'in_diamond_open', name: 'Diamond Aperture Open', tag: 'Clip & Mask', svg: false, fn: 'irisClip', cfg: { shape: 'diamond', dir: 1 } },
+      { id: 'in_hex_open', name: 'Hexagon Aperture Open', tag: 'Clip & Mask', svg: false, fn: 'irisClip', cfg: { shape: 'hex', dir: 1 } },
+      { id: 'in_clock_cw', name: 'Clock Wipe Sweep CW', tag: 'Clip & Mask', svg: false, fn: 'wedgeWipe', cfg: { dir: 1 } },
+      { id: 'in_clock_ccw', name: 'Clock Wipe Sweep CCW', tag: 'Clip & Mask', svg: false, fn: 'wedgeWipe', cfg: { dir: -1 } },
+      { id: 'in_wipe_right', name: 'Curtain Wipe Right', tag: 'Clip & Mask', svg: false, fn: 'rectWipe', cfg: { mode: 'left' } },
+      { id: 'in_wipe_left', name: 'Curtain Wipe Left', tag: 'Clip & Mask', svg: false, fn: 'rectWipe', cfg: { mode: 'right' } },
+      { id: 'in_wipe_down', name: 'Letterbox Drop Open', tag: 'Clip & Mask', svg: false, fn: 'rectWipe', cfg: { mode: 'top' } },
+      { id: 'in_wipe_up', name: 'Letterbox Rise Open', tag: 'Clip & Mask', svg: false, fn: 'rectWipe', cfg: { mode: 'bottom' } },
+      { id: 'in_slit_h', name: 'Horizontal Razor Slit', tag: 'Clip & Mask', svg: false, fn: 'rectWipe', cfg: { mode: 'slitH' } },
+      { id: 'in_slit_v', name: 'Vertical Razor Slit', tag: 'Clip & Mask', svg: false, fn: 'rectWipe', cfg: { mode: 'slitV' } },
+      { id: 'in_diag_wipe', name: 'Diagonal Slash Reveal', tag: 'Clip & Mask', svg: false, fn: 'diagWipe', cfg: { dir: 1 } },
+      { id: 'in_blind_h', name: 'Venetian Blinds Horiz', tag: 'Slices & Grid', svg: false, fn: 'blinds', cfg: { axis: 'h', count: 8 } },
+      { id: 'in_blind_v', name: 'Venetian Blinds Vert', tag: 'Slices & Grid', svg: false, fn: 'blinds', cfg: { axis: 'v', count: 10 } },
+      { id: 'in_slice_zip_h', name: 'Horizontal Slice Zipper', tag: 'Slices & Grid', svg: false, fn: 'sliceSlide', cfg: { axis: 'h', count: 8, alt: true } },
+      { id: 'in_slice_zip_v', name: 'Vertical Slice Zipper', tag: 'Slices & Grid', svg: false, fn: 'sliceSlide', cfg: { axis: 'v', count: 8, alt: true } },
+      { id: 'in_slice_cascade', name: 'Staggered Column Drop', tag: 'Slices & Grid', svg: false, fn: 'sliceSlide', cfg: { axis: 'v', count: 10, alt: false } },
+      { id: 'in_tile_pop', name: 'Mosaic Tile Pop Grid', tag: 'Slices & Grid', svg: false, fn: 'tileGrid', cfg: { cols: 4, rows: 4, mode: 'pop' } },
+      { id: 'in_tile_flip', name: 'Mosaic Tile Scatter', tag: 'Slices & Grid', svg: false, fn: 'tileGrid', cfg: { cols: 4, rows: 4, mode: 'scatter' } },
+      { id: 'in_focus_pull', name: 'Apple Optical Focus Pull', tag: 'Optical', svg: false, fn: 'optical', cfg: { blur: 24, s0: 1.24, b0: 1.0 } },
+      { id: 'in_flare_bloom', name: 'Luminance Flare Bloom', tag: 'Optical', svg: false, fn: 'optical', cfg: { blur: 16, s0: 0.92, b0: 2.8 } },
+      { id: 'in_rgb_converge', name: 'Chromatic RGB Converge', tag: 'Optical', svg: false, fn: 'rgbSplit', cfg: { amp: 0.14 } },
+      { id: 'in_sheen_sweep', name: 'Specular Glass Sweep', tag: 'Optical', svg: false, fn: 'sheenIn', cfg: {} },
+      { id: 'in_flip_y', name: 'Perspective Card Flip Y', tag: '3D Tilt', svg: false, fn: 'tilt3d', cfg: { axis: 'y', dir: 1 } },
+      { id: 'in_flip_x', name: 'Perspective Card Flip X', tag: '3D Tilt', svg: false, fn: 'tilt3d', cfg: { axis: 'x', dir: 1 } },
+      { id: 'in_horizon_tilt', name: 'Horizon Tilt Rise', tag: '3D Tilt', svg: false, fn: 'tilt3d', cfg: { axis: 'horizon', dir: 1 } },
+      { id: 'in_spin_zoom', name: 'Vortex Spin Zoom', tag: '3D Tilt', svg: false, fn: 'transform', cfg: { rot: -1.6, s0: 0.15 } },
+      { id: 'in_spring_pop', name: 'Elastic Spring Pop', tag: 'Kinetic', svg: false, fn: 'springPop', cfg: { s0: 0.1 } },
+      { id: 'in_squash_drop', name: 'Squash & Stretch Drop', tag: 'Kinetic', svg: false, fn: 'squashDrop', cfg: {} },
+      { id: 'in_slide_left', name: 'Whip Slide From Left', tag: 'Kinetic', svg: false, fn: 'transform', cfg: { tx: -0.9, skx: -0.35 } },
+      { id: 'in_slide_right', name: 'Whip Slide From Right', tag: 'Kinetic', svg: false, fn: 'transform', cfg: { tx: 0.9, skx: 0.35 } },
+      { id: 'in_slide_up', name: 'Smooth Rise Settle', tag: 'Kinetic', svg: false, fn: 'transform', cfg: { ty: 0.65, s0: 0.92 } },
+      { id: 'in_crt_on', name: 'CRT Power-On Beam', tag: 'Glitch & Wave', svg: false, fn: 'crtBeam', cfg: { dir: 1 } },
+      { id: 'in_liquid_wave', name: 'Liquid Wave Materialize', tag: 'Glitch & Wave', svg: false, fn: 'liquidWave', cfg: { amp: 0.18, freq: 3 } },
+      { id: 'in_glitch_snap', name: 'Digital Glitch Lock', tag: 'Glitch & Wave', svg: false, fn: 'glitchTear', cfg: { amp: 0.2 } }
     ];
 
-    const INPLACE_SPECS = [
-      ['Gentle Levitation', 'Organic', false, 'float', { y: -12 }],
-      ['Organic Breathing', 'Organic', false, 'breathe', { s: 1.07 }],
-      ['Heartbeat Double-Pulse', 'Organic', false, 'heartbeat', { s: 1.1 }],
-      ['Specular Light Sweep', 'Optical', false, 'sheen', {}],
-      ['3D Gyroscope Tilt', '3D Depth', false, 'gyro', { rx: 14, ry: 18 }],
-      ['SVG Dash March', 'Vector Draw', true, 'dashmarch', { offset: -80 }],
-      ['Wireframe Stroke Pulse', 'Vector Draw', true, 'strokepulse', { sw: 8 }],
-      ['Path Wave Ripple', 'Path Assembly', true, 'pathwave', { y: -10 }],
-      ['Sequential Path Shimmer', 'Vector Draw', true, 'pathshimmer', { op: 0.35 }],
-      ['Orbital Micro-Drift', 'Organic', false, 'orbit', { x: 10, y: 8 }],
-      ['Pendulum Sway', 'Organic', false, 'sway', { rot: 7 }],
-      ['Hologram Flicker', 'Glitch & Tech', false, 'flicker', {}],
-      ['Chromatic Shimmer', 'Optical', false, 'rgbpulse', {}],
-      ['Radial Bloom Pulse', 'Optical', false, 'glowpulse', {}],
-      ['Compass Rock', 'Kinetic', false, 'sway', { rot: -11 }],
-      ['Elastic Jiggle', 'Kinetic', false, 'jiggle', { sx: 1.08, sy: 0.93 }],
-      ['Path Color-Cycle Wave', 'Vector Draw', true, 'huewave', {}],
-      ['Path Scale Cascade', 'Path Assembly', true, 'pathscale', { s: 1.16 }],
-      ['Vinyl Continuous Spin', '3D Depth', false, 'spin', { rot: 360 }],
-      ['Figure-8 Infinity Drift', 'Organic', false, 'fig8', { x: 14, y: 8 }],
-      ['Perspective Pivot Y', '3D Depth', false, 'pivoty', { ry: 26 }],
-      ['Perspective Pivot X', '3D Depth', false, 'pivotx', { rx: 22 }],
-      ['Kinetic Shear Sway', 'Kinetic', false, 'shear', { skewX: 8 }],
-      ['Micro Glitch Buzz', 'Glitch & Tech', false, 'glitchbuzz', {}],
-      ['Luminance Breath', 'Optical', false, 'brightpulse', { b: 1.45 }],
-      ['Path Spin Cascade', 'Path Assembly', true, 'pathspin', { rot: 360 }],
-      ['Depth Parallax Float', '3D Depth', false, 'parallax', { y: -8, rx: 10 }],
-      ['Ambient Opacity Pulse', 'Minimal', false, 'oppulse', { op: 0.6 }],
-      ['Cinematic Slow Zoom', 'Minimal', false, 'breathe', { s: 1.04 }],
-      ['Precision Tick Pulse', 'Kinetic', false, 'tick', { rot: 5 }]
+    const INPLACE_PRESETS = [
+      { id: 'ip_levitate', name: 'Gentle Levitation', tag: 'Kinetic', svg: false, fn: 'ipFloat', cfg: { ay: 0.08, ax: 0 } },
+      { id: 'ip_fig8', name: 'Infinity Figure-8 Drift', tag: 'Kinetic', svg: false, fn: 'ipFloat', cfg: { ay: 0.06, ax: 0.09, fig8: true } },
+      { id: 'ip_breathe', name: 'Organic Breathing', tag: 'Kinetic', svg: false, fn: 'ipPulse', cfg: { amp: 0.12, beat: false } },
+      { id: 'ip_heartbeat', name: 'Heartbeat Double-Pulse', tag: 'Kinetic', svg: false, fn: 'ipPulse', cfg: { amp: 0.16, beat: true } },
+      { id: 'ip_pendulum', name: 'Pendulum Swing', tag: 'Kinetic', svg: false, fn: 'ipRotate', cfg: { mode: 'sway', amp: 0.22 } },
+      { id: 'ip_compass', name: 'Compass Rock', tag: 'Kinetic', svg: false, fn: 'ipRotate', cfg: { mode: 'tick', amp: 0.2 } },
+      { id: 'ip_vinyl', name: 'Continuous 360° Spin', tag: '3D Tilt', svg: false, fn: 'ipRotate', cfg: { mode: 'spin', amp: Math.PI * 2 } },
+      { id: 'ip_jiggle', name: 'Elastic Squash Jiggle', tag: 'Kinetic', svg: false, fn: 'ipSquash', cfg: { amp: 0.14 } },
+      { id: 'ip_shear', name: 'Kinetic Shear Sway', tag: 'Kinetic', svg: false, fn: 'ipShear', cfg: { amp: 0.22 } },
+      { id: 'ip_orbit', name: 'Orbital Micro-Path', tag: 'Kinetic', svg: false, fn: 'ipOrbit', cfg: { r: 0.08 } },
+      { id: 'ip_pivot_y', name: '3D Gyro Pivot Y', tag: '3D Tilt', svg: false, fn: 'ipTilt3d', cfg: { axis: 'y' } },
+      { id: 'ip_pivot_x', name: '3D Gyro Pivot X', tag: '3D Tilt', svg: false, fn: 'ipTilt3d', cfg: { axis: 'x' } },
+      { id: 'ip_gyro', name: 'Dual-Axis Gyroscope', tag: '3D Tilt', svg: false, fn: 'ipTilt3d', cfg: { axis: 'both' } },
+      { id: 'ip_sheen', name: 'Specular Light Sweep', tag: 'Optical', svg: false, fn: 'ipSheen', cfg: {} },
+      { id: 'ip_rgb', name: 'Chromatic Split Pulse', tag: 'Optical', svg: false, fn: 'ipRgb', cfg: { amp: 0.055 } },
+      { id: 'ip_glow', name: 'Ambient Glow Pulse', tag: 'Optical', svg: false, fn: 'ipGlow', cfg: { blur: 24 } },
+      { id: 'ip_bright', name: 'Luminance Shimmer', tag: 'Optical', svg: false, fn: 'ipBright', cfg: { amp: 0.65 } },
+      { id: 'ip_focus_breath', name: 'Soft Focus Breath', tag: 'Optical', svg: false, fn: 'ipBlur', cfg: { maxBlur: 7 } },
+      { id: 'ip_dash_march', name: 'SVG Dash March', tag: 'Vector', svg: true, fn: 'ipStrokeDash', cfg: { speed: 1 } },
+      { id: 'ip_dash_rev', name: 'Reverse Dash March', tag: 'Vector', svg: true, fn: 'ipStrokeDash', cfg: { speed: -1 } },
+      { id: 'ip_stroke_pulse', name: 'Outline Width Pulse', tag: 'Vector', svg: true, fn: 'ipStrokeWidth', cfg: { amp: 3.5 } },
+      { id: 'ip_part_wave', name: 'SVG Part Wave Ripple', tag: 'Vector', svg: true, fn: 'ipPartWave', cfg: { amp: 0.08 } },
+      { id: 'ip_part_scale', name: 'SVG Part Scale Cascade', tag: 'Vector', svg: true, fn: 'ipPartScale', cfg: { amp: 0.18 } },
+      { id: 'ip_part_spin', name: 'SVG Part Spin Loop', tag: 'Vector', svg: true, fn: 'ipPartSpin', cfg: {} },
+      { id: 'ip_ripple', name: 'Liquid Sine Ripple', tag: 'Glitch & Wave', svg: false, fn: 'ipWave', cfg: { amp: 0.055, freq: 4 } },
+      { id: 'ip_glitch_buzz', name: 'Micro Glitch Jitter', tag: 'Glitch & Wave', svg: false, fn: 'ipGlitch', cfg: { amp: 0.07 } },
+      { id: 'ip_scanline', name: 'Hologram Scan Bar', tag: 'Glitch & Wave', svg: false, fn: 'ipScan', cfg: {} },
+      { id: 'ip_holo_flick', name: 'Hologram Flicker', tag: 'Glitch & Wave', svg: false, fn: 'ipFlicker', cfg: {} },
+      { id: 'ip_blind_shift', name: 'Venetian Shimmer', tag: 'Slices & Grid', svg: false, fn: 'ipSlices', cfg: { axis: 'h', count: 8 } },
+      { id: 'ip_col_shift', name: 'Vertical Slice Ripple', tag: 'Slices & Grid', svg: false, fn: 'ipSlices', cfg: { axis: 'v', count: 8 } },
+      { id: 'ip_radar', name: 'Radar Sweep Ring', tag: 'Clip & Mask', svg: false, fn: 'ipRadar', cfg: {} },
+      { id: 'ip_iris_breath', name: 'Aperture Breathe', tag: 'Clip & Mask', svg: false, fn: 'ipIrisBreath', cfg: {} },
+      { id: 'ip_bounce_idle', name: 'Micro Hop Loop', tag: 'Kinetic', svg: false, fn: 'ipHop', cfg: { amp: 0.1 } },
+      { id: 'ip_wobble', name: 'Harmonic Wobble', tag: 'Kinetic', svg: false, fn: 'ipWobble', cfg: {} },
+      { id: 'ip_diamond_ring', name: 'Diamond Halo Pulse', tag: 'Clip & Mask', svg: false, fn: 'ipHalo', cfg: {} }
     ];
 
-    const OUT_SPECS = [
-      ['Reverse Stroke Un-Draw', 'Vector Draw', true, 'drawout', { dir: 1, mode: 'end' }],
-      ['Simultaneous Dash Vanish', 'Vector Draw', true, 'drawout', { dir: -1, mode: 'sync' }],
-      ['Center-In Retract', 'Vector Draw', true, 'drawout', { dir: 1, mode: 'center' }],
-      ['Fill-to-Outline Fade', 'Vector Draw', true, 'drawout', { dir: 1, mode: 'fillout' }],
-      ['Blueprint Erase Out', 'Vector Draw', true, 'drawout', { dir: 1, mode: 'dash' }],
-      ['Neon Burn Retract', 'Vector Draw', true, 'drawout', { dir: -1, mode: 'glow' }],
-      ['Radial Shatter Out', 'Path Assembly', true, 'scatterout', { mode: 'radial', dist: 150 }],
-      ['Gravity Fall-Away', 'Path Assembly', true, 'scatterout', { mode: 'drop', y: 160 }],
-      ['Upward Vaporize', 'Path Assembly', true, 'scatterout', { mode: 'rise', y: -150 }],
-      ['Vortex Pull-In', 'Path Assembly', true, 'scatterout', { mode: 'vortex', rot: -220 }],
-      ['Domino Collapse Out', 'Path Assembly', true, 'scatterout', { mode: 'domino', rot: -45 }],
-      ['Origami Fold Shut', 'Path Assembly', true, 'scatterout', { mode: 'hinge', rx: 95 }],
-      ['Mosaic Tile Flip Out', 'Path Assembly', true, 'scatterout', { mode: 'tile', ry: -110 }],
-      ['Zipper Unzip Out', 'Path Assembly', true, 'scatterout', { mode: 'zipper', x: 130 }],
-      ['Circular Iris Close', 'Clip & Wipe', false, 'clipout', { to: 'circle(0% at 50% 50%)' }],
-      ['Diamond Aperture Close', 'Clip & Wipe', false, 'clipout', { to: 'polygon(50% 50%,50% 50%,50% 50%,50% 50%)' }],
-      ['Horizontal Razor Shut', 'Clip & Wipe', false, 'clipout', { to: 'inset(50% 0% 50% 0%)' }],
-      ['Vertical Razor Shut', 'Clip & Wipe', false, 'clipout', { to: 'inset(0% 50% 0% 50%)' }],
-      ['Left Curtain Close', 'Clip & Wipe', false, 'clipout', { to: 'inset(0% 100% 0% 0%)' }],
-      ['Right Curtain Close', 'Clip & Wipe', false, 'clipout', { to: 'inset(0% 0% 0% 100%)' }],
-      ['Optical Defocus Melt', 'Optical', false, 'optout', { blur: 26, s: 1.18 }],
-      ['Chromatic Split Dissolve', 'Optical', false, 'optout', { rgb: 18 }],
-      ['Exposure Blowout Exit', 'Optical', false, 'optout', { bright: 3.0, blur: 14 }],
-      ['Glass Sink Fade', 'Optical', false, 'optout', { y: 32, blur: 10 }],
-      ['3D Horizon Flip Away', '3D Depth', false, 'depthout', { rx: 85, y: -35 }],
-      ['3D Coin Flip Exit', '3D Depth', false, 'depthout', { ry: -180, s: 0.7 }],
-      ['Perspective Recede', '3D Depth', false, 'depthout', { s: 0.15, blur: 12 }],
-      ['CRT Power-Off Collapse', 'Glitch & Tech', false, 'glitchout', { mode: 'crt' }],
-      ['Glitch Tear-Out', 'Glitch & Tech', false, 'glitchout', { mode: 'rgb' }],
-      ['Wind Sweep Right', 'Kinetic', false, 'kinout', { x: 130, skewX: -22 }],
-      ['Wind Sweep Left', 'Kinetic', false, 'kinout', { x: -130, skewX: 22 }],
-      ['Elastic Collapse', 'Kinetic', false, 'kinout', { s: 0.1, rot: -20 }],
-      ['Minimal Cinema Fade', 'Minimal', false, 'minout', { y: 0, s: 1 }],
-      ['Soft Drift Down Out', 'Minimal', false, 'minout', { y: 24, s: 0.96 }]
+    const OUT_PRESETS = [
+      { id: 'out_stroke_seq', name: 'Reverse Stroke Un-Draw', tag: 'Vector', svg: true, fn: 'strokeDrawOut', cfg: { mode: 'seq', dir: 1 } },
+      { id: 'out_stroke_sync', name: 'Simultaneous Outline Out', tag: 'Vector', svg: true, fn: 'strokeDrawOut', cfg: { mode: 'sync', dir: -1 } },
+      { id: 'out_stroke_dash', name: 'Dashed Blueprint Erase', tag: 'Vector', svg: true, fn: 'strokeDrawOut', cfg: { mode: 'dash', dir: 1 } },
+      { id: 'out_stroke_fill', name: 'Fill-to-Outline Vanish', tag: 'Vector', svg: true, fn: 'strokeDrawOut', cfg: { mode: 'fillout', dir: 1 } },
+      { id: 'out_part_radial', name: 'Radial Part Shatter', tag: 'Vector', svg: true, fn: 'partScatterOut', cfg: { mode: 'radial', dist: 0.95 } },
+      { id: 'out_part_drop', name: 'Gravity Part Collapse', tag: 'Vector', svg: true, fn: 'partScatterOut', cfg: { mode: 'drop', dist: 1.0 } },
+      { id: 'out_part_rise', name: 'Upward Part Vaporize', tag: 'Vector', svg: true, fn: 'partScatterOut', cfg: { mode: 'rise', dist: 1.0 } },
+      { id: 'out_part_zipper', name: 'Zipper Part Unzip', tag: 'Vector', svg: true, fn: 'partScatterOut', cfg: { mode: 'zipper', dist: 1.1 } },
+      { id: 'out_part_spin', name: 'Vortex Part Pull-Out', tag: 'Vector', svg: true, fn: 'partScatterOut', cfg: { mode: 'spin', dist: 0.85 } },
+      { id: 'out_iris_close', name: 'Circular Iris Close', tag: 'Clip & Mask', svg: false, fn: 'irisClipOut', cfg: { shape: 'circle' } },
+      { id: 'out_diamond_close', name: 'Diamond Aperture Close', tag: 'Clip & Mask', svg: false, fn: 'irisClipOut', cfg: { shape: 'diamond' } },
+      { id: 'out_hex_close', name: 'Hexagon Aperture Close', tag: 'Clip & Mask', svg: false, fn: 'irisClipOut', cfg: { shape: 'hex' } },
+      { id: 'out_clock_cw', name: 'Clock Wipe Erase CW', tag: 'Clip & Mask', svg: false, fn: 'wedgeWipeOut', cfg: { dir: 1 } },
+      { id: 'out_clock_ccw', name: 'Clock Wipe Erase CCW', tag: 'Clip & Mask', svg: false, fn: 'wedgeWipeOut', cfg: { dir: -1 } },
+      { id: 'out_wipe_left', name: 'Curtain Close Left', tag: 'Clip & Mask', svg: false, fn: 'rectWipeOut', cfg: { mode: 'left' } },
+      { id: 'out_wipe_right', name: 'Curtain Close Right', tag: 'Clip & Mask', svg: false, fn: 'rectWipeOut', cfg: { mode: 'right' } },
+      { id: 'out_wipe_top', name: 'Letterbox Shut Up', tag: 'Clip & Mask', svg: false, fn: 'rectWipeOut', cfg: { mode: 'top' } },
+      { id: 'out_wipe_bottom', name: 'Letterbox Shut Down', tag: 'Clip & Mask', svg: false, fn: 'rectWipeOut', cfg: { mode: 'bottom' } },
+      { id: 'out_slit_h', name: 'Horizontal Razor Shut', tag: 'Clip & Mask', svg: false, fn: 'rectWipeOut', cfg: { mode: 'slitH' } },
+      { id: 'out_slit_v', name: 'Vertical Razor Shut', tag: 'Clip & Mask', svg: false, fn: 'rectWipeOut', cfg: { mode: 'slitV' } },
+      { id: 'out_diag_out', name: 'Diagonal Slash Exit', tag: 'Clip & Mask', svg: false, fn: 'diagWipeOut', cfg: {} },
+      { id: 'out_blind_h', name: 'Venetian Close Horiz', tag: 'Slices & Grid', svg: false, fn: 'blindsOut', cfg: { axis: 'h', count: 8 } },
+      { id: 'out_blind_v', name: 'Venetian Close Vert', tag: 'Slices & Grid', svg: false, fn: 'blindsOut', cfg: { axis: 'v', count: 10 } },
+      { id: 'out_slice_zip_h', name: 'Horizontal Slice Unzip', tag: 'Slices & Grid', svg: false, fn: 'sliceSlideOut', cfg: { axis: 'h', count: 8, alt: true } },
+      { id: 'out_slice_zip_v', name: 'Vertical Slice Unzip', tag: 'Slices & Grid', svg: false, fn: 'sliceSlideOut', cfg: { axis: 'v', count: 8, alt: true } },
+      { id: 'out_tile_shrink', name: 'Mosaic Tile Shrink', tag: 'Slices & Grid', svg: false, fn: 'tileGridOut', cfg: { cols: 4, rows: 4, mode: 'pop' } },
+      { id: 'out_tile_scatter', name: 'Mosaic Tile Explode', tag: 'Slices & Grid', svg: false, fn: 'tileGridOut', cfg: { cols: 4, rows: 4, mode: 'scatter' } },
+      { id: 'out_focus_melt', name: 'Optical Defocus Melt', tag: 'Optical', svg: false, fn: 'opticalOut', cfg: { blur: 26, s1: 1.28, b1: 1.0 } },
+      { id: 'out_flare_out', name: 'Exposure Blowout Exit', tag: 'Optical', svg: false, fn: 'opticalOut', cfg: { blur: 18, s1: 1.15, b1: 3.0 } },
+      { id: 'out_rgb_split', name: 'Chromatic Split Out', tag: 'Optical', svg: false, fn: 'rgbSplitOut', cfg: { amp: 0.16 } },
+      { id: 'out_flip_y', name: '3D Coin Flip Exit', tag: '3D Tilt', svg: false, fn: 'tilt3dOut', cfg: { axis: 'y' } },
+      { id: 'out_flip_x', name: '3D Horizon Tilt Away', tag: '3D Tilt', svg: false, fn: 'tilt3dOut', cfg: { axis: 'x' } },
+      { id: 'out_spin_out', name: 'Vortex Spin Shrink', tag: '3D Tilt', svg: false, fn: 'transformOut', cfg: { rot: 1.8, s1: 0.08 } },
+      { id: 'out_elastic_out', name: 'Elastic Collapse', tag: 'Kinetic', svg: false, fn: 'springOut', cfg: {} },
+      { id: 'out_slide_right', name: 'Wind Sweep Right', tag: 'Kinetic', svg: false, fn: 'transformOut', cfg: { tx: 0.95, skx: -0.35 } },
+      { id: 'out_slide_left', name: 'Wind Sweep Left', tag: 'Kinetic', svg: false, fn: 'transformOut', cfg: { tx: -0.95, skx: 0.35 } },
+      { id: 'out_sink_down', name: 'Soft Sink Exit', tag: 'Kinetic', svg: false, fn: 'transformOut', cfg: { ty: 0.65, s1: 0.88 } },
+      { id: 'out_crt_off', name: 'CRT Power-Off Collapse', tag: 'Glitch & Wave', svg: false, fn: 'crtBeamOut', cfg: {} },
+      { id: 'out_wave_dissolve', name: 'Liquid Wave Dissolve', tag: 'Glitch & Wave', svg: false, fn: 'liquidWaveOut', cfg: { amp: 0.2, freq: 3 } },
+      { id: 'out_glitch_tear', name: 'Digital Glitch Tear-Out', tag: 'Glitch & Wave', svg: false, fn: 'glitchTearOut', cfg: { amp: 0.24 } }
     ];
-
-    const MOD_LABELS = ['Prime', 'Inverted', 'Crisp', 'Deep', 'Wide', 'Swift', 'Echo', 'Prism'];
-
-    function buildPresetList(prefix, specs, count) {
-      const out = [];
-      for (let i = 0; i < count; i++) {
-        const [baseName, tag, svg, kind, cfg] = specs[i % specs.length];
-        const tier = Math.floor(i / specs.length);
-        const name = tier === 0 ? baseName : `${baseName} ${MOD_LABELS[(i + tier) % MOD_LABELS.length]}`;
-        out.push({
-          id: `${prefix}_${i}`,
-          name,
-          tag,
-          icon: CAT_ICONS[tag] || 'ph-sparkle',
-          svg: svg || (tier > 0 && i % 2 === 0 && (tag === 'Vector Draw' || tag === 'Path Assembly')),
-          kind,
-          cfg,
-          variant: i,
-          tier
-        });
-      }
-      return out;
-    }
 
     const PRESETS = {
-      in: buildPresetList('in', IN_SPECS, 150),
-      inplace: buildPresetList('inplace', INPLACE_SPECS, 120),
-      out: buildPresetList('out', OUT_SPECS, 150)
+      in: IN_PRESETS,
+      inplace: INPLACE_PRESETS,
+      out: OUT_PRESETS
     };
+
+    const ALL_PRESET_MAP = new Map();
+    [...IN_PRESETS, ...INPLACE_PRESETS, ...OUT_PRESETS].forEach(p => ALL_PRESET_MAP.set(p.id, p));
 
     const state = {
       hasLogo: false,
       isSvg: false,
       logoName: '',
       pathCount: 0,
+      logoAspect: 1,
+      logoBitmap: null,
+      logoBitmapTinted: null,
+      svgParts: [],
+      svgBox: { x: 0, y: 0, w: 200, h: 200 },
       rawSvg: '',
-      rasterSrc: null,
       ratio: '16:9',
       resHeight: 1080,
       posX: 50,
       posY: 50,
-      scale: 45,
+      scale: 48,
       rotation: 0,
       opacity: 100,
       tintEnabled: false,
       tintColor: '#FACC15',
-      tintIntensity: 100,
       shadowEnabled: false,
       shadowBlur: 18,
       shadowOpacity: 55,
@@ -932,8 +857,6 @@
       durInplace: 1.8,
       durOut: 0.9,
       speed: 1.0,
-      staggerSpread: 40,
-      staggerOrder: 'start',
       easingKey: 'apple',
       bezier: [0.22, 1.0, 0.36, 1.0],
       fps: 30,
@@ -942,9 +865,9 @@
       loop: true,
       isPlaying: true,
       currentTime: 0,
-      selectedIn: PRESETS.in[0].id,
-      selectedInplace: PRESETS.inplace[0].id,
-      selectedOut: PRESETS.out[0].id,
+      selectedIn: IN_PRESETS[0].id,
+      selectedInplace: INPLACE_PRESETS[0].id,
+      selectedOut: OUT_PRESETS[0].id,
       activeCat: 'in',
       activeTag: 'All',
       searchQuery: '',
@@ -955,38 +878,73 @@
       cancelExportFlag: false
     };
 
-    let masterTl = null;
+    const stageCanvas = document.getElementById('stageCanvas');
+    const stageFrame = document.getElementById('stageFrame');
+    const emptyStageDrop = document.getElementById('emptyStageDrop');
+    const workCanvas = document.createElement('canvas');
+    const scratchCanvas = document.createElement('canvas');
     let rafId = null;
     let lastRafTs = 0;
 
-    const stageFrame = document.getElementById('stageFrame');
-    const emptyStageDrop = document.getElementById('emptyStageDrop');
-    const logoAnchor = document.getElementById('logoAnchor');
-    const logoStageInner = document.getElementById('logoStageInner');
-    const logoContent = document.getElementById('logoContent');
-    const sheenLayer = document.getElementById('sheenLayer');
-
-    function cubicBezierEase(x1, y1, x2, y2) {
-      return function (t) {
-        if (t <= 0) return 0;
-        if (t >= 1) return 1;
-        let u = t;
-        for (let i = 0; i < 6; i++) {
-          const xu = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u;
-          const dx = 3 * (1 - u) * (1 - u) * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2);
-          if (Math.abs(dx) < 1e-6) break;
-          u = Math.max(0, Math.min(1, u - (xu - t) / dx));
-        }
-        return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
-      };
+    function clamp(v, min, max) {
+      if (!Number.isFinite(v)) return min;
+      return v < min ? min : v > max ? max : v;
     }
 
-    function getActiveEase() {
-      if (state.easingKey === 'linear') return 'none';
-      if (state.easingKey === 'bounce') return 'bounce.out';
-      if (state.easingKey === 'elastic') return 'elastic.out(1, 0.55)';
-      const [x1, y1, x2, y2] = state.bezier;
-      return cubicBezierEase(x1, y1, x2, y2);
+    function safeScale(v) {
+      return clamp(v, 0.001, 10);
+    }
+
+    function safeRadius(v) {
+      return Math.max(0.001, Number.isFinite(v) ? v : 0.001);
+    }
+
+    function safeAlpha(v) {
+      return clamp(v, 0, 1);
+    }
+
+    function seeded(i) {
+      const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    function cubicBezierEval(x1, y1, x2, y2, t) {
+      const ct = clamp(t, 0, 1);
+      if (ct <= 0) return 0;
+      if (ct >= 1) return 1;
+      let u = ct;
+      for (let i = 0; i < 6; i++) {
+        const inv = 1 - u;
+        const xu = 3 * inv * inv * u * x1 + 3 * inv * u * u * x2 + u * u * u;
+        const dx = 3 * inv * inv * x1 + 6 * inv * u * (x2 - x1) + 3 * u * u * (1 - x2);
+        if (Math.abs(dx) < 1e-6) break;
+        u = clamp(u - (xu - ct) / dx, 0, 1);
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u;
+    }
+
+    function easeBounceOut(t) {
+      const x = clamp(t, 0, 1);
+      const n1 = 7.5625, d1 = 2.75;
+      if (x < 1 / d1) return n1 * x * x;
+      if (x < 2 / d1) return n1 * (x -= 1.5 / d1) * x + 0.75;
+      if (x < 2.5 / d1) return n1 * (x -= 2.25 / d1) * x + 0.9375;
+      return n1 * (x -= 2.625 / d1) * x + 0.984375;
+    }
+
+    function easeElasticOut(t) {
+      const x = clamp(t, 0, 1);
+      if (x === 0 || x === 1) return x;
+      return Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * ((2 * Math.PI) / 3)) + 1;
+    }
+
+    function evalEase(t) {
+      const ct = clamp(t, 0, 1);
+      if (state.easingKey === 'linear') return ct;
+      if (state.easingKey === 'bounce') return easeBounceOut(ct);
+      if (state.easingKey === 'elastic') return easeElasticOut(ct);
+      return cubicBezierEval(state.bezier[0], state.bezier[1], state.bezier[2], state.bezier[3], ct);
     }
 
     function getActiveBgCss() {
@@ -1028,14 +986,33 @@
       return `${String(mins).padStart(2, '0')}:${rem.toFixed(2).padStart(5, '0')}`;
     }
 
-    function getSvgPaths() {
-      if (!state.isSvg) return [];
-      const svg = logoContent.querySelector('svg');
-      if (!svg) return [];
-      return Array.from(svg.querySelectorAll('path, circle, rect, ellipse, line, polygon, polyline'));
+    function getLogoDrawRect(W, H) {
+      const base = Math.min(W, H) * (state.scale / 100);
+      let dw = base, dh = base;
+      if (state.logoAspect >= 1) dh = base / state.logoAspect;
+      else dw = base * state.logoAspect;
+      return { dw: Math.max(2, dw), dh: Math.max(2, dh) };
     }
 
-    function sanitizeAndPrepareSvg(raw) {
+    function getActiveBitmap() {
+      return state.tintEnabled && state.logoBitmapTinted ? state.logoBitmapTinted : state.logoBitmap;
+    }
+
+    function rebuildTintedBitmap() {
+      if (!state.logoBitmap) { state.logoBitmapTinted = null; return; }
+      const c = document.createElement('canvas');
+      c.width = state.logoBitmap.width;
+      c.height = state.logoBitmap.height;
+      const cx = c.getContext('2d');
+      cx.drawImage(state.logoBitmap, 0, 0);
+      cx.globalCompositeOperation = 'source-in';
+      cx.fillStyle = state.tintColor;
+      cx.fillRect(0, 0, c.width, c.height);
+      cx.globalCompositeOperation = 'source-over';
+      state.logoBitmapTinted = c;
+    }
+
+    function normalizeSvgString(raw) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(raw, 'image/svg+xml');
       const svg = doc.querySelector('svg');
@@ -1046,79 +1023,196 @@
           if (attr.name.toLowerCase().startsWith('on')) el.removeAttribute(attr.name);
         });
       });
-      if (!svg.getAttribute('viewBox')) {
-        const w = parseFloat(svg.getAttribute('width')) || 200;
-        const h = parseFloat(svg.getAttribute('height')) || 200;
-        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      let vbStr = svg.getAttribute('viewBox');
+      let vx = 0, vy = 0, vw = parseFloat(svg.getAttribute('width')) || 200, vh = parseFloat(svg.getAttribute('height')) || 200;
+      if (vbStr) {
+        const nums = vbStr.trim().split(/[\s,]+/).map(Number);
+        if (nums.length === 4 && nums.every(Number.isFinite) && nums[2] > 0 && nums[3] > 0) {
+          vx = nums[0]; vy = nums[1]; vw = nums[2]; vh = nums[3];
+        }
+      } else {
+        svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
       }
       svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-      svg.removeAttribute('width');
-      svg.removeAttribute('height');
-      return new XMLSerializer().serializeToString(svg);
+      svg.setAttribute('width', String(vw));
+      svg.setAttribute('height', String(vh));
+      return { svg, box: { x: vx, y: vy, w: vw, h: vh } };
     }
 
-    function precomputeSvgMetrics() {
-      const paths = getSvgPaths();
-      state.pathCount = paths.length;
-      const svg = logoContent.querySelector('svg');
-      if (!svg) return;
-      const vb = (svg.getAttribute('viewBox') || '0 0 200 200').split(/[\s,]+/).map(Number);
-      const scx = (vb[0] || 0) + (vb[2] || 200) / 2;
-      const scy = (vb[1] || 0) + (vb[3] || 200) / 2;
-      paths.forEach((el, idx) => {
-        let len = 140;
+    function elementToPath2D(el) {
+      const tag = el.tagName.toLowerCase();
+      try {
+        if (tag === 'path') {
+          const d = el.getAttribute('d');
+          if (d) return new Path2D(d);
+        } else if (tag === 'rect') {
+          const p = new Path2D();
+          const x = parseFloat(el.getAttribute('x')) || 0;
+          const y = parseFloat(el.getAttribute('y')) || 0;
+          const w = parseFloat(el.getAttribute('width')) || 0;
+          const h = parseFloat(el.getAttribute('height')) || 0;
+          const rx = parseFloat(el.getAttribute('rx')) || 0;
+          if (rx > 0 && typeof p.roundRect === 'function') p.roundRect(x, y, w, h, rx);
+          else p.rect(x, y, w, h);
+          return p;
+        } else if (tag === 'circle') {
+          const p = new Path2D();
+          const cx = parseFloat(el.getAttribute('cx')) || 0;
+          const cy = parseFloat(el.getAttribute('cy')) || 0;
+          const r = Math.max(0, parseFloat(el.getAttribute('r')) || 0);
+          p.arc(cx, cy, r, 0, Math.PI * 2);
+          return p;
+        } else if (tag === 'ellipse') {
+          const p = new Path2D();
+          const cx = parseFloat(el.getAttribute('cx')) || 0;
+          const cy = parseFloat(el.getAttribute('cy')) || 0;
+          const rx = Math.max(0, parseFloat(el.getAttribute('rx')) || 0);
+          const ry = Math.max(0, parseFloat(el.getAttribute('ry')) || 0);
+          p.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          return p;
+        } else if (tag === 'line') {
+          const p = new Path2D();
+          p.moveTo(parseFloat(el.getAttribute('x1')) || 0, parseFloat(el.getAttribute('y1')) || 0);
+          p.lineTo(parseFloat(el.getAttribute('x2')) || 0, parseFloat(el.getAttribute('y2')) || 0);
+          return p;
+        } else if (tag === 'polygon' || tag === 'polyline') {
+          const pts = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number);
+          if (pts.length >= 4) {
+            const p = new Path2D();
+            p.moveTo(pts[0], pts[1]);
+            for (let i = 2; i < pts.length - 1; i += 2) p.lineTo(pts[i], pts[i + 1]);
+            if (tag === 'polygon') p.closePath();
+            return p;
+          }
+        }
+      } catch (err) {}
+      return null;
+    }
+
+    function extractSvgParts(svg, box) {
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;left:-99999px;top:-99999px;visibility:hidden;pointer-events:none;';
+      const liveSvg = svg.cloneNode(true);
+      host.appendChild(liveSvg);
+      document.body.appendChild(host);
+
+      const parts = [];
+      const els = liveSvg.querySelectorAll('path, circle, rect, ellipse, line, polygon, polyline');
+      const scx = box.x + box.w / 2;
+      const scy = box.y + box.h / 2;
+
+      els.forEach((el, idx) => {
+        const p2d = elementToPath2D(el);
+        if (!p2d) return;
+        let len = Math.max(box.w, box.h) * 2.2;
         try {
           if (typeof el.getTotalLength === 'function') {
             const l = el.getTotalLength();
-            if (l && isFinite(l) && l > 0) len = l;
+            if (Number.isFinite(l) && l > 1) len = l;
           }
         } catch (err) {}
         let cx = scx, cy = scy;
         try {
-          const b = el.getBBox();
-          cx = b.x + b.width / 2;
-          cy = b.y + b.height / 2;
-        } catch (err) {}
-        el.dataset.len = String(len);
-        el.dataset.angle = String(Math.atan2(cy - scy, cx - scx));
-        el.dataset.dist = String(Math.hypot(cx - scx, cy - scy));
-        el.dataset.origFill = el.getAttribute('fill') || '';
-        el.dataset.origStroke = el.getAttribute('stroke') || '';
-        el.dataset.origSw = el.getAttribute('stroke-width') || '3';
-        el.dataset.idx = String(idx);
-      });
-    }
-
-    function applyLogoStyleFX() {
-      const svg = logoContent.querySelector('svg');
-      if (!svg) return;
-      const fg = state.tintEnabled ? state.tintColor : getContrastColor(getActiveBgCss());
-      logoContent.style.color = fg;
-      if (state.isSvg) {
-        getSvgPaths().forEach(el => {
-          if (state.tintEnabled) {
-            if (el.dataset.origFill !== 'none') el.style.fill = state.tintColor;
-            if (el.dataset.origStroke && el.dataset.origStroke !== 'none') el.style.stroke = state.tintColor;
-          } else {
-            el.style.fill = '';
-            el.style.stroke = '';
+          const bb = el.getBBox();
+          if (Number.isFinite(bb.x) && Number.isFinite(bb.width)) {
+            cx = bb.x + bb.width / 2;
+            cy = bb.y + bb.height / 2;
           }
+        } catch (err) {}
+
+        const rawFill = el.getAttribute('fill');
+        const rawStroke = el.getAttribute('stroke');
+        const hasFill = rawFill !== 'none';
+        const hasStroke = Boolean(rawStroke && rawStroke !== 'none');
+        const fillCol = rawFill && rawFill !== 'none' && rawFill !== 'currentColor' ? rawFill : '#F4F4F5';
+        const strokeCol = rawStroke && rawStroke !== 'none' && rawStroke !== 'currentColor' ? rawStroke : (hasFill ? fillCol : '#F4F4F5');
+        const sw = parseFloat(el.getAttribute('stroke-width')) || Math.max(1.5, Math.min(box.w, box.h) * 0.022);
+
+        parts.push({
+          idx,
+          path2d: p2d,
+          len,
+          cx,
+          cy,
+          angle: Math.atan2(cy - scy, cx - scx),
+          fillCol,
+          strokeCol,
+          hasFill,
+          hasStroke,
+          sw
         });
-      }
-      if (state.shadowEnabled) {
-        const a = (state.shadowOpacity / 100).toFixed(2);
-        logoContent.style.filter = `drop-shadow(0 8px ${state.shadowBlur}px rgba(0,0,0,${a}))`;
-      } else {
-        logoContent.style.filter = 'none';
-      }
+      });
+
+      document.body.removeChild(host);
+      return parts;
     }
 
-    function updateStageAppearance() {
-      const bg = getActiveBgCss();
-      stageFrame.classList.toggle('checkerboard', state.bgMode === 'transparent');
-      stageFrame.style.backgroundColor = bg === 'transparent' ? 'transparent' : bg;
-      document.getElementById('safeAreaOverlay').classList.toggle('hidden', !state.safeArea);
+    function loadLogoSvg(raw, name) {
+      const norm = normalizeSvgString(raw);
+      if (!norm) { showToast('Invalid SVG file'); return; }
+      const { svg, box } = norm;
+      const xml = new XMLSerializer().serializeToString(svg);
+      const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const res = 768;
+        const aspect = box.w / box.h;
+        const bw = aspect >= 1 ? res : Math.round(res * aspect);
+        const bh = aspect >= 1 ? Math.round(res / aspect) : res;
+        const bmp = document.createElement('canvas');
+        bmp.width = Math.max(2, bw);
+        bmp.height = Math.max(2, bh);
+        bmp.getContext('2d').drawImage(img, 0, 0, bmp.width, bmp.height);
+        URL.revokeObjectURL(url);
 
+        state.hasLogo = true;
+        state.isSvg = true;
+        state.logoName = name;
+        state.rawSvg = xml;
+        state.svgBox = box;
+        state.svgParts = extractSvgParts(svg, box);
+        state.pathCount = state.svgParts.length;
+        state.logoAspect = aspect;
+        state.logoBitmap = bmp;
+        rebuildTintedBitmap();
+        updateAssetHeader();
+        state.currentTime = 0;
+        renderCurrentStage();
+        showToast(`Loaded ${name} (${state.pathCount} vector parts)`);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); showToast('Could not decode SVG'); };
+      img.src = url;
+    }
+
+    function loadLogoRaster(dataUrl, name) {
+      const img = new Image();
+      img.onload = () => {
+        const w = Math.max(2, img.naturalWidth || 400);
+        const h = Math.max(2, img.naturalHeight || 400);
+        const bmp = document.createElement('canvas');
+        bmp.width = w;
+        bmp.height = h;
+        bmp.getContext('2d').drawImage(img, 0, 0, w, h);
+
+        state.hasLogo = true;
+        state.isSvg = false;
+        state.logoName = name;
+        state.pathCount = 0;
+        state.svgParts = [];
+        state.logoAspect = w / h;
+        state.logoBitmap = bmp;
+        rebuildTintedBitmap();
+        updateAssetHeader();
+        state.currentTime = 0;
+        renderCurrentStage();
+        showToast(`Loaded ${name}`);
+      };
+      img.onerror = () => showToast('Could not load image');
+      img.src = dataUrl;
+    }
+
+    function updateAssetHeader() {
       const fname = document.getElementById('assetFilename');
       const badge = document.getElementById('assetBadge');
       const clearBtn = document.getElementById('btnAssetClear');
@@ -1127,15 +1221,888 @@
         badge.textContent = 'EMPTY';
         clearBtn.classList.add('hidden');
         emptyStageDrop.classList.remove('hidden');
-        logoAnchor.classList.add('hidden');
       } else {
         fname.textContent = state.logoName;
         badge.textContent = state.isSvg ? `SVG · ${state.pathCount}P` : 'IMAGE';
         clearBtn.classList.remove('hidden');
         emptyStageDrop.classList.add('hidden');
-        logoAnchor.classList.remove('hidden');
       }
-      applyLogoStyleFX();
+      stageFrame.classList.toggle('checkerboard', state.bgMode === 'transparent');
+      stageFrame.style.backgroundColor = state.bgMode === 'transparent' ? 'transparent' : getActiveBgCss();
+      document.getElementById('safeAreaOverlay').classList.toggle('hidden', !state.safeArea);
+    }
+
+    function drawLogoCentered(ctx, bmp, dw, dh) {
+      if (state.shadowEnabled) {
+        ctx.shadowColor = `rgba(0,0,0,${safeAlpha(state.shadowOpacity / 100)})`;
+        ctx.shadowBlur = Math.max(0, state.shadowBlur);
+        ctx.shadowOffsetY = 6;
+      }
+      ctx.drawImage(bmp, -dw / 2, -dh / 2, dw, dh);
+      if (state.shadowEnabled) {
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+      }
+    }
+
+    function drawVectorStroke(ctx, parts, box, dw, dh, p, cfg, isOut) {
+      const n = Math.max(1, parts.length);
+      const scale = Math.min(dw / Math.max(1, box.w), dh / Math.max(1, box.h));
+      const mode = cfg.mode || 'seq';
+      const dir = cfg.dir || 1;
+      const strokeOverride = state.tintEnabled ? state.tintColor : null;
+      const bgContrast = getContrastColor(getActiveBgCss());
+
+      ctx.save();
+      ctx.scale(scale, scale);
+      ctx.translate(-(box.x + box.w / 2), -(box.y + box.h / 2));
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      parts.forEach((part, idx) => {
+        const localStart = mode === 'sync' ? 0 : (idx / n) * 0.45;
+        const localSpan = mode === 'sync' ? 1 : 0.55;
+        let lp = clamp((p - localStart) / localSpan, 0, 1);
+        if (isOut) lp = 1 - lp;
+
+        const strokeColor = strokeOverride || part.strokeCol || bgContrast;
+        const fillColor = strokeOverride || part.fillCol || bgContrast;
+
+        if (mode === 'fillfade' || mode === 'fillout') {
+          const strokeP = clamp(lp / 0.72, 0, 1);
+          const fillP = clamp((lp - 0.65) / 0.35, 0, 1);
+          ctx.save();
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = Math.max(1.2, part.sw);
+          ctx.setLineDash([Math.max(1, part.len), Math.max(1, part.len)]);
+          ctx.lineDashOffset = (1 - strokeP) * part.len * dir;
+          ctx.globalAlpha *= safeAlpha(strokeP > 0 ? 1 : 0);
+          ctx.stroke(part.path2d);
+          if (part.hasFill && fillP > 0.01) {
+            ctx.setLineDash([]);
+            ctx.globalAlpha *= safeAlpha(fillP);
+            ctx.fillStyle = fillColor;
+            ctx.fill(part.path2d);
+          }
+          ctx.restore();
+        } else if (mode === 'dash') {
+          ctx.save();
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = Math.max(1.4, part.sw);
+          ctx.setLineDash([10, 7]);
+          ctx.lineDashOffset = (1 - lp) * 140 * dir;
+          ctx.globalAlpha *= safeAlpha(0.15 + 0.85 * lp);
+          ctx.stroke(part.path2d);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = Math.max(1.6, part.sw * (part.hasFill ? 1.15 : 1));
+          ctx.setLineDash([Math.max(1, part.len), Math.max(1, part.len)]);
+          ctx.lineDashOffset = (1 - lp) * part.len * dir;
+          ctx.stroke(part.path2d);
+          if (part.hasFill && lp > 0.78) {
+            ctx.setLineDash([]);
+            ctx.globalAlpha *= safeAlpha((lp - 0.78) / 0.22);
+            ctx.fillStyle = fillColor;
+            ctx.fill(part.path2d);
+          }
+          ctx.restore();
+        }
+      });
+      ctx.restore();
+    }
+
+    function drawVectorAssemble(ctx, parts, box, dw, dh, p, cfg, isOut) {
+      const n = Math.max(1, parts.length);
+      const scale = Math.min(dw / Math.max(1, box.w), dh / Math.max(1, box.h));
+      const mode = cfg.mode || 'radial';
+      const dist = (cfg.dist || 0.9) * Math.max(box.w, box.h);
+      const override = state.tintEnabled ? state.tintColor : null;
+      const q = isOut ? p : (1 - p);
+
+      ctx.save();
+      ctx.scale(scale, scale);
+      ctx.translate(-(box.x + box.w / 2), -(box.y + box.h / 2));
+
+      parts.forEach((part, idx) => {
+        const stag = (idx / n) * 0.35;
+        const lp = clamp((p - stag) / 0.65, 0, 1);
+        const lq = isOut ? lp : (1 - lp);
+        let ox = 0, oy = 0, rot = 0, sc = 1;
+        if (mode === 'radial') {
+          ox = Math.cos(part.angle) * dist * lq;
+          oy = Math.sin(part.angle) * dist * lq;
+          sc = safeScale(1 - 0.65 * lq);
+        } else if (mode === 'drop') {
+          oy = -dist * (isOut ? -1 : 1) * lq;
+        } else if (mode === 'rise') {
+          oy = dist * (isOut ? -1 : 1) * lq;
+        } else if (mode === 'zipper') {
+          ox = (idx % 2 === 0 ? -1 : 1) * dist * lq;
+        } else {
+          rot = (idx % 2 === 0 ? 1 : -1) * Math.PI * 1.4 * lq;
+          sc = safeScale(1 - 0.8 * lq);
+        }
+
+        ctx.save();
+        ctx.translate(part.cx + ox, part.cy + oy);
+        ctx.rotate(rot);
+        ctx.scale(sc, sc);
+        ctx.translate(-part.cx, -part.cy);
+        ctx.globalAlpha *= safeAlpha(isOut ? 1 - lp : lp);
+        if (part.hasFill) {
+          ctx.fillStyle = override || part.fillCol;
+          ctx.fill(part.path2d);
+        }
+        if (part.hasStroke) {
+          ctx.strokeStyle = override || part.strokeCol;
+          ctx.lineWidth = Math.max(1, part.sw);
+          ctx.stroke(part.path2d);
+        }
+        ctx.restore();
+      });
+      ctx.restore();
+      return q;
+    }
+
+    function drawSynthSlicesFallback(ctx, bmp, dw, dh, p, axis, count, isOut) {
+      const q = isOut ? p : 1 - p;
+      const bw = bmp.width, bh = bmp.height;
+      for (let i = 0; i < count; i++) {
+        const stag = (i / count) * 0.35;
+        const lp = clamp((p - stag) / 0.65, 0, 1);
+        const lq = isOut ? lp : 1 - lp;
+        const dir = i % 2 === 0 ? -1 : 1;
+        ctx.save();
+        ctx.globalAlpha *= safeAlpha(isOut ? 1 - lp : lp);
+        if (axis === 'h') {
+          const sy = (i / count) * bh, sh = bh / count;
+          const dy = -dh / 2 + (i / count) * dh, dhS = dh / count;
+          ctx.drawImage(bmp, 0, sy, bw, sh, -dw / 2 + dir * dw * 0.7 * lq, dy, dw, dhS + 0.5);
+        } else {
+          const sx = (i / count) * bw, sw = bw / count;
+          const dx = -dw / 2 + (i / count) * dw, dwS = dw / count;
+          ctx.drawImage(bmp, sx, 0, sw, bh, dx, -dh / 2 + dir * dh * 0.7 * lq, dwS + 0.5, dh);
+        }
+        ctx.restore();
+      }
+      return q;
+    }
+
+    function drawPolygonClip(ctx, cx, cy, r, sides, rotOffset) {
+      ctx.beginPath();
+      const rad = safeRadius(r);
+      for (let i = 0; i < sides; i++) {
+        const a = rotOffset + (i / sides) * Math.PI * 2;
+        const x = cx + Math.cos(a) * rad;
+        const y = cy + Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.clip();
+    }
+
+    function applyRgbSplit(ctx, bmp, dw, dh, offPx, alpha) {
+      const sw = Math.max(2, Math.round(dw));
+      const sh = Math.max(2, Math.round(dh));
+      scratchCanvas.width = sw;
+      scratchCanvas.height = sh;
+      const sx = scratchCanvas.getContext('2d');
+      sx.clearRect(0, 0, sw, sh);
+      sx.drawImage(bmp, 0, 0, sw, sh);
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = safeAlpha(alpha * 0.65);
+      ctx.drawImage(scratchCanvas, -dw / 2 - offPx, -dh / 2, dw, dh);
+      ctx.drawImage(scratchCanvas, -dw / 2 + offPx, -dh / 2, dw, dh);
+      ctx.restore();
+      ctx.save();
+      ctx.globalAlpha = safeAlpha(alpha);
+      ctx.drawImage(bmp, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+    }
+
+    function renderPresetEffect(ctx, preset, rawP, bmp, dw, dh, isOut) {
+      const fn = preset.fn;
+      const cfg = preset.cfg || {};
+      const p = clamp(rawP, 0, 1);
+      const ep = isOut ? p : evalEase(p);
+      const inv = isOut ? (1 - p) : ep;
+      const outInv = isOut ? p : (1 - ep);
+
+      switch (fn) {
+        case 'strokeDraw':
+          if (state.isSvg && state.svgParts.length > 0) drawVectorStroke(ctx, state.svgParts, state.svgBox, dw, dh, ep, cfg, false);
+          else drawSynthSlicesFallback(ctx, bmp, dw, dh, ep, 'h', 6, false);
+          return;
+        case 'strokeDrawOut':
+          if (state.isSvg && state.svgParts.length > 0) drawVectorStroke(ctx, state.svgParts, state.svgBox, dw, dh, ep, cfg, true);
+          else drawSynthSlicesFallback(ctx, bmp, dw, dh, ep, 'h', 6, true);
+          return;
+        case 'partAssemble':
+          if (state.isSvg && state.svgParts.length > 0) drawVectorAssemble(ctx, state.svgParts, state.svgBox, dw, dh, ep, cfg, false);
+          else drawSynthSlicesFallback(ctx, bmp, dw, dh, ep, 'v', 8, false);
+          return;
+        case 'partScatterOut':
+          if (state.isSvg && state.svgParts.length > 0) drawVectorAssemble(ctx, state.svgParts, state.svgBox, dw, dh, ep, cfg, true);
+          else drawSynthSlicesFallback(ctx, bmp, dw, dh, ep, 'v', 8, true);
+          return;
+        case 'irisClip':
+        case 'irisClipOut': {
+          const maxR = Math.hypot(dw, dh) * 0.56;
+          const r = safeRadius(maxR * inv);
+          ctx.save();
+          if (cfg.shape === 'diamond') drawPolygonClip(ctx, 0, 0, r * 1.15, 4, Math.PI / 4);
+          else if (cfg.shape === 'hex') drawPolygonClip(ctx, 0, 0, r * 1.05, 6, 0);
+          else { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip(); }
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'wedgeWipe':
+        case 'wedgeWipeOut': {
+          const maxR = Math.hypot(dw, dh) * 0.65;
+          const startA = -Math.PI / 2;
+          const sweep = Math.max(0.001, Math.PI * 2 * inv) * (cfg.dir || 1);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, maxR, startA, startA + sweep, sweep < 0);
+          ctx.closePath();
+          ctx.clip();
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'rectWipe':
+        case 'rectWipeOut': {
+          const m = cfg.mode || 'left';
+          ctx.save();
+          ctx.beginPath();
+          if (m === 'left') ctx.rect(-dw / 2, -dh / 2, dw * inv, dh);
+          else if (m === 'right') ctx.rect(dw / 2 - dw * inv, -dh / 2, dw * inv, dh);
+          else if (m === 'top') ctx.rect(-dw / 2, -dh / 2, dw, dh * inv);
+          else if (m === 'bottom') ctx.rect(-dw / 2, dh / 2 - dh * inv, dw, dh * inv);
+          else if (m === 'slitH') ctx.rect(-dw / 2, -(dh * inv) / 2, dw, dh * inv);
+          else ctx.rect(-(dw * inv) / 2, -dh / 2, dw * inv, dh);
+          ctx.clip();
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'diagWipe':
+        case 'diagWipeOut': {
+          const span = (dw + dh) * 1.1;
+          const prog = -dw / 2 - dh / 2 + span * inv;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(-dw / 2 - dh, -dh / 2 - dh);
+          ctx.lineTo(prog + dh, -dh / 2 - dh);
+          ctx.lineTo(prog - dh, dh / 2 + dh);
+          ctx.lineTo(-dw / 2 - dh, dh / 2 + dh);
+          ctx.closePath();
+          ctx.clip();
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'blinds':
+        case 'blindsOut': {
+          const count = cfg.count || 8;
+          ctx.save();
+          ctx.beginPath();
+          for (let i = 0; i < count; i++) {
+            if (cfg.axis === 'h') {
+              const y = -dh / 2 + (i / count) * dh;
+              ctx.rect(-dw / 2, y, dw, (dh / count) * inv + 0.5);
+            } else {
+              const x = -dw / 2 + (i / count) * dw;
+              ctx.rect(x, -dh / 2, (dw / count) * inv + 0.5, dh);
+            }
+          }
+          ctx.clip();
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'sliceSlide':
+          drawSynthSlicesFallback(ctx, bmp, dw, dh, ep, cfg.axis || 'h', cfg.count || 8, false);
+          return;
+        case 'sliceSlideOut':
+          drawSynthSlicesFallback(ctx, bmp, dw, dh, ep, cfg.axis || 'h', cfg.count || 8, true);
+          return;
+        case 'tileGrid':
+        case 'tileGridOut': {
+          const cols = cfg.cols || 4, rows = cfg.rows || 4;
+          const bw = bmp.width, bh = bmp.height;
+          const tw = dw / cols, th = dh / rows;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const idx = r * cols + c;
+              const stag = (idx / (cols * rows)) * 0.4;
+              const lp = clamp((ep - stag) / 0.6, 0, 1);
+              const lq = isOut ? lp : (1 - lp);
+              const sc = safeScale(isOut ? 1 - lp : lp);
+              const ox = cfg.mode === 'scatter' ? (seeded(idx + 1) - 0.5) * dw * 1.4 * lq : 0;
+              const oy = cfg.mode === 'scatter' ? (seeded(idx + 9) - 0.5) * dh * 1.4 * lq : 0;
+              ctx.save();
+              ctx.translate(-dw / 2 + c * tw + tw / 2 + ox, -dh / 2 + r * th + th / 2 + oy);
+              ctx.scale(sc, sc);
+              ctx.globalAlpha *= safeAlpha(isOut ? 1 - lp : lp);
+              ctx.drawImage(bmp, (c / cols) * bw, (r / rows) * bh, bw / cols, bh / rows, -tw / 2, -th / 2, tw + 0.5, th + 0.5);
+              ctx.restore();
+            }
+          }
+          return;
+        }
+        case 'optical':
+        case 'opticalOut': {
+          const blurPx = Math.max(0, (cfg.blur || 20) * outInv);
+          const sc = safeScale(isOut ? (1 + ((cfg.s1 || 1.2) - 1) * ep) : ((cfg.s0 || 1.2) + (1 - (cfg.s0 || 1.2)) * ep));
+          const bright = isOut ? (1 + ((cfg.b1 || 1) - 1) * ep) : ((cfg.b0 || 1) + (1 - (cfg.b0 || 1)) * ep);
+          ctx.save();
+          ctx.globalAlpha *= safeAlpha(inv);
+          ctx.filter = `blur(${blurPx.toFixed(1)}px) brightness(${Math.max(0.1, bright).toFixed(2)})`;
+          ctx.scale(sc, sc);
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'rgbSplit':
+        case 'rgbSplitOut':
+          applyRgbSplit(ctx, bmp, dw, dh, (cfg.amp || 0.14) * dw * outInv, inv);
+          return;
+        case 'sheenIn': {
+          ctx.save();
+          ctx.globalAlpha *= safeAlpha(ep);
+          ctx.translate(0, (1 - ep) * dh * 0.25);
+          drawLogoCentered(ctx, bmp, dw, dh);
+          const sx = -dw * 0.8 + ep * dw * 1.6;
+          ctx.globalCompositeOperation = 'source-atop';
+          const grad = ctx.createLinearGradient(sx - 40, -dh / 2, sx + 40, dh / 2);
+          grad.addColorStop(0, 'rgba(255,255,255,0)');
+          grad.addColorStop(0.5, 'rgba(255,255,255,0.65)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(-dw / 2, -dh / 2, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'tilt3d':
+        case 'tilt3dOut': {
+          const a = outInv * Math.PI * 0.5;
+          ctx.save();
+          ctx.globalAlpha *= safeAlpha(inv);
+          if (cfg.axis === 'x' || cfg.axis === 'horizon') {
+            ctx.scale(1, safeScale(Math.cos(a)));
+            if (cfg.axis === 'horizon') ctx.translate(0, outInv * dh * 0.4);
+          } else {
+            ctx.scale(safeScale(Math.cos(a)), 1);
+          }
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'springPop': {
+          const sp = easeElasticOut(p);
+          ctx.save();
+          ctx.globalAlpha *= safeAlpha(clamp(p * 2.5, 0, 1));
+          const s = safeScale((cfg.s0 || 0.1) + (1 - (cfg.s0 || 0.1)) * sp);
+          ctx.scale(s, s);
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'springOut': {
+          const back = p < 0.3 ? (1 + p * 0.6) : Math.max(0.01, 1.18 - (p - 0.3) * 1.7);
+          ctx.save();
+          ctx.globalAlpha *= safeAlpha(1 - p);
+          const s = safeScale(back);
+          ctx.scale(s, s);
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'squashDrop': {
+          const b = easeBounceOut(p);
+          const vy = (1 - b) * -dh * 0.85;
+          const sq = p < 0.9 ? Math.sin(p * Math.PI * 4) * (1 - p) * 0.25 : 0;
+          ctx.save();
+          ctx.translate(0, vy);
+          ctx.scale(safeScale(1 + sq), safeScale(1 - sq));
+          ctx.globalAlpha *= safeAlpha(clamp(p * 4, 0, 1));
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'crtBeam':
+        case 'crtBeamOut': {
+          const q = isOut ? p : 1 - p;
+          const sx = safeScale(q < 0.5 ? 1 + q * 0.8 : Math.max(0.02, 1.4 - (q - 0.5) * 2.7));
+          const sy = safeScale(q < 0.5 ? Math.max(0.03, 1 - q * 1.94) : 0.03);
+          ctx.save();
+          ctx.scale(sx, sy);
+          ctx.globalAlpha *= safeAlpha(isOut ? 1 - Math.pow(p, 2) : clamp(p * 3, 0, 1));
+          ctx.filter = `brightness(${(1 + q * 2.2).toFixed(2)})`;
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'liquidWave':
+        case 'liquidWaveOut': {
+          const amp = (cfg.amp || 0.16) * dw * outInv;
+          const freq = cfg.freq || 3;
+          const strips = 24;
+          const bh = bmp.height;
+          ctx.save();
+          ctx.globalAlpha *= safeAlpha(inv);
+          for (let i = 0; i < strips; i++) {
+            const sy = (i / strips) * bh;
+            const sh = bh / strips;
+            const dy = -dh / 2 + (i / strips) * dh;
+            const dx = Math.sin((i / strips) * Math.PI * freq + p * 8) * amp;
+            ctx.drawImage(bmp, 0, sy, bmp.width, sh, -dw / 2 + dx, dy, dw, dh / strips + 0.6);
+          }
+          ctx.restore();
+          return;
+        }
+        case 'glitchTear':
+        case 'glitchTearOut': {
+          const strips = 12;
+          const bh = bmp.height;
+          ctx.save();
+          ctx.globalAlpha *= safeAlpha(inv);
+          for (let i = 0; i < strips; i++) {
+            const step = Math.floor(p * 12);
+            const dx = (seeded(i * 7 + step) - 0.5) * dw * (cfg.amp || 0.2) * outInv;
+            ctx.drawImage(bmp, 0, (i / strips) * bh, bmp.width, bh / strips, -dw / 2 + dx, -dh / 2 + (i / strips) * dh, dw, dh / strips + 0.6);
+          }
+          ctx.restore();
+          return;
+        }
+        case 'transform':
+        case 'transformOut': {
+          ctx.save();
+          ctx.globalAlpha *= safeAlpha(inv);
+          const tx = isOut ? (cfg.tx || 0) * dw * ep : (cfg.tx || 0) * dw * (1 - ep);
+          const ty = isOut ? (cfg.ty || 0) * dh * ep : (cfg.ty || 0) * dh * (1 - ep);
+          const rot = isOut ? (cfg.rot || 0) * ep : (cfg.rot || 0) * (1 - ep);
+          const sc = safeScale(isOut ? 1 + ((cfg.s1 || 1) - 1) * ep : (cfg.s0 || 1) + (1 - (cfg.s0 || 1)) * ep);
+          const skx = isOut ? (cfg.skx || 0) * ep : (cfg.skx || 0) * (1 - ep);
+          ctx.translate(tx, ty);
+          ctx.rotate(rot);
+          ctx.transform(1, 0, skx, 1, 0, 0);
+          ctx.scale(sc, sc);
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'ipFloat': {
+          const a = p * Math.PI * 2;
+          const ox = cfg.fig8 ? Math.sin(a * 2) * dw * (cfg.ax || 0.08) : Math.sin(a) * dw * (cfg.ax || 0);
+          const oy = Math.sin(a) * dh * (cfg.ay || 0.08);
+          ctx.save(); ctx.translate(ox, oy); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipPulse': {
+          const s = cfg.beat
+            ? 1 + (Math.pow(Math.max(0, Math.sin(p * Math.PI * 2)), 4) + Math.pow(Math.max(0, Math.sin((p - 0.14) * Math.PI * 2)), 4)) * (cfg.amp || 0.14)
+            : 1 + Math.sin(p * Math.PI * 2) * (cfg.amp || 0.12);
+          ctx.save(); ctx.scale(safeScale(s), safeScale(s)); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipRotate': {
+          let r = 0;
+          if (cfg.mode === 'spin') r = p * (cfg.amp || Math.PI * 2);
+          else if (cfg.mode === 'tick') r = Math.sin(Math.floor(p * 8) * Math.PI / 2) * (cfg.amp || 0.18);
+          else r = Math.sin(p * Math.PI * 2) * (cfg.amp || 0.2);
+          ctx.save(); ctx.rotate(r); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipSquash': {
+          const sq = Math.sin(p * Math.PI * 4) * (cfg.amp || 0.14);
+          ctx.save(); ctx.scale(safeScale(1 + sq), safeScale(1 - sq)); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipShear': {
+          ctx.save(); ctx.transform(1, 0, Math.sin(p * Math.PI * 2) * (cfg.amp || 0.2), 1, 0, 0); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipOrbit': {
+          const a = p * Math.PI * 2;
+          ctx.save(); ctx.translate(Math.cos(a) * dw * (cfg.r || 0.08), Math.sin(a) * dh * (cfg.r || 0.08)); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipTilt3d': {
+          const s = Math.sin(p * Math.PI * 2);
+          ctx.save();
+          const sx = (cfg.axis === 'y' || cfg.axis === 'both') ? safeScale(1 - Math.abs(s) * 0.35) : 1;
+          const sy = (cfg.axis === 'x' || cfg.axis === 'both') ? safeScale(1 - Math.abs(Math.cos(p * Math.PI * 2)) * 0.3) : 1;
+          ctx.scale(sx, sy);
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'ipSheen': {
+          drawLogoCentered(ctx, bmp, dw, dh);
+          const sx = -dw * 0.75 + p * dw * 1.5;
+          ctx.save();
+          ctx.globalCompositeOperation = 'source-atop';
+          const g = ctx.createLinearGradient(sx - 35, -dh / 2, sx + 35, dh / 2);
+          g.addColorStop(0, 'rgba(255,255,255,0)');
+          g.addColorStop(0.5, 'rgba(255,255,255,0.62)');
+          g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(-dw / 2, -dh / 2, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'ipRgb':
+          applyRgbSplit(ctx, bmp, dw, dh, Math.sin(p * Math.PI * 2) * dw * (cfg.amp || 0.055), 1);
+          return;
+        case 'ipGlow': {
+          const b = 8 + Math.abs(Math.sin(p * Math.PI * 2)) * (cfg.blur || 22);
+          ctx.save();
+          ctx.shadowColor = state.tintEnabled ? state.tintColor : 'rgba(250,204,21,0.75)';
+          ctx.shadowBlur = b;
+          ctx.drawImage(bmp, -dw / 2, -dh / 2, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'ipBright': {
+          ctx.save();
+          ctx.filter = `brightness(${(1 + Math.abs(Math.sin(p * Math.PI * 2)) * (cfg.amp || 0.6)).toFixed(2)})`;
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'ipBlur': {
+          ctx.save();
+          ctx.filter = `blur(${(Math.abs(Math.sin(p * Math.PI * 2)) * (cfg.maxBlur || 7)).toFixed(1)}px)`;
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'ipStrokeDash':
+          if (state.isSvg && state.svgParts.length > 0) {
+            const scale = Math.min(dw / Math.max(1, state.svgBox.w), dh / Math.max(1, state.svgBox.h));
+            ctx.save();
+            ctx.scale(scale, scale);
+            ctx.translate(-(state.svgBox.x + state.svgBox.w / 2), -(state.svgBox.y + state.svgBox.h / 2));
+            state.svgParts.forEach(part => {
+              ctx.strokeStyle = state.tintEnabled ? state.tintColor : part.strokeCol;
+              ctx.lineWidth = Math.max(1.5, part.sw);
+              ctx.setLineDash([12, 8]);
+              ctx.lineDashOffset = -p * 120 * (cfg.speed || 1);
+              ctx.stroke(part.path2d);
+            });
+            ctx.restore();
+          } else {
+            ctx.save(); ctx.translate(Math.sin(p * Math.PI * 2) * dw * 0.04, 0); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          }
+          return;
+        case 'ipStrokeWidth':
+          if (state.isSvg && state.svgParts.length > 0) {
+            const scale = Math.min(dw / Math.max(1, state.svgBox.w), dh / Math.max(1, state.svgBox.h));
+            ctx.save();
+            ctx.scale(scale, scale);
+            ctx.translate(-(state.svgBox.x + state.svgBox.w / 2), -(state.svgBox.y + state.svgBox.h / 2));
+            state.svgParts.forEach(part => {
+              ctx.strokeStyle = state.tintEnabled ? state.tintColor : part.strokeCol;
+              ctx.lineWidth = Math.max(1, part.sw + Math.abs(Math.sin(p * Math.PI * 2)) * (cfg.amp || 3));
+              ctx.stroke(part.path2d);
+            });
+            ctx.restore();
+          } else {
+            const s = safeScale(1 + Math.sin(p * Math.PI * 2) * 0.08);
+            ctx.save(); ctx.scale(s, s); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          }
+          return;
+        case 'ipPartWave':
+        case 'ipPartScale':
+        case 'ipPartSpin':
+          if (state.isSvg && state.svgParts.length > 0) {
+            const scale = Math.min(dw / Math.max(1, state.svgBox.w), dh / Math.max(1, state.svgBox.h));
+            ctx.save();
+            ctx.scale(scale, scale);
+            ctx.translate(-(state.svgBox.x + state.svgBox.w / 2), -(state.svgBox.y + state.svgBox.h / 2));
+            state.svgParts.forEach((part, idx) => {
+              const phase = p * Math.PI * 2 + idx * 0.65;
+              ctx.save();
+              ctx.translate(part.cx, part.cy + (fn === 'ipPartWave' ? Math.sin(phase) * state.svgBox.h * 0.06 : 0));
+              if (fn === 'ipPartSpin') ctx.rotate(phase);
+              if (fn === 'ipPartScale') { const sc = safeScale(1 + Math.sin(phase) * 0.16); ctx.scale(sc, sc); }
+              ctx.translate(-part.cx, -part.cy);
+              ctx.fillStyle = state.tintEnabled ? state.tintColor : part.fillCol;
+              ctx.fill(part.path2d);
+              ctx.restore();
+            });
+            ctx.restore();
+          } else {
+            ctx.save(); ctx.translate(0, Math.sin(p * Math.PI * 2) * dh * 0.06); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          }
+          return;
+        case 'ipWave': {
+          const strips = 20;
+          const bh = bmp.height;
+          for (let i = 0; i < strips; i++) {
+            const dx = Math.sin((i / strips) * Math.PI * (cfg.freq || 4) + p * Math.PI * 2) * dw * (cfg.amp || 0.055);
+            ctx.drawImage(bmp, 0, (i / strips) * bh, bmp.width, bh / strips, -dw / 2 + dx, -dh / 2 + (i / strips) * dh, dw, dh / strips + 0.6);
+          }
+          return;
+        }
+        case 'ipGlitch': {
+          const strips = 10;
+          const step = Math.floor(p * 12);
+          for (let i = 0; i < strips; i++) {
+            const dx = (seeded(i * 11 + step) - 0.5) * dw * (cfg.amp || 0.08);
+            ctx.drawImage(bmp, 0, (i / strips) * bmp.height, bmp.width, bmp.height / strips, -dw / 2 + dx, -dh / 2 + (i / strips) * dh, dw, dh / strips + 0.6);
+          }
+          return;
+        }
+        case 'ipScan': {
+          drawLogoCentered(ctx, bmp, dw, dh);
+          const y = -dh / 2 + p * dh;
+          ctx.save();
+          ctx.fillStyle = 'rgba(250,204,21,0.55)';
+          ctx.fillRect(-dw * 0.6, y - 2, dw * 1.2, 4);
+          ctx.restore();
+          return;
+        }
+        case 'ipFlicker': {
+          const f = 0.55 + 0.45 * Math.sin(p * Math.PI * 12);
+          ctx.save(); ctx.globalAlpha *= safeAlpha(f); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipSlices': {
+          const count = cfg.count || 8;
+          for (let i = 0; i < count; i++) {
+            const off = Math.sin(p * Math.PI * 2 + i * 0.7) * (cfg.axis === 'h' ? dw : dh) * 0.05;
+            if (cfg.axis === 'h') ctx.drawImage(bmp, 0, (i / count) * bmp.height, bmp.width, bmp.height / count, -dw / 2 + off, -dh / 2 + (i / count) * dh, dw, dh / count + 0.5);
+            else ctx.drawImage(bmp, (i / count) * bmp.width, 0, bmp.width / count, bmp.height, -dw / 2 + (i / count) * dw, -dh / 2 + off, dw / count + 0.5, dh);
+          }
+          return;
+        }
+        case 'ipRadar': {
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(250,204,21,0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, safeRadius(Math.max(dw, dh) * (0.25 + p * 0.55)), 0, Math.PI * 2);
+          ctx.globalAlpha = safeAlpha(1 - p);
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+        case 'ipIrisBreath': {
+          const r = safeRadius(Math.hypot(dw, dh) * (0.38 + Math.sin(p * Math.PI * 2) * 0.14));
+          ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip(); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipHop': {
+          ctx.save(); ctx.translate(0, -Math.abs(Math.sin(p * Math.PI * 2)) * dh * (cfg.amp || 0.1)); drawLogoCentered(ctx, bmp, dw, dh); ctx.restore();
+          return;
+        }
+        case 'ipWobble': {
+          const a = p * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(Math.sin(a * 2) * 0.1);
+          ctx.scale(safeScale(1 + Math.sin(a * 3) * 0.06), safeScale(1 - Math.sin(a * 3) * 0.06));
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.restore();
+          return;
+        }
+        case 'ipHalo': {
+          drawLogoCentered(ctx, bmp, dw, dh);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(250,204,21,0.5)';
+          ctx.lineWidth = 2;
+          ctx.globalAlpha = safeAlpha(1 - p);
+          const r = safeRadius(Math.max(dw, dh) * (0.35 + p * 0.5));
+          ctx.translate(0, 0);
+          ctx.rotate(Math.PI / 4);
+          ctx.strokeRect(-r / 2, -r / 2, r, r);
+          ctx.restore();
+          return;
+        }
+      }
+      drawLogoCentered(ctx, bmp, dw, dh);
+    }
+
+    function renderFrame(ctx, W, H, time) {
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      const bg = getActiveBgCss();
+      if (bg !== 'transparent') {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+      }
+      if (!state.hasLogo || !state.logoBitmap) {
+        ctx.restore();
+        return;
+      }
+
+      const bmp = getActiveBitmap();
+      const { dw, dh } = getLogoDrawRect(W, H);
+      const cx = (state.posX / 100) * W;
+      const cy = (state.posY / 100) * H;
+      const baseAlpha = safeAlpha(state.opacity / 100);
+
+      let cursor = state.preDelay;
+      let activePhase = 'hold';
+      let localP = 1;
+
+      if (time < cursor) {
+        ctx.restore();
+        return;
+      }
+      if (state.enableIn) {
+        if (time <= cursor + state.durIn) {
+          activePhase = 'in';
+          localP = clamp((time - cursor) / Math.max(0.01, state.durIn), 0, 1);
+        }
+        cursor += state.durIn;
+      }
+      if (activePhase === 'hold' && state.enableHold) {
+        if (time <= cursor + state.durHold) {
+          activePhase = 'hold';
+          localP = 1;
+        }
+        cursor += state.durHold;
+      }
+      if (activePhase === 'hold' && state.enableInplace && time > (state.preDelay + (state.enableIn ? state.durIn : 0) + (state.enableHold ? state.durHold : 0))) {
+        if (time <= cursor + state.durInplace) {
+          activePhase = 'inplace';
+          localP = clamp((time - cursor) / Math.max(0.01, state.durInplace), 0, 1);
+        }
+        cursor += state.durInplace;
+      }
+      if (state.enableOut && time > cursor - state.durOut + (time >= cursor ? 0 : 0)) {
+        const outStart = getTotalDuration() - state.durOut;
+        if (time >= outStart) {
+          activePhase = 'out';
+          localP = clamp((time - outStart) / Math.max(0.01, state.durOut), 0, 1);
+        }
+      }
+
+      ctx.translate(cx, cy);
+      ctx.rotate((state.rotation * Math.PI) / 180);
+      ctx.globalAlpha = baseAlpha;
+
+      if (activePhase === 'in') {
+        const p = ALL_PRESET_MAP.get(state.selectedIn) || IN_PRESETS[0];
+        renderPresetEffect(ctx, p, localP, bmp, dw, dh, false);
+      } else if (activePhase === 'hold') {
+        drawLogoCentered(ctx, bmp, dw, dh);
+      } else if (activePhase === 'inplace') {
+        const p = ALL_PRESET_MAP.get(state.selectedInplace) || INPLACE_PRESETS[0];
+        renderPresetEffect(ctx, p, localP, bmp, dw, dh, false);
+      } else if (activePhase === 'out') {
+        const p = ALL_PRESET_MAP.get(state.selectedOut) || OUT_PRESETS[0];
+        renderPresetEffect(ctx, p, localP, bmp, dw, dh, true);
+      }
+      ctx.restore();
+    }
+
+    function renderCurrentStage() {
+      const ctx = stageCanvas.getContext('2d');
+      renderFrame(ctx, stageCanvas.width, stageCanvas.height, state.currentTime);
+      updateTimelineReadout();
+    }
+
+    function startRafLoop() {
+      if (rafId) cancelAnimationFrame(rafId);
+      lastRafTs = performance.now();
+      const tick = (now) => {
+        const dt = Math.min(0.1, (now - lastRafTs) / 1000);
+        lastRafTs = now;
+        if (state.isPlaying && !state.isExporting && state.hasLogo) {
+          const total = getTotalDuration();
+          let nextT = state.currentTime + dt * state.speed;
+          if (nextT >= total) {
+            if (state.loop) nextT = nextT % total;
+            else { nextT = total; state.isPlaying = false; updatePlayPauseIcon(); }
+          }
+          state.currentTime = nextT;
+          renderCurrentStage();
+        }
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function runAuditAll() {
+      const size = 64;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const cx = c.getContext('2d', { willReadFrequently: true });
+
+      const dummy = document.createElement('canvas');
+      dummy.width = 64; dummy.height = 64;
+      const dx = dummy.getContext('2d');
+      dx.fillStyle = '#FACC15';
+      dx.fillRect(10, 10, 44, 44);
+
+      const savedBmp = state.logoBitmap;
+      const savedHas = state.hasLogo;
+      const savedIsSvg = state.isSvg;
+      state.logoBitmap = dummy;
+      state.hasLogo = true;
+      state.isSvg = false;
+
+      const all = [...IN_PRESETS, ...INPLACE_PRESETS, ...OUT_PRESETS];
+      let passed = 0;
+
+      const hashCanvas = () => {
+        const d = cx.getImageData(0, 0, size, size).data;
+        let h = 2166136261;
+        for (let i = 0; i < d.length; i += 16) {
+          h ^= d[i] + (d[i + 1] << 8) + (d[i + 3] << 16);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h;
+      };
+
+      all.forEach(p => {
+        const isOut = p.id.startsWith('out_');
+        cx.clearRect(0, 0, size, size);
+        cx.save(); cx.translate(size / 2, size / 2);
+        renderPresetEffect(cx, p, 0.15, dummy, 40, 40, isOut);
+        cx.restore();
+        const h1 = hashCanvas();
+
+        cx.clearRect(0, 0, size, size);
+        cx.save(); cx.translate(size / 2, size / 2);
+        renderPresetEffect(cx, p, 0.5, dummy, 40, 40, isOut);
+        cx.restore();
+        const h2 = hashCanvas();
+
+        cx.clearRect(0, 0, size, size);
+        cx.save(); cx.translate(size / 2, size / 2);
+        renderPresetEffect(cx, p, 0.85, dummy, 40, 40, isOut);
+        cx.restore();
+        const h3 = hashCanvas();
+
+        if (h1 !== h2 || h2 !== h3 || h1 !== h3) passed++;
+      });
+
+      state.logoBitmap = savedBmp;
+      state.hasLogo = savedHas;
+      state.isSvg = savedIsSvg;
+
+      const badge = document.getElementById('auditBadgeText');
+      const btn = document.getElementById('btnAuditAll');
+      badge.textContent = `${passed}/${all.length} OK`;
+      btn.classList.toggle('border-[#22C55E]', passed === all.length);
+      btn.classList.toggle('text-[#22C55E]', passed === all.length);
+      btn.classList.toggle('border-[#FB7185]', passed !== all.length);
+      btn.classList.toggle('text-[#FB7185]', passed !== all.length);
+      showToast(`Audit: ${passed}/${all.length} presets verified`);
     }
 
     function updateStageAspectSize() {
@@ -1149,366 +2116,10 @@
       if (fh > availH) { fh = availH; fw = fh * (rw / rh); }
       stageFrame.style.width = `${Math.round(fw)}px`;
       stageFrame.style.height = `${Math.round(fh)}px`;
-      applyAnchorTransform();
-    }
-
-    function applyAnchorTransform() {
-      const fw = stageFrame.clientWidth || 640;
-      const fh = stageFrame.clientHeight || 360;
-      const sizePx = Math.min(fw, fh) * (state.scale / 100);
-      logoAnchor.style.left = `${state.posX}%`;
-      logoAnchor.style.top = `${state.posY}%`;
-      logoAnchor.style.opacity = String(state.opacity / 100);
-      logoAnchor.style.transform = `translate(-50%, -50%) rotate(${state.rotation}deg)`;
-      logoStageInner.style.width = `${Math.round(sizePx)}px`;
-      logoStageInner.style.height = `${Math.round(sizePx)}px`;
-    }
-
-    function loadLogoSvg(raw, name) {
-      const clean = sanitizeAndPrepareSvg(raw);
-      if (!clean) { showToast('Invalid SVG file'); return; }
-      state.hasLogo = true;
-      state.isSvg = true;
-      state.rawSvg = clean;
-      state.logoName = name;
-      logoContent.innerHTML = clean;
-      precomputeSvgMetrics();
-      updateStageAppearance();
-      buildMasterTimeline(true);
-      showToast(`Loaded ${name} (${state.pathCount} paths)`);
-    }
-
-    function loadLogoRaster(dataUrl, name) {
-      const img = new Image();
-      img.onload = () => {
-        const w = img.naturalWidth || 400;
-        const h = img.naturalHeight || 400;
-        state.hasLogo = true;
-        state.isSvg = false;
-        state.pathCount = 0;
-        state.rasterSrc = dataUrl;
-        state.logoName = name;
-        logoContent.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet"><image href="${dataUrl}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" /></svg>`;
-        updateStageAppearance();
-        buildMasterTimeline(true);
-        showToast(`Loaded ${name}`);
-      };
-      img.src = dataUrl;
-    }
-
-    function resetLogoVisualProps() {
-      gsap.set(logoStageInner, {
-        clearProps: 'transform,opacity,filter,clipPath',
-        x: 0, y: 0, scale: 1, scaleX: 1, scaleY: 1, skewX: 0, skewY: 0,
-        rotation: 0, rotationX: 0, rotationY: 0, opacity: 1,
-        filter: 'none', clipPath: 'inset(0% 0% 0% 0%)', transformPerspective: 900
-      });
-      gsap.set(sheenLayer, { opacity: 0, xPercent: -130 });
-      getSvgPaths().forEach(el => {
-        gsap.set(el, {
-          clearProps: 'transform,opacity,strokeDasharray,strokeDashoffset,strokeWidth,filter,fillOpacity,strokeOpacity',
-          opacity: 1, scale: 1, scaleX: 1, scaleY: 1, skewX: 0, skewY: 0, x: 0, y: 0,
-          rotation: 0, rotationX: 0, rotationY: 0, transformOrigin: 'center center'
-        });
-        el.removeAttribute('stroke-dasharray');
-      });
-      applyLogoStyleFX();
-    }
-
-    function getStaggerObj(dur) {
-      const amt = (state.staggerSpread / 100) * dur * 0.55;
-      return { amount: amt, from: state.staggerOrder };
-    }
-
-    function seeded(i) {
-      const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
-      return x - Math.floor(x);
-    }
-
-    function addInPhase(tl, preset, startAt, dur, ease) {
-      const t = logoStageInner;
-      const paths = getSvgPaths();
-      const hasPaths = paths.length > 0;
-      const c = preset.cfg || {};
-      const v = preset.variant || 0;
-      const sign = preset.tier % 2 === 1 ? -1 : 1;
-      const stag = getStaggerObj(dur);
-
-      if (preset.kind === 'draw' && hasPaths) {
-        const d = (c.dir || 1) * sign;
-        if (c.mode === 'dash' || c.mode === 'dot' || c.mode === 'cad') {
-          const da = c.mode === 'dot' ? '2 7' : '8 6';
-          paths.forEach(el => gsap.set(el, { strokeDasharray: da, strokeDashoffset: 140 * d, opacity: 0.15 }));
-          tl.to(paths, { strokeDashoffset: 0, opacity: 1, duration: dur, stagger: stag, ease }, startAt);
-        } else if (c.mode === 'fillfade' || c.mode === 'weight') {
-          paths.forEach(el => {
-            const l = parseFloat(el.dataset.len || '140');
-            gsap.set(el, { strokeDasharray: l, strokeDashoffset: l * d, fillOpacity: 0, strokeWidth: c.mode === 'weight' ? 0.5 : el.dataset.origSw });
-          });
-          tl.to(paths, { strokeDashoffset: 0, strokeWidth: (_, el) => el.dataset.origSw || 3, duration: dur * 0.72, stagger: stag, ease }, startAt)
-            .to(paths, { fillOpacity: 1, duration: dur * 0.28, ease: 'power2.out' }, startAt + dur * 0.72);
-        } else {
-          paths.forEach(el => {
-            const l = parseFloat(el.dataset.len || '140');
-            gsap.set(el, { strokeDasharray: l, strokeDashoffset: l * d, opacity: 1 });
-          });
-          tl.to(paths, {
-            strokeDashoffset: 0,
-            filter: c.mode === 'glow' ? 'drop-shadow(0 0 10px rgba(250,204,21,0.7))' : 'none',
-            duration: dur * 0.85,
-            stagger: c.mode === 'sync' ? 0 : stag,
-            ease
-          }, startAt);
-        }
-        return;
-      }
-
-      if (preset.kind === 'assemble' && hasPaths) {
-        const m = c.mode;
-        if (m === 'radial' || m === 'implode') {
-          const dist = (c.dist || 120) * (m === 'implode' ? -1 : 1) * sign;
-          tl.fromTo(paths, { opacity: 0, x: (_, el) => Math.cos(parseFloat(el.dataset.angle || 0)) * dist, y: (_, el) => Math.sin(parseFloat(el.dataset.angle || 0)) * dist, scale: 0.25 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: dur, stagger: stag, ease }, startAt);
-        } else if (m === 'drop' || m === 'rise') {
-          tl.fromTo(paths, { opacity: 0, y: (c.y || -140) * sign }, { opacity: 1, y: 0, duration: dur, stagger: stag, ease }, startAt);
-        } else if (m === 'slide' || m === 'zipper') {
-          tl.fromTo(paths, { opacity: 0, x: (i) => (m === 'zipper' ? (i % 2 ? -1 : 1) : 1) * (c.x || 140) * sign }, { opacity: 1, x: 0, duration: dur, stagger: stag, ease }, startAt);
-        } else if (m === 'vortex' || m === 'orbit' || m === 'domino' || m === 'fan') {
-          tl.fromTo(paths, { opacity: 0, rotation: (c.rot || 180) * sign, scale: 0.2 }, { opacity: 1, rotation: 0, scale: 1, duration: dur, stagger: stag, ease }, startAt);
-        } else if (m === 'hinge' || m === 'tile') {
-          tl.fromTo(paths, { opacity: 0, rotationX: (c.rx || 0) * sign, rotationY: (c.ry || 0) * sign }, { opacity: 1, rotationX: 0, rotationY: 0, duration: dur, stagger: stag, ease }, startAt);
-        } else if (m === 'slat' || m === 'accordion') {
-          tl.fromTo(paths, { opacity: 0, scaleX: m === 'slat' ? 0 : 1, scaleY: m === 'accordion' ? 0 : 1 }, { opacity: 1, scaleX: 1, scaleY: 1, duration: dur, stagger: stag, ease }, startAt);
-        } else if (m === 'scatter') {
-          tl.fromTo(paths, { opacity: 0, x: (i) => (seeded(i + v) - 0.5) * 180, y: (i) => (seeded(i + v + 9) - 0.5) * 180, scale: 0.3 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: dur, stagger: stag, ease }, startAt);
-        } else {
-          tl.fromTo(paths, { opacity: 0, scale: c.s || 0.1 }, { opacity: 1, scale: 1, duration: dur, stagger: stag, ease }, startAt);
-        }
-        return;
-      }
-
-      if (preset.kind === 'clip') {
-        tl.fromTo(t, { clipPath: c.from, opacity: 0.25, scale: 1.04 }, { clipPath: c.to, opacity: 1, scale: 1, duration: dur, ease }, startAt);
-        return;
-      }
-
-      if (preset.kind === 'optical') {
-        if (c.rgb) {
-          tl.fromTo(t, { opacity: 0, filter: `drop-shadow(${-c.rgb * sign}px 0 0 rgba(56,189,248,0.75)) drop-shadow(${c.rgb * sign}px 0 0 rgba(250,204,21,0.75)) blur(6px)` }, { opacity: 1, filter: 'drop-shadow(0 0 0 transparent) blur(0px)', duration: dur, ease }, startAt);
-        } else if (c.sheen) {
-          tl.fromTo(t, { opacity: 0, y: (c.y || 24) * sign, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: dur, ease }, startAt)
-            .fromTo(sheenLayer, { opacity: 0.9, xPercent: -130 }, { opacity: 0, xPercent: 145, duration: dur * 0.85, ease: 'power2.inOut' }, startAt + dur * 0.1);
-        } else {
-          const fFrom = `blur(${c.blur || 16}px) brightness(${c.bright || 1}) contrast(${c.contrast || 1})`;
-          tl.fromTo(t, { opacity: 0, scale: c.s || 1, scaleX: c.sx || c.s || 1, scaleY: c.sy || c.s || 1, filter: fFrom }, { opacity: 1, scale: 1, scaleX: 1, scaleY: 1, filter: 'blur(0px) brightness(1) contrast(1)', duration: dur, ease }, startAt);
-        }
-        return;
-      }
-
-      if (preset.kind === 'depth') {
-        tl.fromTo(t, { opacity: 0, rotationX: (c.rx || 0) * sign, rotationY: (c.ry || 0) * sign, rotation: (c.rot || 0) * sign, x: (c.x || 0) * sign, y: (c.y || 0) * sign, scale: c.s || 1, filter: c.blur ? `blur(${c.blur}px)` : 'none' }, { opacity: 1, rotationX: 0, rotationY: 0, rotation: 0, x: 0, y: 0, scale: 1, filter: 'none', duration: dur, ease }, startAt);
-        return;
-      }
-
-      if (preset.kind === 'glitch') {
-        if (c.mode === 'crt') {
-          tl.fromTo(t, { opacity: 0, scaleY: 0.04, scaleX: 1.5, filter: 'brightness(2.8)' }, { opacity: 1, scaleY: 1, scaleX: 1, filter: 'brightness(1)', duration: dur, ease }, startAt);
-        } else {
-          tl.fromTo(t, { opacity: 0, x: -20 * sign, skewX: 18 * sign, filter: 'contrast(2.2) brightness(1.6)' }, { opacity: 1, x: 0, skewX: 0, filter: 'none', duration: dur, ease: 'steps(6)' }, startAt);
-        }
-        return;
-      }
-
-      tl.fromTo(t, { opacity: 0, x: (c.x || 0) * sign, y: (c.y || 0) * sign, scale: c.s || 1, scaleX: c.sx || c.s || 1, scaleY: c.sy || c.s || 1, skewX: (c.skewX || 0) * sign, skewY: (c.skewY || 0) * sign, rotation: (c.rot || 0) * sign }, { opacity: 1, x: 0, y: 0, scale: 1, scaleX: 1, scaleY: 1, skewX: 0, skewY: 0, rotation: 0, duration: dur, ease }, startAt);
-    }
-
-    function addInplacePhase(tl, preset, startAt, dur) {
-      const t = logoStageInner;
-      const paths = getSvgPaths();
-      const hasPaths = paths.length > 0;
-      const c = preset.cfg || {};
-      const sign = preset.tier % 2 === 1 ? -1 : 1;
-      const h = dur / 2;
-      const q = dur / 4;
-
-      if (hasPaths && ['dashmarch', 'strokepulse', 'pathwave', 'pathshimmer', 'huewave', 'pathscale', 'pathspin'].includes(preset.kind)) {
-        if (preset.kind === 'dashmarch') {
-          paths.forEach(el => el.setAttribute('stroke-dasharray', '10 6'));
-          tl.to(paths, { strokeDashoffset: (c.offset || -80) * sign, duration: dur, ease: 'none' }, startAt);
-        } else if (preset.kind === 'strokepulse') {
-          tl.to(paths, { strokeWidth: c.sw || 8, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-        } else if (preset.kind === 'pathwave') {
-          tl.to(paths, { y: (c.y || -10) * sign, duration: h * 0.65, stagger: { amount: dur * 0.35, from: state.staggerOrder, yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt);
-        } else if (preset.kind === 'pathshimmer') {
-          tl.to(paths, { opacity: c.op || 0.35, duration: 0.16, stagger: { amount: dur * 0.6, from: state.staggerOrder, yoyo: true, repeat: 1 } }, startAt);
-        } else if (preset.kind === 'huewave') {
-          tl.to(paths, { filter: 'hue-rotate(180deg)', duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-        } else if (preset.kind === 'pathscale') {
-          tl.to(paths, { scale: c.s || 1.16, duration: q, stagger: { amount: dur * 0.4, from: state.staggerOrder, yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt);
-        } else {
-          tl.to(paths, { rotation: 360 * sign, duration: dur, stagger: 0.03, ease: 'none' }, startAt);
-        }
-        return;
-      }
-
-      const k = preset.kind;
-      if (k === 'float') tl.to(t, { y: (c.y || -12) * sign, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'breathe') tl.to(t, { scale: c.s || 1.07, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'heartbeat') tl.to(t, { scale: c.s || 1.1, duration: dur * 0.14, yoyo: true, repeat: 3, ease: 'power2.inOut' }, startAt + dur * 0.12);
-      else if (k === 'sheen') tl.fromTo(sheenLayer, { opacity: 0.9, xPercent: -130 }, { opacity: 0, xPercent: 145, duration: dur * 0.85, ease: 'power2.inOut' }, startAt + dur * 0.08);
-      else if (k === 'gyro') tl.to(t, { rotationX: (c.rx || 14) * sign, rotationY: (c.ry || 18) * sign, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'orbit' || k === 'fig8') tl.to(t, { x: (c.x || 12) * sign, duration: q, yoyo: true, repeat: 3, ease: 'sine.inOut' }, startAt).to(t, { y: (c.y || 8) * sign, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'sway' || k === 'tick') tl.to(t, { rotation: (c.rot || 7) * sign, duration: q, yoyo: true, repeat: 3, ease: k === 'tick' ? 'steps(2)' : 'sine.inOut' }, startAt);
-      else if (k === 'flicker') tl.to(t, { opacity: 0.45, duration: 0.08, yoyo: true, repeat: 5, ease: 'none' }, startAt + dur * 0.2);
-      else if (k === 'rgbpulse') tl.to(t, { filter: 'drop-shadow(-6px 0 0 rgba(56,189,248,0.65)) drop-shadow(6px 0 0 rgba(250,204,21,0.65))', duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'glowpulse') tl.to(t, { filter: 'drop-shadow(0 0 22px rgba(250,204,21,0.65))', duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'jiggle') tl.to(t, { scaleX: c.sx || 1.08, scaleY: c.sy || 0.93, duration: q, yoyo: true, repeat: 3, ease: 'sine.inOut' }, startAt);
-      else if (k === 'spin') tl.to(t, { rotation: 360 * sign, duration: dur, ease: 'none' }, startAt);
-      else if (k === 'pivoty') tl.to(t, { rotationY: (c.ry || 26) * sign, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'pivotx') tl.to(t, { rotationX: (c.rx || 22) * sign, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'shear') tl.to(t, { skewX: (c.skewX || 8) * sign, duration: q, yoyo: true, repeat: 3, ease: 'sine.inOut' }, startAt);
-      else if (k === 'glitchbuzz') tl.to(t, { x: 5 * sign, y: -3, duration: 0.06, repeat: 6, yoyo: true, ease: 'none' }, startAt + dur * 0.25);
-      else if (k === 'brightpulse') tl.to(t, { filter: `brightness(${c.b || 1.45})`, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else if (k === 'parallax') tl.to(t, { y: -8 * sign, rotationX: 10 * sign, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-      else tl.to(t, { opacity: c.op || 0.6, duration: h, yoyo: true, repeat: 1, ease: 'sine.inOut' }, startAt);
-    }
-
-    function addOutPhase(tl, preset, startAt, dur, ease) {
-      const t = logoStageInner;
-      const paths = getSvgPaths();
-      const hasPaths = paths.length > 0;
-      const c = preset.cfg || {};
-      const sign = preset.tier % 2 === 1 ? -1 : 1;
-      const stag = getStaggerObj(dur);
-
-      if (preset.kind === 'drawout' && hasPaths) {
-        paths.forEach(el => { const l = parseFloat(el.dataset.len || '140'); el.style.strokeDasharray = String(l); });
-        tl.to(paths, { strokeDashoffset: (_, el) => parseFloat(el.dataset.len || '140') * (c.dir || 1) * sign, opacity: 0, duration: dur * 0.85, stagger: c.mode === 'sync' ? 0 : stag, ease: 'power3.in' }, startAt);
-        return;
-      }
-
-      if (preset.kind === 'scatterout' && hasPaths) {
-        const m = c.mode;
-        if (m === 'radial') tl.to(paths, { x: (_, el) => Math.cos(parseFloat(el.dataset.angle || 0)) * (c.dist || 140) * sign, y: (_, el) => Math.sin(parseFloat(el.dataset.angle || 0)) * (c.dist || 140) * sign, opacity: 0, scale: 0.2, duration: dur, stagger: stag, ease: 'power3.in' }, startAt);
-        else if (m === 'drop' || m === 'rise') tl.to(paths, { y: (c.y || 150) * sign, opacity: 0, duration: dur, stagger: stag, ease: 'power3.in' }, startAt);
-        else if (m === 'vortex' || m === 'domino') tl.to(paths, { rotation: (c.rot || -200) * sign, scale: 0.1, opacity: 0, duration: dur, stagger: stag, ease: 'power3.in' }, startAt);
-        else if (m === 'hinge' || m === 'tile') tl.to(paths, { rotationX: (c.rx || 0) * sign, rotationY: (c.ry || 0) * sign, opacity: 0, duration: dur, stagger: stag, ease: 'power3.in' }, startAt);
-        else tl.to(paths, { x: (i) => (i % 2 ? -1 : 1) * (c.x || 130) * sign, opacity: 0, duration: dur, stagger: stag, ease: 'power3.in' }, startAt);
-        return;
-      }
-
-      if (preset.kind === 'clipout') {
-        tl.to(t, { clipPath: c.to, opacity: 0.15, scale: 0.94, duration: dur, ease: 'power3.in' }, startAt);
-        return;
-      }
-
-      if (preset.kind === 'optout') {
-        if (c.rgb) tl.to(t, { opacity: 0, filter: `drop-shadow(${-c.rgb * sign}px 0 0 rgba(56,189,248,0.75)) drop-shadow(${c.rgb * sign}px 0 0 rgba(250,204,21,0.75)) blur(8px)`, duration: dur, ease: 'power2.in' }, startAt);
-        else tl.to(t, { opacity: 0, y: (c.y || 0) * sign, scale: c.s || 1, filter: `blur(${c.blur || 16}px) brightness(${c.bright || 1})`, duration: dur, ease: 'power2.in' }, startAt);
-        return;
-      }
-
-      if (preset.kind === 'depthout') {
-        tl.to(t, { opacity: 0, rotationX: (c.rx || 0) * sign, rotationY: (c.ry || 0) * sign, y: (c.y || 0) * sign, scale: c.s || 1, filter: c.blur ? `blur(${c.blur}px)` : 'none', duration: dur, ease: 'power3.in' }, startAt);
-        return;
-      }
-
-      if (preset.kind === 'glitchout') {
-        if (c.mode === 'crt') tl.to(t, { opacity: 0, scaleY: 0.04, scaleX: 1.5, filter: 'brightness(2.5)', duration: dur, ease: 'power3.in' }, startAt);
-        else tl.to(t, { opacity: 0, x: 28 * sign, skewX: -20 * sign, duration: dur, ease: 'steps(6)' }, startAt);
-        return;
-      }
-
-      tl.to(t, { opacity: 0, x: (c.x || 0) * sign, y: (c.y || 0) * sign, scale: c.s || 1, skewX: (c.skewX || 0) * sign, rotation: (c.rot || 0) * sign, duration: dur, ease: 'power3.in' }, startAt);
-    }
-
-    function seekDeterministic(t) {
-      if (!masterTl) return;
-      const total = getTotalDuration();
-      const clamped = Math.max(0, Math.min(total, t));
-      state.currentTime = clamped;
-      masterTl.seek(clamped, false);
-      updateTimelineReadout();
-    }
-
-    function buildMasterTimeline(restart = false) {
-      if (masterTl) { masterTl.kill(); masterTl = null; }
-      resetLogoVisualProps();
-
-      const pIn = PRESETS.in.find(p => p.id === state.selectedIn) || PRESETS.in[0];
-      const pInplace = PRESETS.inplace.find(p => p.id === state.selectedInplace) || PRESETS.inplace[0];
-      const pOut = PRESETS.out.find(p => p.id === state.selectedOut) || PRESETS.out[0];
-      const ease = getActiveEase();
-
-      masterTl = gsap.timeline({ paused: true });
-      let cursor = state.preDelay;
-      if (state.preDelay > 0) masterTl.to({}, { duration: state.preDelay }, 0);
-      if (state.enableIn) {
-        addInPhase(masterTl, pIn, cursor, state.durIn, ease);
-        cursor += state.durIn;
-      }
-      if (state.enableHold) {
-        masterTl.to({}, { duration: state.durHold }, cursor);
-        cursor += state.durHold;
-      }
-      if (state.enableInplace) {
-        addInplacePhase(masterTl, pInplace, cursor, state.durInplace);
-        cursor += state.durInplace;
-      }
-      if (state.enableOut) {
-        addOutPhase(masterTl, pOut, cursor, state.durOut, ease);
-        cursor += state.durOut;
-      }
-      if (cursor <= 0) masterTl.to({}, { duration: 0.5 }, 0);
-
-      updateSegmentUI();
-      if (restart) state.currentTime = 0;
-      seekDeterministic(state.currentTime);
-    }
-
-    function startRafLoop() {
-      if (rafId) cancelAnimationFrame(rafId);
-      lastRafTs = performance.now();
-      const tick = (now) => {
-        const dt = Math.min(0.1, (now - lastRafTs) / 1000);
-        lastRafTs = now;
-        if (state.isPlaying && !state.isExporting && state.hasLogo && masterTl) {
-          const total = getTotalDuration();
-          let nextT = state.currentTime + dt * state.speed;
-          if (nextT >= total) {
-            if (state.loop) nextT = nextT % total;
-            else { nextT = total; state.isPlaying = false; updatePlayPauseIcon(); }
-          }
-          seekDeterministic(nextT);
-        }
-        rafId = requestAnimationFrame(tick);
-      };
-      rafId = requestAnimationFrame(tick);
-    }
-
-    function previewSpecificPhase(phase) {
-      if (!masterTl || !state.hasLogo) return;
-      state.isPlaying = true;
-      updatePlayPauseIcon();
-      let start = state.preDelay;
-      if (phase === 'inplace') {
-        if (state.enableIn) start += state.durIn;
-        if (state.enableHold) start += state.durHold;
-      } else if (phase === 'out') {
-        if (state.enableIn) start += state.durIn;
-        if (state.enableHold) start += state.durHold;
-        if (state.enableInplace) start += state.durInplace;
-      }
-      seekDeterministic(start);
-      showStageBadge(`${phase === 'in' ? 'Build In' : phase === 'inplace' ? 'In Place' : 'Build Out'} Preview`);
-    }
-
-    let badgeTimer = null;
-    function showStageBadge(text) {
-      const badge = document.getElementById('stageBadge');
-      document.getElementById('stageBadgeText').textContent = text;
-      badge.style.opacity = '1';
-      clearTimeout(badgeTimer);
-      badgeTimer = setTimeout(() => { badge.style.opacity = '0'; }, 1300);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      stageCanvas.width = Math.max(2, Math.round(fw * dpr));
+      stageCanvas.height = Math.max(2, Math.round(fh * dpr));
+      renderCurrentStage();
     }
 
     function updateSegmentUI() {
@@ -1574,7 +2185,7 @@
     function updateTimelineReadout() {
       const total = getTotalDuration();
       const t = state.currentTime;
-      const pct = total > 0 ? Math.max(0, Math.min(100, (t / total) * 100)) : 0;
+      const pct = total > 0 ? clamp((t / total) * 100, 0, 100) : 0;
       document.getElementById('playhead').style.left = `${pct}%`;
       document.getElementById('timeReadout').textContent = `${formatTimecode(t)} / ${formatTimecode(total)}`;
       document.getElementById('frameCounter').textContent = `F${String(Math.round(t * state.fps)).padStart(3, '0')}`;
@@ -1587,22 +2198,49 @@
     function togglePlayPause() {
       if (!state.hasLogo) { showToast('Upload a logo first'); return; }
       state.isPlaying = !state.isPlaying;
-      if (state.isPlaying && state.currentTime >= getTotalDuration() - 0.001) seekDeterministic(0);
+      if (state.isPlaying && state.currentTime >= getTotalDuration() - 0.001) state.currentTime = 0;
       updatePlayPauseIcon();
     }
 
     function restartPlayback() {
       if (!state.hasLogo) return;
       state.isPlaying = true;
+      state.currentTime = 0;
       updatePlayPauseIcon();
-      seekDeterministic(0);
+      renderCurrentStage();
     }
 
     function stepFrame(dir, mult = 1) {
-      if (!state.hasLogo || !masterTl) return;
+      if (!state.hasLogo) return;
       state.isPlaying = false;
       updatePlayPauseIcon();
-      seekDeterministic(state.currentTime + dir * mult * (1 / state.fps));
+      state.currentTime = clamp(state.currentTime + dir * mult * (1 / state.fps), 0, getTotalDuration());
+      renderCurrentStage();
+    }
+
+    function previewSpecificPhase(phase) {
+      if (!state.hasLogo) return;
+      state.isPlaying = true;
+      updatePlayPauseIcon();
+      let start = state.preDelay;
+      if (phase === 'inplace') {
+        if (state.enableIn) start += state.durIn;
+        if (state.enableHold) start += state.durHold;
+      } else if (phase === 'out') {
+        start = Math.max(0, getTotalDuration() - state.durOut);
+      }
+      state.currentTime = start;
+      renderCurrentStage();
+      showStageBadge(`${phase === 'in' ? 'Build In' : phase === 'inplace' ? 'In Place' : 'Build Out'} Preview`);
+    }
+
+    let badgeTimer = null;
+    function showStageBadge(text) {
+      const badge = document.getElementById('stageBadge');
+      document.getElementById('stageBadgeText').textContent = text;
+      badge.style.opacity = '1';
+      clearTimeout(badgeTimer);
+      badgeTimer = setTimeout(() => { badge.style.opacity = '0'; }, 1300);
     }
 
     function renderPresetGrid() {
@@ -1635,7 +2273,7 @@
         card.innerHTML = `
           <div class="flex items-start justify-between gap-1">
             <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isActive ? 'bg-[var(--accent)] text-[#09090B]' : 'bg-black/35 text-sec border border-hairline'}">
-              <i class="ph ${item.icon} text-[14px]"></i>
+              <i class="ph ${CAT_ICONS[item.tag] || 'ph-sparkle'} text-[14px]"></i>
             </div>
             <div class="flex items-center gap-0.5">
               ${item.svg ? `<span class="text-[8.5px] font-semibold tracking-wider px-1 py-0.5 rounded bg-white/5 border border-hairline text-sec">SVG</span>` : ''}
@@ -1664,7 +2302,7 @@
           if (state.activeCat === 'in') { state.selectedIn = item.id; state.enableIn = true; }
           if (state.activeCat === 'inplace') { state.selectedInplace = item.id; state.enableInplace = true; }
           if (state.activeCat === 'out') { state.selectedOut = item.id; state.enableOut = true; }
-          buildMasterTimeline(false);
+          updateSegmentUI();
           previewSpecificPhase(state.activeCat);
           renderPresetGrid();
         });
@@ -1685,10 +2323,10 @@
       document.getElementById('bezierArm1').setAttribute('y2', p1y.toFixed(1));
       document.getElementById('bezierArm2').setAttribute('x2', p2x.toFixed(1));
       document.getElementById('bezierArm2').setAttribute('y2', p2y.toFixed(1));
-      const c1 = document.getElementById('bezierP1');
-      const c2 = document.getElementById('bezierP2');
-      c1.setAttribute('cx', p1x.toFixed(1)); c1.setAttribute('cy', p1y.toFixed(1));
-      c2.setAttribute('cx', p2x.toFixed(1)); c2.setAttribute('cy', p2y.toFixed(1));
+      document.getElementById('bezierP1').setAttribute('cx', p1x.toFixed(1));
+      document.getElementById('bezierP1').setAttribute('cy', p1y.toFixed(1));
+      document.getElementById('bezierP2').setAttribute('cx', p2x.toFixed(1));
+      document.getElementById('bezierP2').setAttribute('cy', p2y.toFixed(1));
       document.getElementById('bezierReadout').textContent = `cubic-bezier(${x1.toFixed(2)}, ${y1.toFixed(2)}, ${x2.toFixed(2)}, ${y2.toFixed(2)})`;
     }
 
@@ -1699,8 +2337,8 @@
         const rect = svg.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
         const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        const x = Math.max(0, Math.min(1, ((cx - rect.left) / rect.width - 16 / 160) / (128 / 160)));
-        const y = Math.max(-0.5, Math.min(1.5, (1 - ((cy - rect.top) / rect.height - 16 / 100) / (68 / 100))));
+        const x = clamp(((cx - rect.left) / rect.width - 16 / 160) / (128 / 160), 0, 1);
+        const y = clamp(1 - ((cy - rect.top) / rect.height - 16 / 100) / (68 / 100), -0.5, 1.5);
         return [Number(x.toFixed(2)), Number(y.toFixed(2))];
       };
       const onDown = idx => e => { activePt = idx; e.preventDefault(); };
@@ -1712,12 +2350,9 @@
         state.easingKey = 'custom';
         document.getElementById('easingSelect').value = 'custom';
         updateBezierGraph();
+        renderCurrentStage();
       };
-      const onUp = () => {
-        if (activePt === null) return;
-        activePt = null;
-        buildMasterTimeline(false);
-      };
+      const onUp = () => { activePt = null; };
       document.getElementById('bezierP1').addEventListener('mousedown', onDown(1));
       document.getElementById('bezierP2').addEventListener('mousedown', onDown(2));
       window.addEventListener('mousemove', onMove);
@@ -1734,15 +2369,13 @@
       const snapH = document.getElementById('snapGuideH');
       const coordBadge = document.getElementById('dragCoordBadge');
 
-      function onMove(e) {
-        if (!dragging) return;
+      const onMove = e => {
+        if (!dragging || !state.hasLogo) return;
         const rect = stageFrame.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
         const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        const pxRaw = ((cx - rect.left) / rect.width) * 100;
-        const pyRaw = ((cy - rect.top) / rect.height) * 100;
-        let px = Math.max(0, Math.min(100, pxRaw));
-        let py = Math.max(0, Math.min(100, pyRaw));
+        let px = clamp(((cx - rect.left) / rect.width) * 100, 0, 100);
+        let py = clamp(((cy - rect.top) / rect.height) * 100, 0, 100);
         const sx = Math.abs(cx - (rect.left + rect.width / 2)) <= 6;
         const sy = Math.abs(cy - (rect.top + rect.height / 2)) <= 6;
         if (sx) px = 50;
@@ -1754,95 +2387,38 @@
         syncTransformSliders();
         coordBadge.textContent = `X: ${state.posX}% · Y: ${state.posY}%`;
         coordBadge.style.opacity = '1';
-        applyAnchorTransform();
-      }
-      function onUp() {
+        renderCurrentStage();
+      };
+      const onUp = () => {
         if (!dragging) return;
         dragging = false;
         snapV.classList.add('hidden');
         snapH.classList.add('hidden');
         coordBadge.style.opacity = '0';
-      }
-      logoAnchor.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+      };
+
+      stageCanvas.addEventListener('mousedown', e => { if (state.hasLogo) { dragging = true; e.preventDefault(); } });
       window.addEventListener('mousemove', onMove);
       window.addEventListener('mouseup', onUp);
-      logoAnchor.addEventListener('touchstart', () => { dragging = true; }, { passive: true });
+      stageCanvas.addEventListener('touchstart', () => { if (state.hasLogo) dragging = true; }, { passive: true });
       window.addEventListener('touchmove', onMove, { passive: true });
       window.addEventListener('touchend', onUp);
 
-      logoAnchor.addEventListener('dblclick', () => {
+      stageCanvas.addEventListener('dblclick', () => {
+        if (!state.hasLogo) return;
         state.posX = 50; state.posY = 50;
         syncTransformSliders();
-        applyAnchorTransform();
+        renderCurrentStage();
         showStageBadge('Centered');
       });
 
       stageFrame.addEventListener('wheel', e => {
         if (!state.hasLogo) return;
         e.preventDefault();
-        const delta = e.deltaY < 0 ? 3 : -3;
-        state.scale = Math.max(10, Math.min(250, state.scale + delta));
+        state.scale = clamp(state.scale + (e.deltaY < 0 ? 3 : -3), 10, 200);
         syncTransformSliders();
-        applyAnchorTransform();
+        renderCurrentStage();
       }, { passive: false });
-    }
-
-    async function renderFrameToCanvas(time, targetCanvas, W, H) {
-      seekDeterministic(time);
-      const ctx = targetCanvas.getContext('2d', { willReadFrequently: true });
-      ctx.clearRect(0, 0, W, H);
-      const bg = getActiveBgCss();
-      if (bg !== 'transparent') {
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
-      }
-      if (!state.hasLogo) return;
-
-      const stageRect = stageFrame.getBoundingClientRect();
-      const sx = W / Math.max(1, stageRect.width);
-      const sy = H / Math.max(1, stageRect.height);
-      const innerCS = getComputedStyle(logoStageInner);
-      const baseSize = Math.min(W, H) * (state.scale / 100);
-      const posX = (state.posX / 100) * W;
-      const posY = (state.posY / 100) * H;
-      const totalOpacity = (state.opacity / 100) * parseFloat(innerCS.opacity || '1');
-      if (totalOpacity <= 0.005) return;
-
-      const liveSvg = logoContent.querySelector('svg');
-      if (!liveSvg) return;
-      const clone = liveSvg.cloneNode(true);
-      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      const vb = (clone.getAttribute('viewBox') || '0 0 200 200').split(/[\s,]+/).map(Number);
-      const vw = vb[2] || 200;
-      const vh = vb[3] || 200;
-      clone.setAttribute('width', String(vw));
-      clone.setAttribute('height', String(vh));
-      const fg = state.tintEnabled ? state.tintColor : getContrastColor(bg);
-      const xml = new XMLSerializer().serializeToString(clone).replace(/currentColor/g, fg);
-      const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(svgBlob);
-
-      try {
-        const img = new Image();
-        img.src = url;
-        await img.decode();
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, totalOpacity));
-        const combinedFilter = [innerCS.filter, logoContent.style.filter].filter(f => f && f !== 'none').join(' ');
-        if (combinedFilter) ctx.filter = combinedFilter;
-        const matrix = new DOMMatrixReadOnly(innerCS.transform === 'none' ? undefined : innerCS.transform);
-        ctx.translate(posX + matrix.e * sx, posY + matrix.f * sy);
-        ctx.rotate((state.rotation * Math.PI) / 180);
-        ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, 0, 0);
-        const fit = Math.min(baseSize / vw, baseSize / vh);
-        const dw = vw * fit;
-        const dh = vh * fit;
-        ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
-        ctx.restore();
-      } catch (err) {
-      } finally {
-        URL.revokeObjectURL(url);
-      }
     }
 
     function downloadBlob(blob, filename) {
@@ -1880,8 +2456,7 @@
     }
 
     function buildStoreZipBlob(entries) {
-      const localParts = [];
-      const centralParts = [];
+      const localParts = [], centralParts = [];
       let offset = 0;
       for (const entry of entries) {
         const nameBytes = new TextEncoder().encode(entry.name);
@@ -1932,43 +2507,31 @@
       let nextCode = eoiCode + 1;
       let dict = new Map();
       const out = [];
-      let bitBuf = 0;
-      let bitCount = 0;
-
+      let bitBuf = 0, bitCount = 0;
       const emit = (code) => {
         bitBuf |= (code << bitCount);
         bitCount += codeSize;
-        while (bitCount >= 8) {
-          out.push(bitBuf & 0xff);
-          bitBuf >>= 8;
-          bitCount -= 8;
-        }
+        while (bitCount >= 8) { out.push(bitBuf & 0xff); bitBuf >>= 8; bitCount -= 8; }
       };
-
       emit(clearCode);
       let prefix = indices[0];
       for (let i = 1; i < indices.length; i++) {
         const k = indices[i];
         const key = (prefix << 8) | k;
         const found = dict.get(key);
-        if (found !== undefined) {
-          prefix = found;
-        } else {
+        if (found !== undefined) prefix = found;
+        else {
           emit(prefix);
           if (nextCode < 4096) {
             dict.set(key, nextCode++);
             if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
           } else {
-            emit(clearCode);
-            dict = new Map();
-            codeSize = minCodeSize + 1;
-            nextCode = eoiCode + 1;
+            emit(clearCode); dict = new Map(); codeSize = minCodeSize + 1; nextCode = eoiCode + 1;
           }
           prefix = k;
         }
       }
-      emit(prefix);
-      emit(eoiCode);
+      emit(prefix); emit(eoiCode);
       if (bitCount > 0) out.push(bitBuf & 0xff);
       return out;
     }
@@ -1976,19 +2539,10 @@
     function buildGifPalette() {
       const pal = new Uint8Array(768);
       let p = 0;
-      for (let r = 0; r < 6; r++) {
-        for (let g = 0; g < 6; g++) {
-          for (let b = 0; b < 6; b++) {
-            pal[p++] = Math.round(r * 51);
-            pal[p++] = Math.round(g * 51);
-            pal[p++] = Math.round(b * 51);
-          }
-        }
+      for (let r = 0; r < 6; r++) for (let g = 0; g < 6; g++) for (let b = 0; b < 6; b++) {
+        pal[p++] = Math.round(r * 51); pal[p++] = Math.round(g * 51); pal[p++] = Math.round(b * 51);
       }
-      for (let i = 0; i < 39; i++) {
-        const v = Math.round((i / 38) * 255);
-        pal[p++] = v; pal[p++] = v; pal[p++] = v;
-      }
+      for (let i = 0; i < 39; i++) { const v = Math.round((i / 38) * 255); pal[p++] = v; pal[p++] = v; pal[p++] = v; }
       pal[765] = 0; pal[766] = 0; pal[767] = 0;
       return pal;
     }
@@ -1998,28 +2552,17 @@
       const errR = dither ? new Float32Array(w * h) : null;
       const errG = dither ? new Float32Array(w * h) : null;
       const errB = dither ? new Float32Array(w * h) : null;
-
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
-          const i = y * w + x;
-          const o = i * 4;
-          if (hasAlpha && rgba[o + 3] < 128) {
-            idx[i] = 255;
-            continue;
-          }
-          let r = rgba[o] + (dither ? errR[i] : 0);
-          let g = rgba[o + 1] + (dither ? errG[i] : 0);
-          let b = rgba[o + 2] + (dither ? errB[i] : 0);
-          r = Math.max(0, Math.min(255, r));
-          g = Math.max(0, Math.min(255, g));
-          b = Math.max(0, Math.min(255, b));
-          const ri = Math.round((r / 255) * 5);
-          const gi = Math.round((g / 255) * 5);
-          const bi = Math.round((b / 255) * 5);
+          const i = y * w + x, o = i * 4;
+          if (hasAlpha && rgba[o + 3] < 128) { idx[i] = 255; continue; }
+          const r = clamp(rgba[o] + (dither ? errR[i] : 0), 0, 255);
+          const g = clamp(rgba[o + 1] + (dither ? errG[i] : 0), 0, 255);
+          const b = clamp(rgba[o + 2] + (dither ? errB[i] : 0), 0, 255);
+          const ri = Math.round((r / 255) * 5), gi = Math.round((g / 255) * 5), bi = Math.round((b / 255) * 5);
           idx[i] = ri * 36 + gi * 6 + bi;
           if (dither) {
-            const qr = ri * 51, qg = gi * 51, qb = bi * 51;
-            const dr = r - qr, dg = g - qg, db = b - qb;
+            const dr = r - ri * 51, dg = g - gi * 51, db = b - bi * 51;
             if (x + 1 < w) { errR[i + 1] += dr * 7 / 16; errG[i + 1] += dg * 7 / 16; errB[i + 1] += db * 7 / 16; }
             if (y + 1 < h) {
               if (x > 0) { errR[i + w - 1] += dr * 3 / 16; errG[i + w - 1] += dg * 3 / 16; errB[i + w - 1] += db * 3 / 16; }
@@ -2034,15 +2577,14 @@
 
     async function runExport() {
       if (!state.hasLogo) { showToast('Upload a logo first'); return; }
-      if (state.isExporting || !masterTl) return;
+      if (state.isExporting) return;
 
       const fmt = state.exportFormat;
       const { w, h } = getCanvasDims();
       if (fmt === 'png') {
-        const off = document.createElement('canvas');
-        off.width = w; off.height = h;
-        await renderFrameToCanvas(state.currentTime, off, w, h);
-        off.toBlob(b => { if (b) { downloadBlob(b, 'logomation_frame.png'); showToast('Saved PNG frame'); } }, 'image/png');
+        workCanvas.width = w; workCanvas.height = h;
+        renderFrame(workCanvas.getContext('2d'), w, h, state.currentTime);
+        workCanvas.toBlob(b => { if (b) { downloadBlob(b, 'logomation_frame.png'); showToast('Saved PNG frame'); } }, 'image/png');
         return;
       }
 
@@ -2057,13 +2599,13 @@
         const total = getTotalDuration();
         if (fmt === 'zip') {
           const frames = Math.max(2, Math.round(total * state.fps));
-          const off = document.createElement('canvas');
-          off.width = w; off.height = h;
+          workCanvas.width = w; workCanvas.height = h;
+          const wctx = workCanvas.getContext('2d');
           const entries = [];
           for (let i = 0; i < frames; i++) {
             if (state.cancelExportFlag) throw new Error('CANCELLED');
-            await renderFrameToCanvas((i / (frames - 1)) * total, off, w, h);
-            const blob = await new Promise(r => off.toBlob(r, 'image/png'));
+            renderFrame(wctx, w, h, (i / (frames - 1)) * total);
+            const blob = await new Promise(r => workCanvas.toBlob(r, 'image/png'));
             entries.push({ name: `logomation_${String(i + 1).padStart(4, '0')}.png`, data: new Uint8Array(await blob.arrayBuffer()) });
             setExportProgress(true, `Rendering ${i + 1} / ${frames}`, ((i + 1) / frames) * 92);
             await new Promise(r => setTimeout(r, 0));
@@ -2075,9 +2617,9 @@
           const cands = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
           const mime = cands.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
           if (!window.MediaRecorder) throw new Error('UNSUPPORTED');
-          const off = document.createElement('canvas');
-          off.width = w; off.height = h;
-          const stream = off.captureStream(state.fps);
+          workCanvas.width = w; workCanvas.height = h;
+          const wctx = workCanvas.getContext('2d');
+          const stream = workCanvas.captureStream(state.fps);
           const recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : { videoBitsPerSecond: 8000000 });
           const chunks = [];
           recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
@@ -2088,10 +2630,9 @@
           const t0 = performance.now();
           for (let i = 0; i < frames; i++) {
             if (state.cancelExportFlag) { recorder.stop(); await stopped; throw new Error('CANCELLED'); }
-            await renderFrameToCanvas((i / (frames - 1)) * total, off, w, h);
+            renderFrame(wctx, w, h, (i / (frames - 1)) * total);
             setExportProgress(true, `Recording ${i + 1} / ${frames}`, ((i + 1) / frames) * 96);
-            const targetTs = t0 + (i + 1) * frameMs;
-            const wait = Math.max(1, targetTs - performance.now());
+            const wait = Math.max(1, (t0 + (i + 1) * frameMs) - performance.now());
             await new Promise(r => setTimeout(r, wait));
           }
           recorder.stop();
@@ -2108,9 +2649,8 @@
           const frames = Math.max(2, Math.round(total * gifFps));
           const delayCs = Math.max(2, Math.round(100 / gifFps));
           const hasAlpha = state.bgMode === 'transparent';
-          const off = document.createElement('canvas');
-          off.width = gw; off.height = gh;
-          const octx = off.getContext('2d', { willReadFrequently: true });
+          workCanvas.width = gw; workCanvas.height = gh;
+          const octx = workCanvas.getContext('2d', { willReadFrequently: true });
           const palette = buildGifPalette();
           const bytes = [];
           const ws = s => { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); };
@@ -2118,14 +2658,12 @@
           ws('GIF89a'); w16(gw); w16(gh); bytes.push(0xf7, 0x00, 0x00);
           for (let i = 0; i < 768; i++) bytes.push(palette[i]);
           bytes.push(0x21, 0xff, 0x0b); ws('NETSCAPE2.0'); bytes.push(0x03, 0x01); w16(0); bytes.push(0x00);
-
           for (let f = 0; f < frames; f++) {
             if (state.cancelExportFlag) throw new Error('CANCELLED');
-            await renderFrameToCanvas((f / (frames - 1)) * total, off, gw, gh);
+            renderFrame(octx, gw, gh, (f / (frames - 1)) * total);
             const rgba = octx.getImageData(0, 0, gw, gh).data;
             const indices = mapRgbaToGifIndices(rgba, gw, gh, hasAlpha, state.gifDither);
-            const packedGce = hasAlpha ? 0x09 : 0x08;
-            bytes.push(0x21, 0xf9, 0x04, packedGce); w16(delayCs); bytes.push(hasAlpha ? 255 : 0, 0x00);
+            bytes.push(0x21, 0xf9, 0x04, hasAlpha ? 0x09 : 0x08); w16(delayCs); bytes.push(hasAlpha ? 255 : 0, 0x00);
             bytes.push(0x2c); w16(0); w16(0); w16(gw); w16(gh); bytes.push(0x00, 0x08);
             const lzw = lzwEncodeGif(indices, 8);
             for (let i = 0; i < lzw.length; i += 255) {
@@ -2148,8 +2686,9 @@
         setExportProgress(false);
         state.isExporting = false;
         state.isPlaying = wasPlaying;
-        seekDeterministic(savedTime);
+        state.currentTime = savedTime;
         updatePlayPauseIcon();
+        renderCurrentStage();
       }
     }
 
@@ -2177,9 +2716,9 @@
     }
 
     function resetTransform() {
-      state.posX = 50; state.posY = 50; state.scale = 45; state.rotation = 0; state.opacity = 100;
+      state.posX = 50; state.posY = 50; state.scale = 48; state.rotation = 0; state.opacity = 100;
       syncTransformSliders();
-      applyAnchorTransform();
+      renderCurrentStage();
       showToast('Transform reset');
     }
 
@@ -2194,11 +2733,6 @@
       document.getElementById('tabTiming').classList.toggle('hidden', tab !== 'timing');
       document.getElementById('tabStyle').classList.toggle('hidden', tab !== 'style');
       document.getElementById('tabExport').classList.toggle('hidden', tab !== 'export');
-    }
-
-    function verifyPresets() {
-      const total = PRESETS.in.length + PRESETS.inplace.length + PRESETS.out.length;
-      return total === 420;
     }
 
     function handleFile(file) {
@@ -2222,21 +2756,16 @@
     stageFrame.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
 
     document.getElementById('btnAssetClear').addEventListener('click', () => {
-      state.hasLogo = false;
-      state.isSvg = false;
-      state.pathCount = 0;
-      logoContent.innerHTML = '';
-      updateStageAppearance();
+      state.hasLogo = false; state.isSvg = false; state.pathCount = 0; state.logoBitmap = null; state.logoBitmapTinted = null; state.svgParts = [];
+      updateAssetHeader();
+      renderCurrentStage();
       showToast('Logo cleared');
     });
 
     document.querySelectorAll('.ratio-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.ratio = btn.dataset.ratio;
-        document.querySelectorAll('.ratio-btn').forEach(b => {
-          b.classList.remove('bg-[var(--bg-panel)]', 'text-[var(--text-primary)]', 'shadow-sm');
-          b.classList.add('text-sec');
-        });
+        document.querySelectorAll('.ratio-btn').forEach(b => { b.classList.remove('bg-[var(--bg-panel)]', 'text-[var(--text-primary)]', 'shadow-sm'); b.classList.add('text-sec'); });
         btn.classList.add('bg-[var(--bg-panel)]', 'text-[var(--text-primary)]', 'shadow-sm');
         btn.classList.remove('text-sec');
         updateStageAspectSize();
@@ -2248,7 +2777,7 @@
       state.safeArea = !state.safeArea;
       e.currentTarget.classList.toggle('border-[var(--accent)]', state.safeArea);
       e.currentTarget.classList.toggle('text-[var(--accent)]', state.safeArea);
-      updateStageAppearance();
+      updateAssetHeader();
     });
 
     const shortcutsModal = document.getElementById('shortcutsModal');
@@ -2267,10 +2796,7 @@
     document.querySelectorAll('.cat-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeCat = btn.dataset.cat;
-        document.querySelectorAll('.cat-tab-btn').forEach(b => {
-          b.classList.remove('bg-[var(--bg-panel)]', 'text-[var(--text-primary)]', 'shadow-sm');
-          b.classList.add('text-sec');
-        });
+        document.querySelectorAll('.cat-tab-btn').forEach(b => { b.classList.remove('bg-[var(--bg-panel)]', 'text-[var(--text-primary)]', 'shadow-sm'); b.classList.add('text-sec'); });
         btn.classList.add('bg-[var(--bg-panel)]', 'text-[var(--text-primary)]', 'shadow-sm');
         btn.classList.remove('text-sec');
         renderPresetGrid();
@@ -2279,31 +2805,11 @@
 
     const presetSearch = document.getElementById('presetSearch');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
-    presetSearch.addEventListener('input', e => {
-      state.searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-      renderPresetGrid();
-    });
-    clearSearchBtn.addEventListener('click', () => {
-      state.searchQuery = '';
-      presetSearch.value = '';
-      clearSearchBtn.classList.add('hidden');
-      renderPresetGrid();
-    });
+    presetSearch.addEventListener('input', e => { state.searchQuery = e.target.value; clearSearchBtn.classList.toggle('hidden', !state.searchQuery); renderPresetGrid(); });
+    clearSearchBtn.addEventListener('click', () => { state.searchQuery = ''; presetSearch.value = ''; clearSearchBtn.classList.add('hidden'); renderPresetGrid(); });
 
-    document.getElementById('btnFavFilter').addEventListener('click', e => {
-      state.favOnly = !state.favOnly;
-      e.currentTarget.classList.toggle('border-[var(--accent)]', state.favOnly);
-      e.currentTarget.classList.toggle('text-[var(--accent)]', state.favOnly);
-      renderPresetGrid();
-    });
-
-    document.getElementById('btnSvgFilter').addEventListener('click', e => {
-      state.svgOnly = !state.svgOnly;
-      e.currentTarget.classList.toggle('border-[var(--accent)]', state.svgOnly);
-      e.currentTarget.classList.toggle('text-[var(--accent)]', state.svgOnly);
-      renderPresetGrid();
-    });
+    document.getElementById('btnFavFilter').addEventListener('click', e => { state.favOnly = !state.favOnly; e.currentTarget.classList.toggle('border-[var(--accent)]', state.favOnly); e.currentTarget.classList.toggle('text-[var(--accent)]', state.favOnly); renderPresetGrid(); });
+    document.getElementById('btnSvgFilter').addEventListener('click', e => { state.svgOnly = !state.svgOnly; e.currentTarget.classList.toggle('border-[var(--accent)]', state.svgOnly); e.currentTarget.classList.toggle('text-[var(--accent)]', state.svgOnly); renderPresetGrid(); });
 
     document.querySelectorAll('.filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2314,27 +2820,31 @@
       });
     });
 
+    document.getElementById('btnAuditAll').addEventListener('click', runAuditAll);
+
     document.getElementById('btnRandomize').addEventListener('click', () => {
       const pick = arr => arr[Math.floor(Math.random() * arr.length)].id;
-      if (state.enableIn) state.selectedIn = pick(PRESETS.in);
-      if (state.enableInplace) state.selectedInplace = pick(PRESETS.inplace);
-      if (state.enableOut) state.selectedOut = pick(PRESETS.out);
+      if (state.enableIn) state.selectedIn = pick(IN_PRESETS);
+      if (state.enableInplace) state.selectedInplace = pick(INPLACE_PRESETS);
+      if (state.enableOut) state.selectedOut = pick(OUT_PRESETS);
       state.isPlaying = true;
+      state.currentTime = 0;
       updatePlayPauseIcon();
-      buildMasterTimeline(true);
       renderPresetGrid();
+      renderCurrentStage();
       showToast('Randomized combo');
     });
 
     document.querySelectorAll('[data-phase-toggle]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const p = btn.dataset.phaseToggle;
         const map = { in: 'enableIn', hold: 'enableHold', inplace: 'enableInplace', out: 'enableOut' };
-        const key = map[p];
+        const key = map[btn.dataset.phaseToggle];
         const activeCount = [state.enableIn, state.enableHold, state.enableInplace, state.enableOut].filter(Boolean).length;
         if (state[key] && activeCount === 1) { showToast('At least one phase must stay enabled'); return; }
         state[key] = !state[key];
-        buildMasterTimeline(true);
+        state.currentTime = 0;
+        updateSegmentUI();
+        renderCurrentStage();
       });
     });
 
@@ -2351,46 +2861,28 @@
     });
 
     const timelineTrack = document.getElementById('timelineTrack');
-    let isScrubbing = false;
-    let activeDivider = null;
-
-    function scrubToEvent(e) {
-      if (!masterTl || !state.hasLogo) return;
+    let isScrubbing = false, activeDivider = null;
+    const scrubToEvent = e => {
+      if (!state.hasLogo) return;
       state.isPlaying = false;
       updatePlayPauseIcon();
       const rect = timelineTrack.getBoundingClientRect();
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const pct = Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
-      seekDeterministic(pct * getTotalDuration());
-    }
-
-    document.querySelectorAll('.seg-divider').forEach(div => {
-      div.addEventListener('mousedown', e => { activeDivider = div.dataset.div; e.stopPropagation(); e.preventDefault(); });
-    });
+      state.currentTime = clamp((cx - rect.left) / rect.width, 0, 1) * getTotalDuration();
+      renderCurrentStage();
+    };
+    document.querySelectorAll('.seg-divider').forEach(div => div.addEventListener('mousedown', e => { activeDivider = div.dataset.div; e.stopPropagation(); e.preventDefault(); }));
     timelineTrack.addEventListener('mousedown', e => { if (!activeDivider) { isScrubbing = true; scrubToEvent(e); } });
     window.addEventListener('mousemove', e => {
       if (isScrubbing) scrubToEvent(e);
       if (activeDivider) {
         const rect = timelineTrack.getBoundingClientRect();
-        const pct = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
-        const total = getTotalDuration();
-        const t = pct * total;
-        if (activeDivider === 'in') {
-          state.durIn = Math.max(0.1, Math.min(10, Number((t - state.preDelay).toFixed(1))));
-          document.getElementById('sliderDurIn').value = state.durIn;
-          document.getElementById('valDurIn').textContent = `${state.durIn.toFixed(1)}s`;
-        } else if (activeDivider === 'hold') {
-          const base = state.preDelay + (state.enableIn ? state.durIn : 0);
-          state.durHold = Math.max(0.1, Math.min(10, Number((t - base).toFixed(1))));
-          document.getElementById('sliderDurHold').value = state.durHold;
-          document.getElementById('valDurHold').textContent = `${state.durHold.toFixed(1)}s`;
-        } else if (activeDivider === 'inplace') {
-          const base = state.preDelay + (state.enableIn ? state.durIn : 0) + (state.enableHold ? state.durHold : 0);
-          state.durInplace = Math.max(0.1, Math.min(10, Number((t - base).toFixed(1))));
-          document.getElementById('sliderDurInplace').value = state.durInplace;
-          document.getElementById('valDurInplace').textContent = `${state.durInplace.toFixed(1)}s`;
-        }
-        buildMasterTimeline(false);
+        const t = clamp((e.clientX - rect.left) / rect.width, 0.05, 0.95) * getTotalDuration();
+        if (activeDivider === 'in') { state.durIn = clamp(Number((t - state.preDelay).toFixed(1)), 0.1, 10); document.getElementById('sliderDurIn').value = state.durIn; document.getElementById('valDurIn').textContent = `${state.durIn.toFixed(1)}s`; }
+        else if (activeDivider === 'hold') { const base = state.preDelay + (state.enableIn ? state.durIn : 0); state.durHold = clamp(Number((t - base).toFixed(1)), 0.1, 10); document.getElementById('sliderDurHold').value = state.durHold; document.getElementById('valDurHold').textContent = `${state.durHold.toFixed(1)}s`; }
+        else if (activeDivider === 'inplace') { const base = state.preDelay + (state.enableIn ? state.durIn : 0) + (state.enableHold ? state.durHold : 0); state.durInplace = clamp(Number((t - base).toFixed(1)), 0.1, 10); document.getElementById('sliderDurInplace').value = state.durInplace; document.getElementById('valDurInplace').textContent = `${state.durInplace.toFixed(1)}s`; }
+        updateSegmentUI();
+        renderCurrentStage();
       }
     });
     window.addEventListener('mouseup', () => { isScrubbing = false; activeDivider = null; });
@@ -2398,61 +2890,38 @@
     window.addEventListener('touchmove', e => { if (isScrubbing) scrubToEvent(e); }, { passive: true });
     window.addEventListener('touchend', () => { isScrubbing = false; });
 
-    document.getElementById('sliderPreDelay').addEventListener('input', e => { state.preDelay = parseFloat(e.target.value); document.getElementById('valPreDelay').textContent = `${state.preDelay.toFixed(1)}s`; buildMasterTimeline(false); });
-    document.getElementById('sliderDurIn').addEventListener('input', e => { state.durIn = parseFloat(e.target.value); document.getElementById('valDurIn').textContent = `${state.durIn.toFixed(1)}s`; buildMasterTimeline(false); });
-    document.getElementById('sliderDurHold').addEventListener('input', e => { state.durHold = parseFloat(e.target.value); document.getElementById('valDurHold').textContent = `${state.durHold.toFixed(1)}s`; buildMasterTimeline(false); });
-    document.getElementById('sliderDurInplace').addEventListener('input', e => { state.durInplace = parseFloat(e.target.value); document.getElementById('valDurInplace').textContent = `${state.durInplace.toFixed(1)}s`; buildMasterTimeline(false); });
-    document.getElementById('sliderDurOut').addEventListener('input', e => { state.durOut = parseFloat(e.target.value); document.getElementById('valDurOut').textContent = `${state.durOut.toFixed(1)}s`; buildMasterTimeline(false); });
+    document.getElementById('sliderPreDelay').addEventListener('input', e => { state.preDelay = parseFloat(e.target.value); document.getElementById('valPreDelay').textContent = `${state.preDelay.toFixed(1)}s`; updateSegmentUI(); renderCurrentStage(); });
+    document.getElementById('sliderDurIn').addEventListener('input', e => { state.durIn = parseFloat(e.target.value); document.getElementById('valDurIn').textContent = `${state.durIn.toFixed(1)}s`; updateSegmentUI(); renderCurrentStage(); });
+    document.getElementById('sliderDurHold').addEventListener('input', e => { state.durHold = parseFloat(e.target.value); document.getElementById('valDurHold').textContent = `${state.durHold.toFixed(1)}s`; updateSegmentUI(); renderCurrentStage(); });
+    document.getElementById('sliderDurInplace').addEventListener('input', e => { state.durInplace = parseFloat(e.target.value); document.getElementById('valDurInplace').textContent = `${state.durInplace.toFixed(1)}s`; updateSegmentUI(); renderCurrentStage(); });
+    document.getElementById('sliderDurOut').addEventListener('input', e => { state.durOut = parseFloat(e.target.value); document.getElementById('valDurOut').textContent = `${state.durOut.toFixed(1)}s`; updateSegmentUI(); renderCurrentStage(); });
     document.getElementById('sliderSpeed').addEventListener('input', e => { state.speed = parseFloat(e.target.value); document.getElementById('valSpeed').textContent = `${state.speed.toFixed(2)}×`; });
-    document.getElementById('sliderStagger').addEventListener('input', e => { state.staggerSpread = parseInt(e.target.value, 10); document.getElementById('valStagger').textContent = `${state.staggerSpread}%`; buildMasterTimeline(false); });
-    document.getElementById('staggerOrderSelect').addEventListener('change', e => { state.staggerOrder = e.target.value; buildMasterTimeline(false); });
 
     document.getElementById('easingSelect').addEventListener('change', e => {
       state.easingKey = e.target.value;
       const opt = e.target.selectedOptions[0];
-      if (opt && opt.dataset.cp && state.easingKey !== 'custom') {
-        state.bezier = opt.dataset.cp.split(',').map(Number);
-        updateBezierGraph();
-      }
-      buildMasterTimeline(false);
+      if (opt && opt.dataset.cp && state.easingKey !== 'custom') { state.bezier = opt.dataset.cp.split(',').map(Number); updateBezierGraph(); }
+      renderCurrentStage();
     });
 
-    document.getElementById('sliderPosX').addEventListener('input', e => { state.posX = parseInt(e.target.value, 10); document.getElementById('valPosX').textContent = `${state.posX}%`; applyAnchorTransform(); });
-    document.getElementById('sliderPosY').addEventListener('input', e => { state.posY = parseInt(e.target.value, 10); document.getElementById('valPosY').textContent = `${state.posY}%`; applyAnchorTransform(); });
-    document.getElementById('sliderScale').addEventListener('input', e => { state.scale = parseInt(e.target.value, 10); document.getElementById('valScale').textContent = `${state.scale}%`; applyAnchorTransform(); });
-    document.getElementById('sliderRotation').addEventListener('input', e => { state.rotation = parseInt(e.target.value, 10); document.getElementById('valRotation').textContent = `${state.rotation}°`; applyAnchorTransform(); });
-    document.getElementById('sliderOpacity').addEventListener('input', e => { state.opacity = parseInt(e.target.value, 10); document.getElementById('valOpacity').textContent = `${state.opacity}%`; applyAnchorTransform(); });
+    document.getElementById('sliderPosX').addEventListener('input', e => { state.posX = parseInt(e.target.value, 10); document.getElementById('valPosX').textContent = `${state.posX}%`; renderCurrentStage(); });
+    document.getElementById('sliderPosY').addEventListener('input', e => { state.posY = parseInt(e.target.value, 10); document.getElementById('valPosY').textContent = `${state.posY}%`; renderCurrentStage(); });
+    document.getElementById('sliderScale').addEventListener('input', e => { state.scale = parseInt(e.target.value, 10); document.getElementById('valScale').textContent = `${state.scale}%`; renderCurrentStage(); });
+    document.getElementById('sliderRotation').addEventListener('input', e => { state.rotation = parseInt(e.target.value, 10); document.getElementById('valRotation').textContent = `${state.rotation}°`; renderCurrentStage(); });
+    document.getElementById('sliderOpacity').addEventListener('input', e => { state.opacity = parseInt(e.target.value, 10); document.getElementById('valOpacity').textContent = `${state.opacity}%`; renderCurrentStage(); });
 
-    document.getElementById('toggleTint').addEventListener('click', e => {
-      state.tintEnabled = !state.tintEnabled;
-      e.currentTarget.classList.toggle('on', state.tintEnabled);
-      document.getElementById('tintIntensityWrap').style.opacity = state.tintEnabled ? '1' : '0.4';
-      applyLogoStyleFX();
-    });
+    document.getElementById('toggleTint').addEventListener('click', e => { state.tintEnabled = !state.tintEnabled; e.currentTarget.classList.toggle('on', state.tintEnabled); rebuildTintedBitmap(); renderCurrentStage(); });
     document.getElementById('logoTintPicker').addEventListener('input', e => {
       state.tintColor = e.target.value;
       document.getElementById('tintPreviewDot').style.background = state.tintColor;
-      if (!state.tintEnabled) {
-        state.tintEnabled = true;
-        document.getElementById('toggleTint').classList.add('on');
-        document.getElementById('tintIntensityWrap').style.opacity = '1';
-      }
-      applyLogoStyleFX();
-    });
-    document.getElementById('sliderTintIntensity').addEventListener('input', e => {
-      state.tintIntensity = parseInt(e.target.value, 10);
-      document.getElementById('valTintIntensity').textContent = `${state.tintIntensity}%`;
-      applyLogoStyleFX();
+      if (!state.tintEnabled) { state.tintEnabled = true; document.getElementById('toggleTint').classList.add('on'); }
+      rebuildTintedBitmap();
+      renderCurrentStage();
     });
 
-    document.getElementById('toggleShadow').addEventListener('click', e => {
-      state.shadowEnabled = !state.shadowEnabled;
-      e.currentTarget.classList.toggle('on', state.shadowEnabled);
-      document.getElementById('shadowControls').style.opacity = state.shadowEnabled ? '1' : '0.4';
-      applyLogoStyleFX();
-    });
-    document.getElementById('sliderShadowBlur').addEventListener('input', e => { state.shadowBlur = parseInt(e.target.value, 10); document.getElementById('valShadowBlur').textContent = `${state.shadowBlur}px`; applyLogoStyleFX(); });
-    document.getElementById('sliderShadowOpacity').addEventListener('input', e => { state.shadowOpacity = parseInt(e.target.value, 10); document.getElementById('valShadowOpacity').textContent = `${state.shadowOpacity}%`; applyLogoStyleFX(); });
+    document.getElementById('toggleShadow').addEventListener('click', e => { state.shadowEnabled = !state.shadowEnabled; e.currentTarget.classList.toggle('on', state.shadowEnabled); document.getElementById('shadowControls').style.opacity = state.shadowEnabled ? '1' : '0.4'; renderCurrentStage(); });
+    document.getElementById('sliderShadowBlur').addEventListener('input', e => { state.shadowBlur = parseInt(e.target.value, 10); document.getElementById('valShadowBlur').textContent = `${state.shadowBlur}px`; renderCurrentStage(); });
+    document.getElementById('sliderShadowOpacity').addEventListener('input', e => { state.shadowOpacity = parseInt(e.target.value, 10); document.getElementById('valShadowOpacity').textContent = `${state.shadowOpacity}%`; renderCurrentStage(); });
 
     document.querySelectorAll('.bg-mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2460,20 +2929,21 @@
         document.querySelectorAll('.bg-mode-btn').forEach(b => { b.classList.remove('bg-[var(--bg-panel)]', 'text-[var(--text-primary)]', 'shadow-sm'); b.classList.add('text-sec'); });
         btn.classList.add('bg-[var(--bg-panel)]', 'text-[var(--text-primary)]', 'shadow-sm');
         btn.classList.remove('text-sec');
-        updateStageAppearance();
+        updateAssetHeader();
+        renderCurrentStage();
       });
     });
 
     document.querySelectorAll('.bg-swatch').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.bgMode = 'solid';
-        state.bgColor = btn.dataset.bg;
+        state.bgMode = 'solid'; state.bgColor = btn.dataset.bg;
         document.querySelectorAll('.bg-swatch').forEach(b => b.classList.remove('ring-2', 'ring-[var(--accent)]'));
         btn.classList.add('ring-2', 'ring-[var(--accent)]');
-        updateStageAppearance();
+        updateAssetHeader();
+        renderCurrentStage();
       });
     });
-    document.getElementById('bgColorPicker').addEventListener('input', e => { state.bgMode = 'solid'; state.bgColor = e.target.value; updateStageAppearance(); });
+    document.getElementById('bgColorPicker').addEventListener('input', e => { state.bgMode = 'solid'; state.bgColor = e.target.value; updateAssetHeader(); renderCurrentStage(); });
 
     const FMT_LABELS = { webm: 'Export Video (.webm)', gif: 'Export Animated GIF (.gif)', zip: 'Export PNG Sequence (.zip)', png: 'Export Single Frame (.png)' };
     document.querySelectorAll('.fmt-card').forEach(btn => {
@@ -2491,29 +2961,9 @@
       });
     });
 
-    document.querySelectorAll('.res-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.resHeight = parseInt(btn.dataset.res, 10);
-        document.querySelectorAll('.res-btn').forEach(b => b.classList.remove('border-[var(--accent)]', 'text-[var(--accent)]'));
-        btn.classList.add('border-[var(--accent)]', 'text-[var(--accent)]');
-        updateSegmentUI();
-      });
-    });
-
-    document.querySelectorAll('.fps-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.fps = parseInt(btn.dataset.fps, 10);
-        document.querySelectorAll('.fps-btn').forEach(b => b.classList.remove('border-[var(--accent)]', 'text-[var(--accent)]'));
-        btn.classList.add('border-[var(--accent)]', 'text-[var(--accent)]');
-        updateSegmentUI();
-      });
-    });
-
-    document.getElementById('toggleGifDither').addEventListener('click', e => {
-      state.gifDither = !state.gifDither;
-      e.currentTarget.classList.toggle('on', state.gifDither);
-    });
-
+    document.querySelectorAll('.res-btn').forEach(btn => { btn.addEventListener('click', () => { state.resHeight = parseInt(btn.dataset.res, 10); document.querySelectorAll('.res-btn').forEach(b => b.classList.remove('border-[var(--accent)]', 'text-[var(--accent)]')); btn.classList.add('border-[var(--accent)]', 'text-[var(--accent)]'); updateSegmentUI(); }); });
+    document.querySelectorAll('.fps-btn').forEach(btn => { btn.addEventListener('click', () => { state.fps = parseInt(btn.dataset.fps, 10); document.querySelectorAll('.fps-btn').forEach(b => b.classList.remove('border-[var(--accent)]', 'text-[var(--accent)]')); btn.classList.add('border-[var(--accent)]', 'text-[var(--accent)]'); updateSegmentUI(); }); });
+    document.getElementById('toggleGifDither').addEventListener('click', e => { state.gifDither = !state.gifDither; e.currentTarget.classList.toggle('on', state.gifDither); });
     document.getElementById('btnRunExport').addEventListener('click', runExport);
     document.getElementById('btnCancelExport').addEventListener('click', () => { state.cancelExportFlag = true; });
 
@@ -2532,10 +2982,7 @@
 
     window.addEventListener('keydown', e => {
       const tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') {
-        if (e.key === 'Escape') e.target.blur();
-        return;
-      }
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') { if (e.key === 'Escape') e.target.blur(); return; }
       if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
       else if (e.key === 'r' || e.key === 'R') restartPlayback();
       else if (e.key === 'ArrowLeft') { e.preventDefault(); stepFrame(-1, e.shiftKey ? 10 : 1); }
@@ -2547,14 +2994,13 @@
     window.addEventListener('resize', updateStageAspectSize);
 
     window.onload = function () {
-      verifyPresets();
+      updateAssetHeader();
       updateStageAspectSize();
-      updateStageAppearance();
+      updateSegmentUI();
       setupCanvasInteraction();
       setupBezierEditor();
       updateBezierGraph();
       renderPresetGrid();
-      buildMasterTimeline(true);
       startRafLoop();
     };
   </script>
