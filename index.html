@@ -4,22 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Logomation</title>
-
-  <!-- Inline SVG Data-URI Favicon: Phosphor-style diamonds-four in #E11D48, transparent background (NOT used in UI) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23E11D48' d='M120 20.69 83.31 57.37a11.31 11.31 0 0 0 0 16L120 110.06a11.31 11.31 0 0 0 16 0l36.69-36.69a11.31 11.31 0 0 0 0-16L136 20.69a11.31 11.31 0 0 0-16 0ZM128 96 98.34 65.37 128 34.74l29.66 30.63Zm7.94 49.94a11.31 11.31 0 0 0-16 0L83.31 182.63a11.31 11.31 0 0 0 0 16L120 235.31a11.31 11.31 0 0 0 16 0l36.69-36.69a11.31 11.31 0 0 0 0-16ZM128 221.26l-29.66-30.63L128 160l29.66 30.63ZM235.31 120l-36.68-36.69a11.31 11.31 0 0 0-16 0L145.94 120a11.31 11.31 0 0 0 0 16l36.69 36.69a11.31 11.31 0 0 0 16 0L235.31 136a11.31 11.31 0 0 0 0-16ZM190.63 157.66 160 128l30.63-29.66L221.26 128ZM110.06 120 73.37 83.31a11.31 11.31 0 0 0-16 0L20.69 120a11.31 11.31 0 0 0 0 16l36.68 36.69a11.31 11.31 0 0 0 16 0L110.06 136a11.31 11.31 0 0 0 0-16ZM65.37 157.66 34.74 128l30.63-29.66L96 128Z'/%3E%3C/svg%3E" />
-
-  <!-- Google Fonts: DM Sans & Space Mono -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23BE123C' d='M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24Zm0 184a80 80 0 1 1 80-80 80.09 80.09 0 0 1-80 80Zm0-136a56 56 0 1 0 56 56 56.06 56.06 0 0 0-56-56Zm0 88a32 32 0 1 1 32-32 32 32 0 0 1-32 32Z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
-  <!-- Phosphor Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-  <!-- JSZip for Image Series ZIP Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -27,64 +18,60 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            accent: '#E11D48',
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"Inter"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
         },
       },
     };
   </script>
-
   <style>
     :root {
-      --bg-app: #0A0A0B;
-      --bg-panel: #111113;
+      --bg-app: #09090B;
+      --bg-panel: #101012;
       --bg-surface: #18181B;
-      --bg-surface-hover: #222226;
+      --bg-surface-hover: #232328;
       --border-hairline: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --text-primary: #F4F4F5;
+      --text-primary: #FAFAFA;
       --text-secondary: #A1A1AA;
       --text-muted: #71717A;
-      --stage-backdrop: #070708;
-      --checker-a: #18181B;
-      --checker-b: #242429;
+      --stage-backdrop: #050506;
+      --checker-a: #1A1A1E;
+      --checker-b: #26262C;
     }
 
     html:not(.dark) {
       --bg-app: #F5F5F7;
       --bg-panel: #FFFFFF;
-      --bg-surface: #F4F4F5;
-      --bg-surface-hover: #E4E4E7;
+      --bg-surface: #F2F2F5;
+      --bg-surface-hover: #E5E5EA;
       --border-hairline: rgba(0, 0, 0, 0.08);
       --border-strong: rgba(0, 0, 0, 0.16);
-      --text-primary: #09090B;
-      --text-secondary: #52525B;
-      --text-muted: #71717A;
-      --stage-backdrop: #EBEBEE;
-      --checker-a: #E4E4E7;
-      --checker-b: #FAFAFA;
+      --text-primary: #1D1D1F;
+      --text-secondary: #515154;
+      --text-muted: #86868B;
+      --stage-backdrop: #E8E8ED;
+      --checker-a: #E2E2E7;
+      --checker-b: #F7F7FA;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: 'DM Sans', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-app);
       color: var(--text-primary);
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    .font-mono-num {
-      font-family: 'Space Mono', monospace;
+    .tabular {
       font-variant-numeric: tabular-nums;
     }
 
@@ -114,7 +101,6 @@
       color: var(--text-muted);
     }
 
-    /* Subtle custom scrollbars */
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -123,14 +109,13 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(128, 128, 128, 0.25);
+      background: rgba(128, 128, 128, 0.24);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(128, 128, 128, 0.45);
+      background: rgba(128, 128, 128, 0.44);
     }
 
-    /* Transparency checkerboard for stage */
     .checkerboard {
       background-image:
         linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
@@ -142,7 +127,6 @@
       background-color: var(--checker-b);
     }
 
-    /* Minimal range slider */
     input[type="range"].studio-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -156,33 +140,32 @@
     input[type="range"].studio-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
       background: var(--text-primary);
       border: 2px solid var(--bg-panel);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.14s ease;
     }
     input[type="range"].studio-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      transform: scale(1.16);
     }
     input[type="range"].studio-slider::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
       background: var(--text-primary);
       border: 2px solid var(--bg-panel);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
       cursor: pointer;
     }
 
-    /* Mini preview card styling */
     .preset-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
     }
     .preset-card:hover {
       border-color: var(--border-strong);
@@ -193,336 +176,396 @@
       box-shadow: 0 0 0 1px var(--text-primary);
     }
 
-    /* Stage container */
     .stage-wrap {
       background-color: var(--stage-backdrop);
     }
 
-    /* Mobile tab switching */
+    .logo-stage-inner {
+      will-change: transform, opacity, filter, clip-path;
+      transform-origin: center center;
+    }
+
+    .logo-stage-inner svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .sheen-overlay {
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.68) 48%, rgba(255,255,255,0.12) 56%, transparent 70%);
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    .safe-area-box {
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.2);
+    }
+    html:not(.dark) .safe-area-box {
+      border: 1px dashed rgba(0, 0, 0, 0.25);
+    }
+
     @media (max-width: 1023px) {
       .mobile-hidden {
         display: none !important;
-      }
-      body {
-        overflow: hidden;
       }
     }
   </style>
 </head>
 <body class="h-screen w-screen flex flex-col select-none">
 
-  <!-- TOP HEADER BAR -->
   <header class="h-14 shrink-0 px-4 lg:px-5 flex items-center justify-between border-b panel-bg z-20">
-    <!-- Wordmark ONLY (No icon/logo mark next to the title inside the site) -->
-    <div class="flex items-center gap-4">
-      <h1 class="text-[17px] font-semibold tracking-[-0.03em] leading-none">Logomation</h1>
+    <div class="flex items-center gap-3.5">
+      <h1 class="text-[16px] font-semibold tracking-[-0.03em] leading-none">Logomation</h1>
       <span class="hidden sm:inline-block h-3.5 w-[1px] bg-[var(--border-strong)]"></span>
-      <span class="hidden sm:inline-block text-[12px] text-mut tracking-tight">Logo Motion Studio</span>
+      <span class="hidden sm:inline-block text-[12px] text-mut tracking-tight">Vector Motion Studio</span>
     </div>
 
-    <!-- Right Header Actions -->
     <div class="flex items-center gap-2">
-      <button id="btnUploadHeader" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-[12.5px] font-medium surface-bg border border-hairline surface-hover transition">
-        <i class="ph ph-upload-simple text-[15px]"></i>
+      <div class="hidden md:flex items-center gap-1.5 mr-2 text-[11px] text-mut">
+        <kbd class="px-1.5 py-0.5 rounded surface-bg border border-hairline font-medium">Space</kbd>
+        <span>Play</span>
+        <kbd class="px-1.5 py-0.5 rounded surface-bg border border-hairline font-medium ml-1">R</kbd>
+        <span>Restart</span>
+      </div>
+      <button id="btnUploadHeader" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium surface-bg border border-hairline surface-hover transition">
+        <i class="ph ph-upload-simple text-[14px]"></i>
         <span class="hidden sm:inline">Upload Logo</span>
       </button>
-      <button id="btnThemeToggle" title="Toggle Theme" class="w-8 h-8 rounded-full flex items-center justify-center surface-bg border border-hairline surface-hover transition">
-        <i id="themeIcon" class="ph ph-sun text-[16px]"></i>
+      <button id="btnThemeToggle" title="Toggle Appearance" class="w-8 h-8 rounded-full flex items-center justify-center surface-bg border border-hairline surface-hover transition">
+        <i id="themeIcon" class="ph ph-sun text-[15px]"></i>
       </button>
-      <button id="btnExportModalOpen" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12.5px] font-medium bg-[var(--text-primary)] text-[var(--bg-panel)] hover:opacity-90 transition">
-        <i class="ph ph-export text-[15px]"></i>
+      <button id="btnExportModalOpen" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-[var(--text-primary)] text-[var(--bg-panel)] hover:opacity-90 transition">
+        <i class="ph ph-export text-[14px]"></i>
         <span>Export</span>
       </button>
     </div>
   </header>
 
-  <!-- MOBILE TAB SWITCHER (Visible < 1024px) -->
   <div class="lg:hidden shrink-0 flex items-center border-b panel-bg px-2 py-1.5 gap-1">
-    <button data-mobile-tab="animate" class="mobile-tab-btn flex-1 py-1.5 rounded-lg text-[12.5px] font-medium flex items-center justify-center gap-1.5 transition">
-      <i class="ph ph-magic-wand text-[15px]"></i> Animate
+    <button data-mobile-tab="animate" class="mobile-tab-btn flex-1 py-1.5 rounded-lg text-[12px] font-medium flex items-center justify-center gap-1.5 transition">
+      <i class="ph ph-sparkle text-[14px]"></i> Motion
     </button>
-    <button data-mobile-tab="preview" class="mobile-tab-btn flex-1 py-1.5 rounded-lg text-[12.5px] font-medium flex items-center justify-center gap-1.5 bg-[var(--bg-surface)] text-[var(--text-primary)] transition">
-      <i class="ph ph-play-circle text-[15px]"></i> Preview
+    <button data-mobile-tab="preview" class="mobile-tab-btn flex-1 py-1.5 rounded-lg text-[12px] font-medium flex items-center justify-center gap-1.5 bg-[var(--bg-surface)] text-[var(--text-primary)] transition">
+      <i class="ph ph-play-circle text-[14px]"></i> Stage
     </button>
-    <button data-mobile-tab="export" class="mobile-tab-btn flex-1 py-1.5 rounded-lg text-[12.5px] font-medium flex items-center justify-center gap-1.5 transition">
-      <i class="ph ph-sliders-horizontal text-[15px]"></i> Inspector
+    <button data-mobile-tab="export" class="mobile-tab-btn flex-1 py-1.5 rounded-lg text-[12px] font-medium flex items-center justify-center gap-1.5 transition">
+      <i class="ph ph-sliders-horizontal text-[14px]"></i> Inspector
     </button>
   </div>
 
-  <!-- MAIN 3-COLUMN STUDIO WORKSPACE -->
   <main class="flex-1 flex min-h-0 overflow-hidden">
 
-    <!-- LEFT PANEL: Animation Library & Logo Picker -->
-    <aside id="panelAnimate" class="mobile-hidden lg:flex flex-col w-full lg:w-[320px] xl:w-[340px] shrink-0 border-r panel-bg min-h-0">
-      <!-- Logo Input & Samples Section -->
+    <aside id="panelAnimate" class="mobile-hidden lg:flex flex-col w-full lg:w-[320px] xl:w-[344px] shrink-0 border-r panel-bg min-h-0">
       <div class="p-3.5 border-b border-hairline">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-mut">Logo Source</span>
-          <label for="fileInput" class="text-[11.5px] font-medium text-sec hover:text-[var(--text-primary)] cursor-pointer transition flex items-center gap-1">
-            <i class="ph ph-plus"></i> Add File
-          </label>
-          <input id="fileInput" type="file" accept=".png,.svg,.jpg,.jpeg,.webp,image/*" class="hidden" />
+          <span class="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-mut">Logo Source</span>
+          <span id="logoTypeBadge" class="text-[10px] font-medium px-1.5 py-0.5 rounded surface-bg border border-hairline text-sec">SVG Vector</span>
         </div>
 
-        <!-- Drag & Drop Zone -->
         <div id="dropZone" class="rounded-xl border border-dashed border-[var(--border-strong)] p-2.5 flex items-center gap-3 cursor-pointer hover:bg-[var(--bg-surface)] transition">
-          <div class="w-10 h-10 rounded-lg surface-bg border border-hairline flex items-center justify-center shrink-0 overflow-hidden checkerboard">
-            <img id="currentLogoThumb" alt="Current Logo" class="max-w-[82%] max-h-[82%] object-contain" />
+          <div class="w-10 h-10 rounded-lg surface-bg border border-hairline flex items-center justify-center shrink-0 overflow-hidden checkerboard p-1">
+            <img id="currentLogoThumb" alt="" class="max-w-full max-h-full object-contain" />
           </div>
           <div class="min-w-0 flex-1">
-            <p id="currentLogoName" class="text-[12.5px] font-medium truncate">Geometric Wordmark</p>
-            <p class="text-[11px] text-mut truncate">Drop PNG, SVG, JPG, WebP</p>
+            <p id="currentLogoName" class="text-[12.5px] font-medium truncate">Prism Monolith</p>
+            <p class="text-[11px] text-mut truncate">Drop SVG, PNG, JPG, WebP</p>
           </div>
-          <i class="ph ph-upload-simple text-mut text-[16px] shrink-0 mr-1"></i>
+          <i class="ph ph-plus text-mut text-[15px] shrink-0 mr-1"></i>
         </div>
+        <input id="fileInput" type="file" accept=".svg,.png,.jpg,.jpeg,.webp,image/*" class="hidden" />
 
-        <!-- Built-in Sample Logos -->
         <div class="grid grid-cols-3 gap-1.5 mt-2.5">
-          <button data-sample="wordmark" class="sample-btn active rounded-lg px-2 py-1.5 text-[11px] font-medium surface-bg border border-hairline surface-hover transition truncate">
-            Wordmark
+          <button data-sample="prism" class="sample-btn active rounded-lg px-2 py-1.5 text-[11px] font-medium surface-bg border border-[var(--text-primary)] surface-hover transition truncate">
+            Prism
           </button>
-          <button data-sample="abstract" class="sample-btn rounded-lg px-2 py-1.5 text-[11px] font-medium surface-bg border border-hairline surface-hover transition truncate">
-            Abstract
+          <button data-sample="aperture" class="sample-btn rounded-lg px-2 py-1.5 text-[11px] font-medium surface-bg border border-hairline surface-hover transition truncate">
+            Aperture
           </button>
-          <button data-sample="monogram" class="sample-btn rounded-lg px-2 py-1.5 text-[11px] font-medium surface-bg border border-hairline surface-hover transition truncate">
-            Monogram
+          <button data-sample="nexus" class="sample-btn rounded-lg px-2 py-1.5 text-[11px] font-medium surface-bg border border-hairline surface-hover transition truncate">
+            Nexus
           </button>
         </div>
       </div>
 
-      <!-- Category Tabs -->
       <div class="px-3.5 pt-3 pb-2 border-b border-hairline">
         <div class="grid grid-cols-3 gap-1 p-1 rounded-xl surface-bg border border-hairline">
-          <button data-cat="in" class="cat-tab-btn py-1.5 rounded-lg text-[12px] font-medium transition bg-[var(--bg-panel)] shadow-sm">
+          <button data-cat="in" class="cat-tab-btn py-1.5 rounded-lg text-[11.5px] font-medium transition bg-[var(--bg-panel)] shadow-sm">
             Build In
           </button>
-          <button data-cat="hold" class="cat-tab-btn py-1.5 rounded-lg text-[12px] font-medium text-sec hover:text-[var(--text-primary)] transition">
+          <button data-cat="hold" class="cat-tab-btn py-1.5 rounded-lg text-[11.5px] font-medium text-sec hover:text-[var(--text-primary)] transition">
             In Place
           </button>
-          <button data-cat="out" class="cat-tab-btn py-1.5 rounded-lg text-[12px] font-medium text-sec hover:text-[var(--text-primary)] transition">
+          <button data-cat="out" class="cat-tab-btn py-1.5 rounded-lg text-[11.5px] font-medium text-sec hover:text-[var(--text-primary)] transition">
             Build Out
           </button>
         </div>
         <div class="flex items-center justify-between mt-2.5 px-0.5">
-          <span id="catCountLabel" class="text-[11px] text-mut">16 presets</span>
+          <span id="catCountLabel" class="text-[11px] text-mut">14 presets</span>
           <span class="text-[11px] text-mut">Hover to preview</span>
         </div>
       </div>
 
-      <!-- Animation Cards Grid -->
-      <div id="presetGrid" class="flex-1 overflow-y-auto p-3.5 grid grid-cols-2 gap-2.5 content-start">
-        <!-- Populated dynamically by JS -->
-      </div>
+      <div id="presetGrid" class="flex-1 overflow-y-auto p-3.5 grid grid-cols-2 gap-2 content-start"></div>
     </aside>
 
-    <!-- CENTER PANEL: Live Canvas Stage & Playback Timeline -->
     <section id="panelPreview" class="flex-1 flex flex-col min-w-0 min-h-0 stage-wrap">
-      <!-- Stage Top Toolbar -->
-      <div class="shrink-0 h-11 px-4 flex items-center justify-between border-b border-hairline bg-[var(--bg-panel)]/70 backdrop-blur-md">
-        <!-- Aspect Ratio Selector -->
+      <div class="shrink-0 h-11 px-4 flex items-center justify-between border-b border-hairline bg-[var(--bg-panel)]/75 backdrop-blur-md">
         <div class="flex items-center gap-1">
-          <span class="hidden sm:inline text-[11px] text-mut mr-1.5">Ratio</span>
-          <button data-ratio="16:9" class="ratio-btn active px-2 py-1 rounded-md text-[11px] font-mono-num surface-bg border border-hairline transition">16:9</button>
-          <button data-ratio="1:1" class="ratio-btn px-2 py-1 rounded-md text-[11px] font-mono-num border border-transparent text-sec hover:text-[var(--text-primary)] transition">1:1</button>
-          <button data-ratio="9:16" class="ratio-btn px-2 py-1 rounded-md text-[11px] font-mono-num border border-transparent text-sec hover:text-[var(--text-primary)] transition">9:16</button>
-          <button data-ratio="4:5" class="ratio-btn px-2 py-1 rounded-md text-[11px] font-mono-num border border-transparent text-sec hover:text-[var(--text-primary)] transition">4:5</button>
+          <button data-ratio="16:9" class="ratio-btn px-2 py-1 rounded-md text-[11px] tabular surface-bg border border-hairline transition">16:9</button>
+          <button data-ratio="1:1" class="ratio-btn px-2 py-1 rounded-md text-[11px] tabular border border-transparent text-sec hover:text-[var(--text-primary)] transition">1:1</button>
+          <button data-ratio="9:16" class="ratio-btn px-2 py-1 rounded-md text-[11px] tabular border border-transparent text-sec hover:text-[var(--text-primary)] transition">9:16</button>
+          <button data-ratio="4:5" class="ratio-btn px-2 py-1 rounded-md text-[11px] tabular border border-transparent text-sec hover:text-[var(--text-primary)] transition">4:5</button>
         </div>
 
-        <!-- Stage Utility Toggles -->
-        <div class="flex items-center gap-2">
-          <select id="resolutionSelect" class="surface-bg border border-hairline rounded-md px-2 py-1 text-[11px] font-mono-num outline-none cursor-pointer">
+        <div class="flex items-center gap-1.5">
+          <select id="resolutionSelect" class="surface-bg border border-hairline rounded-md px-2 py-1 text-[11px] tabular outline-none cursor-pointer">
             <option value="720">720p</option>
             <option value="1080" selected>1080p</option>
             <option value="2160">4K</option>
           </select>
-          <button id="btnCheckerToggle" title="Toggle Transparent Checkerboard" class="w-7 h-7 rounded-md flex items-center justify-center surface-bg border border-hairline surface-hover transition">
-            <i class="ph ph-checkerboard text-[15px]"></i>
+          <button id="btnSafeArea" title="Toggle Safe Area & Guides" class="w-7 h-7 rounded-md flex items-center justify-center surface-bg border border-hairline surface-hover transition">
+            <i class="ph ph-crosshair text-[14px]"></i>
+          </button>
+          <button id="btnCheckerToggle" title="Toggle Checkerboard" class="w-7 h-7 rounded-md flex items-center justify-center surface-bg border border-hairline surface-hover transition">
+            <i class="ph ph-checkerboard text-[14px]"></i>
           </button>
         </div>
       </div>
 
-      <!-- Canvas Viewport -->
       <div id="stageViewport" class="flex-1 min-h-0 p-4 sm:p-8 flex items-center justify-center overflow-hidden relative">
-        <div id="canvasFrame" class="relative rounded-2xl overflow-hidden shadow-2xl border border-hairline flex items-center justify-center transition-all duration-200" style="max-width: 100%; max-height: 100%;">
-          <canvas id="mainCanvas" class="block w-full h-full"></canvas>
-          <!-- Active Preset Badge (subtle) -->
-          <div id="stageBadge" class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-[11px] text-white/90 font-medium opacity-0 transition-opacity duration-200">
-            Previewing
+        <div id="stageFrame" class="relative rounded-2xl overflow-hidden shadow-2xl border border-hairline flex items-center justify-center transition-[width,height] duration-150" style="background-color: #09090B;">
+          <div id="safeAreaOverlay" class="hidden pointer-events-none absolute inset-[8%] rounded-lg safe-area-box z-20"></div>
+          <div id="snapGuideV" class="hidden pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1px] bg-rose-500/80 z-30"></div>
+          <div id="snapGuideH" class="hidden pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] bg-rose-500/80 z-30"></div>
+
+          <div id="logoAnchor" class="absolute z-10 cursor-grab active:cursor-grabbing flex items-center justify-center" style="left: 50%; top: 50%; transform: translate(-50%, -50%);">
+            <div id="logoStageInner" class="logo-stage-inner relative flex items-center justify-center overflow-visible">
+              <div id="logoContent" class="w-full h-full flex items-center justify-center"></div>
+              <div id="sheenLayer" class="sheen-overlay absolute inset-0 opacity-0 rounded-xl"></div>
+            </div>
+          </div>
+
+          <div id="stageBadge" class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] text-white font-medium opacity-0 transition-opacity duration-150 z-30">
+            Preview
+          </div>
+          <div id="dragCoordBadge" class="pointer-events-none absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-[10.5px] text-white tabular opacity-0 transition-opacity duration-150 z-30">
+            X: 50% · Y: 50%
           </div>
         </div>
       </div>
 
-      <!-- Bottom Playback & Timeline Scrubber -->
       <div class="shrink-0 px-4 sm:px-6 py-3.5 border-t panel-bg">
-        <!-- Segmented Visual Timeline Bar -->
         <div class="mb-3">
           <div id="timelineTrack" class="relative h-7 rounded-lg surface-bg border border-hairline overflow-hidden cursor-pointer flex">
-            <!-- Segment indicators -->
-            <div id="segIn" class="h-full flex items-center justify-center text-[10px] font-medium tracking-wide truncate px-1.5 border-r border-hairline" style="background: rgba(255,255,255,0.08);">
+            <div id="segIn" class="h-full flex items-center justify-center text-[10px] font-medium tracking-wider truncate px-1.5 border-r border-hairline" style="background: rgba(128,128,128,0.14);">
               IN
             </div>
-            <div id="segHold" class="h-full flex items-center justify-center text-[10px] font-medium tracking-wide truncate px-1.5 border-r border-hairline" style="background: rgba(255,255,255,0.03);">
+            <div id="segHold" class="h-full flex items-center justify-center text-[10px] font-medium tracking-wider truncate px-1.5 border-r border-hairline" style="background: rgba(128,128,128,0.05);">
               HOLD
             </div>
-            <div id="segOut" class="h-full flex items-center justify-center text-[10px] font-medium tracking-wide truncate px-1.5" style="background: rgba(255,255,255,0.08);">
+            <div id="segOut" class="h-full flex items-center justify-center text-[10px] font-medium tracking-wider truncate px-1.5" style="background: rgba(128,128,128,0.14);">
               OUT
             </div>
-            <!-- Playhead -->
-            <div id="playhead" class="absolute top-0 bottom-0 w-[2px] bg-[var(--text-primary)] pointer-events-none shadow-[0_0_8px_rgba(255,255,255,0.6)]" style="left: 0%;">
+            <div id="playhead" class="absolute top-0 bottom-0 w-[2px] bg-[var(--text-primary)] pointer-events-none shadow-[0_0_8px_rgba(255,255,255,0.5)]" style="left: 0%;">
               <div class="absolute -top-0.5 -left-[4px] w-[10px] h-[5px] rounded-b-sm bg-[var(--text-primary)]"></div>
             </div>
           </div>
         </div>
 
-        <!-- Playback Controls Row -->
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-1.5">
-            <button id="btnPlayPause" class="w-9 h-9 rounded-full bg-[var(--text-primary)] text-[var(--bg-panel)] flex items-center justify-center hover:opacity-90 transition">
-              <i id="playPauseIcon" class="ph-fill ph-pause text-[16px]"></i>
+            <button id="btnPlayPause" title="Play / Pause (Space)" class="w-9 h-9 rounded-full bg-[var(--text-primary)] text-[var(--bg-panel)] flex items-center justify-center hover:opacity-90 transition">
+              <i id="playPauseIcon" class="ph-fill ph-pause text-[15px]"></i>
             </button>
-            <button id="btnReplay" title="Replay" class="w-8 h-8 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center transition">
-              <i class="ph ph-arrow-counter-clockwise text-[15px]"></i>
+            <button id="btnReplay" title="Restart (R)" class="w-8 h-8 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+              <i class="ph ph-arrow-counter-clockwise text-[14px]"></i>
             </button>
             <button id="btnLoop" title="Toggle Loop" class="w-8 h-8 rounded-full surface-bg border border-[var(--text-primary)] flex items-center justify-center transition">
-              <i class="ph ph-repeat text-[15px]"></i>
+              <i class="ph ph-repeat text-[14px]"></i>
             </button>
+            <select id="speedSelect" title="Playback Speed" class="ml-1 surface-bg border border-hairline rounded-full px-2.5 py-1 text-[11px] tabular outline-none cursor-pointer">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
           </div>
 
-          <!-- Active Sequence Pills -->
-          <div class="hidden md:flex items-center gap-1.5 text-[11px] text-sec truncate">
-            <span id="pillIn" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[110px]">Blur Resolve</span>
+          <div class="hidden xl:flex items-center gap-1.5 text-[11px] text-sec truncate">
+            <span id="pillIn" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[120px]">Precision Stroke</span>
             <i class="ph ph-caret-right text-[10px] text-mut"></i>
-            <span id="pillHold" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[110px]">Gentle Breathe</span>
+            <span id="pillHold" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[120px]">Ambient Breath</span>
             <i class="ph ph-caret-right text-[10px] text-mut"></i>
-            <span id="pillOut" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[110px]">Fade Out</span>
+            <span id="pillOut" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[120px]">Lens Defocus</span>
           </div>
 
-          <!-- Timecode -->
-          <div class="font-mono-num text-[12px] text-sec shrink-0">
-            <span id="timeCurrent" class="text-[var(--text-primary)]">0.00s</span>
-            <span class="text-mut"> / </span>
-            <span id="timeTotal">3.80s</span>
+          <div class="tabular text-[12px] text-sec shrink-0 flex items-center gap-2">
+            <span><span id="timeCurrent" class="text-[var(--text-primary)] font-medium">0.00s</span><span class="text-mut"> / </span><span id="timeTotal">4.20s</span></span>
+            <span id="frameCounter" class="hidden sm:inline text-[10.5px] text-mut px-1.5 py-0.5 rounded surface-bg border border-hairline">F000</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT PANEL: Inspector & Properties -->
-    <aside id="panelExport" class="mobile-hidden lg:flex flex-col w-full lg:w-[290px] xl:w-[310px] shrink-0 border-l panel-bg min-h-0">
+    <aside id="panelExport" class="mobile-hidden lg:flex flex-col w-full lg:w-[300px] xl:w-[320px] shrink-0 border-l panel-bg min-h-0">
       <div class="flex-1 overflow-y-auto p-4 space-y-5">
 
-        <!-- Appearance -->
         <div>
-          <h2 class="text-[11px] font-semibold uppercase tracking-[0.06em] text-mut mb-3">Canvas & Logo</h2>
-
-          <!-- Background Presets -->
-          <div class="mb-3.5">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[12px] text-sec">Background</span>
-              <span id="bgLabel" class="text-[11px] font-mono-num text-mut">#09090B</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button data-bg="#09090B" class="bg-swatch active w-7 h-7 rounded-lg border border-hairline" style="background:#09090B;" title="Obsidian Black"></button>
-              <button data-bg="#18181B" class="bg-swatch w-7 h-7 rounded-lg border border-hairline" style="background:#18181B;" title="Studio Gray"></button>
-              <button data-bg="#FFFFFF" class="bg-swatch w-7 h-7 rounded-lg border border-hairline" style="background:#FFFFFF;" title="Pure White"></button>
-              <button data-bg="transparent" class="bg-swatch w-7 h-7 rounded-lg border border-hairline checkerboard" title="Transparent"></button>
-              <label class="w-7 h-7 rounded-lg border border-hairline overflow-hidden cursor-pointer relative ml-auto flex items-center justify-center surface-bg" title="Custom Background Color">
-                <i class="ph ph-eyedropper text-[13px] pointer-events-none"></i>
-                <input id="bgColorPicker" type="color" value="#09090B" class="absolute inset-0 opacity-0 cursor-pointer" />
-              </label>
-            </div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-mut">Position & Transform</h2>
+            <button id="btnResetTransform" class="text-[11px] text-mut hover:text-[var(--text-primary)] transition">Reset</button>
           </div>
 
-          <!-- Logo Tint -->
-          <div class="mb-3.5">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[12px] text-sec">Logo Tint</span>
-              <button id="btnResetTint" class="text-[11px] text-mut hover:text-[var(--text-primary)] transition">Original</button>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button data-tint="none" class="tint-swatch active px-2 h-7 rounded-lg border border-hairline text-[11px] surface-bg transition">Auto</button>
-              <button data-tint="#FFFFFF" class="tint-swatch w-7 h-7 rounded-lg border border-hairline" style="background:#FFFFFF;" title="White"></button>
-              <button data-tint="#09090B" class="tint-swatch w-7 h-7 rounded-lg border border-hairline" style="background:#09090B;" title="Black"></button>
-              <label class="w-7 h-7 rounded-lg border border-hairline overflow-hidden cursor-pointer relative ml-auto flex items-center justify-center surface-bg" title="Custom Tint">
-                <i class="ph ph-paint-brush text-[13px] pointer-events-none"></i>
-                <input id="tintColorPicker" type="color" value="#FFFFFF" class="absolute inset-0 opacity-0 cursor-pointer" />
-              </label>
-            </div>
+          <div class="grid grid-cols-5 gap-1 mb-3.5">
+            <button data-align="center" title="Center" class="align-btn py-1.5 rounded-lg surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+              <i class="ph ph-align-center-horizontal text-[14px]"></i>
+            </button>
+            <button data-align="top" title="Top" class="align-btn py-1.5 rounded-lg surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+              <i class="ph ph-align-top text-[14px]"></i>
+            </button>
+            <button data-align="bottom" title="Bottom" class="align-btn py-1.5 rounded-lg surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+              <i class="ph ph-align-bottom text-[14px]"></i>
+            </button>
+            <button data-align="left" title="Left" class="align-btn py-1.5 rounded-lg surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+              <i class="ph ph-align-left text-[14px]"></i>
+            </button>
+            <button data-align="right" title="Right" class="align-btn py-1.5 rounded-lg surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+              <i class="ph ph-align-right text-[14px]"></i>
+            </button>
           </div>
 
-          <!-- Logo Scale Slider -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[12px] text-sec">Logo Size</span>
-              <span id="valLogoSize" class="text-[11px] font-mono-num text-mut">48%</span>
+          <div class="space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[12px] text-sec">Position X</span>
+                <span id="valPosX" class="text-[11px] tabular text-mut">50%</span>
+              </div>
+              <input id="sliderPosX" type="range" min="0" max="100" step="1" value="50" class="studio-slider" />
             </div>
-            <input id="sliderLogoSize" type="range" min="20" max="90" value="48" class="studio-slider" />
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[12px] text-sec">Position Y</span>
+                <span id="valPosY" class="text-[11px] tabular text-mut">50%</span>
+              </div>
+              <input id="sliderPosY" type="range" min="0" max="100" step="1" value="50" class="studio-slider" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[12px] text-sec">Scale</span>
+                <span id="valScale" class="text-[11px] tabular text-mut">42%</span>
+              </div>
+              <input id="sliderScale" type="range" min="15" max="90" step="1" value="42" class="studio-slider" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[12px] text-sec">Rotation</span>
+                <span id="valRotation" class="text-[11px] tabular text-mut">0°</span>
+              </div>
+              <input id="sliderRotation" type="range" min="-180" max="180" step="1" value="0" class="studio-slider" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[12px] text-sec">Opacity</span>
+                <span id="valOpacity" class="text-[11px] tabular text-mut">100%</span>
+              </div>
+              <input id="sliderOpacity" type="range" min="10" max="100" step="1" value="100" class="studio-slider" />
+            </div>
           </div>
         </div>
 
         <hr class="border-hairline" />
 
-        <!-- Timing & Motion -->
         <div>
-          <h2 class="text-[11px] font-semibold uppercase tracking-[0.06em] text-mut mb-3">Timing & Motion</h2>
+          <h2 class="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-mut mb-3">Background & Keying</h2>
 
-          <div class="space-y-3.5">
-            <!-- Build In Duration -->
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl surface-bg border border-hairline mb-3">
+            <button data-bg-mode="solid" class="bg-mode-btn py-1.5 rounded-lg text-[11px] font-medium bg-[var(--bg-panel)] shadow-sm transition">Solid</button>
+            <button data-bg-mode="transparent" class="bg-mode-btn py-1.5 rounded-lg text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition">Alpha</button>
+            <button data-bg-mode="chroma" class="bg-mode-btn py-1.5 rounded-lg text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition">Keying</button>
+          </div>
+
+          <div id="bgSolidControls" class="flex items-center gap-1.5">
+            <button data-bg="#09090B" class="bg-swatch w-7 h-7 rounded-lg border border-hairline ring-2 ring-[var(--text-primary)]" style="background:#09090B;" title="Obsidian"></button>
+            <button data-bg="#1D1D1F" class="bg-swatch w-7 h-7 rounded-lg border border-hairline" style="background:#1D1D1F;" title="Space Gray"></button>
+            <button data-bg="#F5F5F7" class="bg-swatch w-7 h-7 rounded-lg border border-hairline" style="background:#F5F5F7;" title="Soft Silver"></button>
+            <button data-bg="#FFFFFF" class="bg-swatch w-7 h-7 rounded-lg border border-hairline" style="background:#FFFFFF;" title="Pure White"></button>
+            <label class="w-7 h-7 rounded-lg border border-hairline overflow-hidden cursor-pointer relative ml-auto flex items-center justify-center surface-bg" title="Custom Background Color">
+              <i class="ph ph-eyedropper text-[13px] pointer-events-none"></i>
+              <input id="bgColorPicker" type="color" value="#09090B" class="absolute inset-0 opacity-0 cursor-pointer" />
+            </label>
+          </div>
+
+          <div id="bgChromaControls" class="hidden space-y-2">
+            <div class="flex items-center gap-1.5">
+              <button data-chroma="#00B140" class="chroma-swatch flex-1 py-1.5 rounded-lg text-[11px] font-medium text-white border border-white/10" style="background:#00B140;">Green</button>
+              <button data-chroma="#0047BB" class="chroma-swatch flex-1 py-1.5 rounded-lg text-[11px] font-medium text-white border border-white/10" style="background:#0047BB;">Blue</button>
+              <label class="w-8 h-8 rounded-lg border border-hairline overflow-hidden cursor-pointer relative flex items-center justify-center surface-bg shrink-0" title="Custom Key Color">
+                <i class="ph ph-eyedropper text-[13px] pointer-events-none"></i>
+                <input id="chromaColorPicker" type="color" value="#00B140" class="absolute inset-0 opacity-0 cursor-pointer" />
+              </label>
+            </div>
+            <p id="bgHexReadout" class="text-[11px] text-mut tabular">Key Color: #00B140</p>
+          </div>
+
+          <div id="bgAlphaNote" class="hidden text-[11px] text-mut leading-relaxed surface-bg border border-hairline rounded-lg p-2.5">
+            Transparent stage active. Export as Alpha WebM or PNG Image Series (.zip) to preserve full transparency.
+          </div>
+        </div>
+
+        <hr class="border-hairline" />
+
+        <div>
+          <h2 class="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-mut mb-3">Timing & Easing</h2>
+
+          <div class="space-y-3">
             <div>
-              <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center justify-between mb-1">
                 <span class="text-[12px] text-sec">Build In</span>
-                <span id="valDurIn" class="text-[11px] font-mono-num text-mut">1.0s</span>
+                <span id="valDurIn" class="text-[11px] tabular text-mut">1.2s</span>
               </div>
-              <input id="sliderDurIn" type="range" min="0.2" max="3.0" step="0.1" value="1.0" class="studio-slider" />
+              <input id="sliderDurIn" type="range" min="0.3" max="3.0" step="0.1" value="1.2" class="studio-slider" />
             </div>
 
-            <!-- Hold Duration -->
             <div>
-              <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center justify-between mb-1">
                 <span class="text-[12px] text-sec">In Place / Hold</span>
-                <span id="valDurHold" class="text-[11px] font-mono-num text-mut">2.0s</span>
+                <span id="valDurHold" class="text-[11px] tabular text-mut">2.1s</span>
               </div>
-              <input id="sliderDurHold" type="range" min="0.5" max="6.0" step="0.1" value="2.0" class="studio-slider" />
+              <input id="sliderDurHold" type="range" min="0.4" max="6.0" step="0.1" value="2.1" class="studio-slider" />
             </div>
 
-            <!-- Build Out Duration -->
             <div>
-              <div class="flex items-center justify-between mb-1.5">
+              <div class="flex items-center justify-between mb-1">
                 <span class="text-[12px] text-sec">Build Out</span>
-                <span id="valDurOut" class="text-[11px] font-mono-num text-mut">0.8s</span>
+                <span id="valDurOut" class="text-[11px] tabular text-mut">0.9s</span>
               </div>
-              <input id="sliderDurOut" type="range" min="0.2" max="3.0" step="0.1" value="0.8" class="studio-slider" />
+              <input id="sliderDurOut" type="range" min="0.3" max="3.0" step="0.1" value="0.9" class="studio-slider" />
             </div>
 
-            <!-- Easing Curve -->
             <div>
               <label class="block text-[12px] text-sec mb-1.5">Easing Curve</label>
               <select id="easingSelect" class="w-full surface-bg border border-hairline rounded-lg px-2.5 py-2 text-[12px] outline-none cursor-pointer">
-                <option value="cubicOut" selected>Cubic Out (Sleek)</option>
-                <option value="expoOut">Expo Out (Apple Snappy)</option>
-                <option value="quartInOut">Quart In-Out (Symmetric)</option>
-                <option value="backOut">Spring / Back Out</option>
-                <option value="sineInOut">Sine In-Out (Gentle)</option>
-                <option value="linear">Linear</option>
+                <option value="expo.out" selected>Apple Expo Out</option>
+                <option value="power4.out">Precision Power4 Out</option>
+                <option value="power3.inOut">Symmetric Power3 In-Out</option>
+                <option value="back.out(1.4)">Elastic Spring Settle</option>
+                <option value="circ.out">Smooth Circular Out</option>
+                <option value="sine.inOut">Ambient Sine In-Out</option>
               </select>
             </div>
 
-            <!-- Intensity -->
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[12px] text-sec">Motion Intensity</span>
-                <span id="valIntensity" class="text-[11px] font-mono-num text-mut">1.0×</span>
-              </div>
-              <input id="sliderIntensity" type="range" min="0.4" max="1.8" step="0.1" value="1.0" class="studio-slider" />
-            </div>
-
-            <!-- Export FPS -->
             <div>
               <label class="block text-[12px] text-sec mb-1.5">Export Frame Rate</label>
               <div class="grid grid-cols-3 gap-1.5">
-                <button data-fps="24" class="fps-btn py-1.5 rounded-lg text-[11.5px] font-mono-num surface-bg border border-hairline transition">24 fps</button>
-                <button data-fps="30" class="fps-btn active py-1.5 rounded-lg text-[11.5px] font-mono-num surface-bg border border-[var(--text-primary)] transition">30 fps</button>
-                <button data-fps="60" class="fps-btn py-1.5 rounded-lg text-[11.5px] font-mono-num surface-bg border border-hairline transition">60 fps</button>
+                <button data-fps="24" class="fps-btn py-1.5 rounded-lg text-[11px] tabular surface-bg border border-hairline transition">24 fps</button>
+                <button data-fps="30" class="fps-btn py-1.5 rounded-lg text-[11px] tabular surface-bg border border-[var(--text-primary)] transition">30 fps</button>
+                <button data-fps="60" class="fps-btn py-1.5 rounded-lg text-[11px] tabular surface-bg border border-hairline transition">60 fps</button>
               </div>
             </div>
           </div>
@@ -530,69 +573,67 @@
 
         <hr class="border-hairline" />
 
-        <!-- Quick Actions -->
-        <div class="space-y-2">
+        <div class="space-y-2 pb-2">
           <button id="btnRandomize" class="w-full py-2 rounded-xl surface-bg border border-hairline surface-hover text-[12px] font-medium flex items-center justify-center gap-2 transition">
-            <i class="ph ph-shuffle text-[15px]"></i> Randomize Combo
+            <i class="ph ph-shuffle text-[14px]"></i> Randomize Combo
           </button>
           <button id="btnOpenExportFromInspector" class="w-full py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-panel)] text-[12.5px] font-medium flex items-center justify-center gap-2 hover:opacity-90 transition">
-            <i class="ph ph-download-simple text-[16px]"></i> Export Animation
+            <i class="ph ph-download-simple text-[15px]"></i> Export Animation
           </button>
         </div>
       </div>
     </aside>
   </main>
 
-  <!-- EXPORT MODAL -->
   <div id="exportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl panel-bg border border-hairline shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
         <div>
-          <h3 class="text-[15px] font-semibold tracking-tight">Export Animation</h3>
-          <p id="exportMeta" class="text-[11.5px] text-mut font-mono-num mt-0.5">1920×1080 · 30 fps · 3.80s</p>
+          <h3 class="text-[15px] font-semibold tracking-tight">Export Studio</h3>
+          <p id="exportMeta" class="text-[11px] text-mut tabular mt-0.5">1920×1080 · 30 fps · 4.20s</p>
         </div>
         <button id="btnCloseExportModal" class="w-8 h-8 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center transition">
-          <i class="ph ph-x text-[15px]"></i>
+          <i class="ph ph-x text-[14px]"></i>
         </button>
       </div>
 
       <div class="p-5 space-y-2.5">
-        <button id="exportWebmBtn" class="w-full p-3.5 rounded-xl surface-bg border border-hairline surface-hover flex items-center gap-3.5 text-left transition">
+        <button id="exportWebmAlphaBtn" class="w-full p-3.5 rounded-xl surface-bg border border-hairline surface-hover flex items-center gap-3.5 text-left transition">
           <div class="w-10 h-10 rounded-lg bg-[var(--bg-panel)] border border-hairline flex items-center justify-center shrink-0">
-            <i class="ph ph-film-strip text-[20px]"></i>
+            <i class="ph ph-film-strip text-[19px]"></i>
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-[13px] font-medium">Video (.webm)</p>
-            <p class="text-[11px] text-mut">High-bitrate smooth video playback</p>
-          </div>
-          <i class="ph ph-caret-right text-mut"></i>
-        </button>
-
-        <button id="exportGifBtn" class="w-full p-3.5 rounded-xl surface-bg border border-hairline surface-hover flex items-center gap-3.5 text-left transition">
-          <div class="w-10 h-10 rounded-lg bg-[var(--bg-panel)] border border-hairline flex items-center justify-center shrink-0">
-            <i class="ph ph-gif text-[20px]"></i>
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-[13px] font-medium">Animated GIF (.gif)</p>
-            <p class="text-[11px] text-mut">Looping GIF ready for web & socials</p>
+            <p class="text-[11px] text-mut">VP9 with Alpha channel when in Alpha mode</p>
           </div>
           <i class="ph ph-caret-right text-mut"></i>
         </button>
 
         <button id="exportZipBtn" class="w-full p-3.5 rounded-xl surface-bg border border-hairline surface-hover flex items-center gap-3.5 text-left transition">
           <div class="w-10 h-10 rounded-lg bg-[var(--bg-panel)] border border-hairline flex items-center justify-center shrink-0">
-            <i class="ph ph-file-zip text-[20px]"></i>
+            <i class="ph ph-file-zip text-[19px]"></i>
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-[13px] font-medium">PNG Image Series (.zip)</p>
-            <p class="text-[11px] text-mut">Every frame with transparency support</p>
+            <p class="text-[11px] text-mut">Full alpha for After Effects, Premiere & MOV</p>
+          </div>
+          <i class="ph ph-caret-right text-mut"></i>
+        </button>
+
+        <button id="exportGifBtn" class="w-full p-3.5 rounded-xl surface-bg border border-hairline surface-hover flex items-center gap-3.5 text-left transition">
+          <div class="w-10 h-10 rounded-lg bg-[var(--bg-panel)] border border-hairline flex items-center justify-center shrink-0">
+            <i class="ph ph-gif text-[19px]"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-medium">Animated GIF (.gif)</p>
+            <p class="text-[11px] text-mut">Looping web-ready GIF (supports chroma/solid)</p>
           </div>
           <i class="ph ph-caret-right text-mut"></i>
         </button>
 
         <button id="exportPngBtn" class="w-full p-3.5 rounded-xl surface-bg border border-hairline surface-hover flex items-center gap-3.5 text-left transition">
           <div class="w-10 h-10 rounded-lg bg-[var(--bg-panel)] border border-hairline flex items-center justify-center shrink-0">
-            <i class="ph ph-image text-[20px]"></i>
+            <i class="ph ph-image text-[19px]"></i>
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-[13px] font-medium">Current Frame (.png)</p>
@@ -601,11 +642,14 @@
           <i class="ph ph-caret-right text-mut"></i>
         </button>
 
-        <!-- Progress Bar Area -->
-        <div id="exportProgressWrap" class="hidden pt-3">
-          <div class="flex items-center justify-between text-[11.5px] mb-1.5">
+        <div class="pt-1 text-[10.5px] text-mut leading-relaxed px-1">
+          For ProRes 4444 / MOV with transparency, export the <span class="text-sec font-medium">PNG Image Series (.zip)</span> and import the sequence into After Effects, DaVinci Resolve, or Final Cut Pro.
+        </div>
+
+        <div id="exportProgressWrap" class="hidden pt-2">
+          <div class="flex items-center justify-between text-[11px] mb-1.5">
             <span id="exportStatusText" class="text-sec">Rendering frames...</span>
-            <span id="exportPctText" class="font-mono-num text-mut">0%</span>
+            <span id="exportPctText" class="tabular text-mut">0%</span>
           </div>
           <div class="w-full h-1.5 rounded-full surface-bg overflow-hidden">
             <div id="exportProgressBar" class="h-full bg-[var(--text-primary)] rounded-full transition-all duration-100" style="width: 0%;"></div>
@@ -615,189 +659,157 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--text-primary)] text-[var(--bg-panel)] text-[12px] font-medium shadow-xl opacity-0 translate-y-2 transition-all duration-200">
     Saved
   </div>
 
   <script>
-    // =========================================================================
-    // 1. SAMPLE VECTOR LOGOS (Inline SVG Data URIs)
-    // =========================================================================
-    const SAMPLE_LOGOS = {
-      wordmark: {
-        name: 'Geometric Wordmark',
-        src: 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="420" height="96">
-          <rect x="8" y="18" width="24" height="60" rx="6" fill="#FFFFFF"/>
-          <circle cx="52" cy="48" r="22" fill="none" stroke="#FFFFFF" stroke-width="11"/>
-          <text x="92" y="66" fill="#FFFFFF" font-family="DM Sans, Helvetica, Arial, sans-serif" font-weight="600" font-size="54" letter-spacing="-2">monolith</text>
-        </svg>`)
+    const SAMPLE_SVGS = {
+      prism: {
+        name: 'Prism Monolith',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <polygon points="120,24 216,192 24,192" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+          <polygon points="120,66 178,168 62,168" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+          <line x1="120" y1="24" x2="120" y2="168" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="120" cy="134" r="13" fill="currentColor"/>
+          <line x1="24" y1="192" x2="120" y2="134" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <line x1="216" y1="192" x2="120" y2="134" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>`
       },
-      abstract: {
-        name: 'Abstract Mark',
-        src: 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
-          <circle cx="80" cy="80" r="64" fill="none" stroke="#FFFFFF" stroke-width="10"/>
-          <path d="M80 16 L136 112 L24 112 Z" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
-          <circle cx="80" cy="80" r="14" fill="#FFFFFF"/>
-        </svg>`)
+      aperture: {
+        name: 'Optical Aperture',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <circle cx="120" cy="120" r="96" fill="none" stroke="currentColor" stroke-width="7"/>
+          <circle cx="120" cy="120" r="68" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="14 8"/>
+          <path d="M120 24 L154 102" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M203 72 L144 128" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M203 168 L120 156" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M120 216 L86 138" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M37 168 L96 112" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M37 72 L120 84" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="120" cy="120" r="24" fill="none" stroke="currentColor" stroke-width="6"/>
+        </svg>`
       },
-      monogram: {
-        name: 'Monogram',
-        src: 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
-          <rect x="16" y="16" width="128" height="128" rx="30" fill="#FFFFFF"/>
-          <path d="M48 112 V48 H64 L96 90 V48 H112 V112 H96 L64 70 V112 Z" fill="#09090B"/>
-        </svg>`)
+      nexus: {
+        name: 'Nexus Grid',
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120">
+          <rect x="20" y="20" width="24" height="80" rx="6" fill="currentColor"/>
+          <rect x="54" y="20" width="24" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="5"/>
+          <circle cx="66" cy="88" r="12" fill="currentColor"/>
+          <path d="M112 90 V30 L154 90 V30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M180 30 H218 M180 60 H210 M180 90 H218 M180 30 V90" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          <path d="M244 30 L288 90 M288 30 L244 90" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          <path d="M312 30 V72 A18 18 0 0 0 348 72 V30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+        </svg>`
       }
     };
 
-    // =========================================================================
-    // 2. EASING FUNCTIONS
-    // =========================================================================
-    const EASINGS = {
-      linear: t => t,
-      cubicOut: t => 1 - Math.pow(1 - t, 3),
-      expoOut: t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
-      quartInOut: t => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2),
-      backOut: t => {
-        const c1 = 1.70158;
-        const c3 = c1 + 1;
-        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-      },
-      sineInOut: t => -(Math.cos(Math.PI * t) - 1) / 2
-    };
-
-    // =========================================================================
-    // 3. MASSIVE ANIMATION PRESET LIBRARY (40 Presets)
-    // =========================================================================
     const PRESETS = {
       in: [
-        { id: 'fade_in', name: 'Fade In', icon: 'ph-drop-half' },
-        { id: 'blur_resolve', name: 'Blur Resolve', icon: 'ph-aperture' },
-        { id: 'rise_reveal', name: 'Rise Reveal', icon: 'ph-arrow-up' },
-        { id: 'drop_reveal', name: 'Drop Reveal', icon: 'ph-arrow-down' },
-        { id: 'scale_pop', name: 'Scale Pop', icon: 'ph-arrows-out' },
-        { id: 'elastic_expand', name: 'Elastic Expand', icon: 'ph-arrows-out-line-horizontal' },
-        { id: 'wipe_lr', name: 'Wipe L → R', icon: 'ph-arrow-right' },
-        { id: 'wipe_rl', name: 'Wipe R → L', icon: 'ph-arrow-left' },
-        { id: 'wipe_up', name: 'Wipe Curtain', icon: 'ph-rows' },
-        { id: 'center_split', name: 'Center Split', icon: 'ph-columns' },
-        { id: 'iris_circle', name: 'Iris Reveal', icon: 'ph-circle-dashed' },
-        { id: 'diagonal_slice', name: 'Diagonal Slice', icon: 'ph-line-segment' },
-        { id: 'rotate_unfold', name: 'Rotate Unfold', icon: 'ph-cube' },
-        { id: 'glitch_snap', name: 'Glitch Snap', icon: 'ph-lightning' },
-        { id: 'shutter_blinds', name: 'Shutter Blinds', icon: 'ph-list' },
-        { id: 'stroke_glow', name: 'Luminance Sweep', icon: 'ph-sparkle' }
+        { id: 'stroke_draw', name: 'Precision Stroke', icon: 'ph-pen-nib' },
+        { id: 'stagger_assembly', name: 'Stagger Assembly', icon: 'ph-squares-four' },
+        { id: 'optical_focus', name: 'Optical Focus Pull', icon: 'ph-aperture' },
+        { id: 'aperture_iris', name: 'Aperture Iris', icon: 'ph-circle-dashed' },
+        { id: 'kinetic_mask', name: 'Kinetic Mask Slide', icon: 'ph-columns' },
+        { id: 'specular_reveal', name: 'Specular Sweep', icon: 'ph-sparkle' },
+        { id: 'fluid_elastic', name: 'Fluid Elastic Settle', icon: 'ph-waves' },
+        { id: 'magnetic_snap', name: 'Magnetic Snap', icon: 'ph-magnet' },
+        { id: 'arch_unfold', name: 'Architectural Unfold', icon: 'ph-cube' },
+        { id: 'radial_build', name: 'Radial Blueprint', icon: 'ph-compass' },
+        { id: 'horizon_rise', name: 'Horizon Rise', icon: 'ph-arrow-up' },
+        { id: 'curtain_split', name: 'Center Curtain', icon: 'ph-rows' },
+        { id: 'lens_zoom', name: 'Cinema Zoom In', icon: 'ph-magnifying-glass-plus' },
+        { id: 'glide_settle', name: 'Sub-Pixel Glide', icon: 'ph-wind' }
       ],
       hold: [
-        { id: 'breathe', name: 'Gentle Breathe', icon: 'ph-heartbeat' },
-        { id: 'levitate', name: 'Levitate Float', icon: 'ph-feather' },
-        { id: 'shimmer', name: 'Shimmer Sweep', icon: 'ph-sun' },
-        { id: 'glow_pulse', name: 'Soft Glow Pulse', icon: 'ph-circle-notch' },
-        { id: 'tilt_sway', name: 'Tilt Sway', icon: 'ph-compass' },
-        { id: 'heartbeat', name: 'Heartbeat', icon: 'ph-heart' },
-        { id: 'orbital', name: 'Orbital Drift', icon: 'ph-planet' },
-        { id: 'coin_flip', name: '3D Coin Flip', icon: 'ph-arrows-clockwise' },
-        { id: 'chromatic', name: 'Chromatic Jitter', icon: 'ph-waveform' },
-        { id: 'micro_bounce', name: 'Micro Bounce', icon: 'ph-caret-up' },
+        { id: 'ambient_breath', name: 'Ambient Breath', icon: 'ph-heartbeat' },
+        { id: 'glass_sheen', name: 'Glass Sheen Loop', icon: 'ph-sun' },
+        { id: 'orbital_float', name: 'Orbital Float', icon: 'ph-planet' },
+        { id: 'chromatic_micro', name: 'Micro Pulse', icon: 'ph-pulse' },
+        { id: 'levitate', name: 'Levitate Drift', icon: 'ph-feather' },
         { id: 'horizon_tilt', name: 'Horizon Tilt', icon: 'ph-stack' },
-        { id: 'static', name: 'Static Hold', icon: 'ph-minus' }
+        { id: 'stroke_shimmer', name: 'Path Shimmer', icon: 'ph-wave-sine' },
+        { id: 'pivot_sway', name: 'Pivot Sway', icon: 'ph-arrows-clockwise' },
+        { id: 'soft_glow', name: 'Luminescent Glow', icon: 'ph-circle-notch' },
+        { id: 'static', name: 'Still Frame', icon: 'ph-minus' }
       ],
       out: [
-        { id: 'fade_out', name: 'Fade Out', icon: 'ph-drop-half' },
-        { id: 'blur_dissolve', name: 'Blur Dissolve', icon: 'ph-aperture' },
-        { id: 'sink_out', name: 'Sink Out', icon: 'ph-arrow-down' },
-        { id: 'float_away', name: 'Float Away', icon: 'ph-arrow-up' },
-        { id: 'shrink_vanish', name: 'Shrink Vanish', icon: 'ph-arrows-in' },
-        { id: 'collapse_center', name: 'Collapse Center', icon: 'ph-columns' },
+        { id: 'stroke_erase', name: 'Stroke Erase', icon: 'ph-eraser' },
+        { id: 'lens_defocus', name: 'Lens Defocus', icon: 'ph-aperture' },
+        { id: 'precision_retract', name: 'Precision Retract', icon: 'ph-arrows-in' },
         { id: 'iris_close', name: 'Iris Close', icon: 'ph-circle-dashed' },
-        { id: 'wipe_out_r', name: 'Wipe Out Right', icon: 'ph-arrow-right' },
-        { id: 'wipe_out_l', name: 'Wipe Out Left', icon: 'ph-arrow-left' },
+        { id: 'wipe_dissolve', name: 'Wipe Dissolve', icon: 'ph-arrow-right' },
+        { id: 'stagger_exit', name: 'Stagger Scatter', icon: 'ph-squares-four' },
         { id: 'fold_away', name: '3D Fold Away', icon: 'ph-cube' },
-        { id: 'glitch_out', name: 'Glitch Out', icon: 'ph-lightning' },
-        { id: 'evaporate', name: 'Evaporate Stretch', icon: 'ph-arrows-out-line-vertical' }
+        { id: 'sink_mask', name: 'Mask Sink', icon: 'ph-arrow-down' },
+        { id: 'vapor_drift', name: 'Vapor Drift', icon: 'ph-cloud' },
+        { id: 'fade_out', name: 'Pure Fade', icon: 'ph-drop-half' }
       ]
     };
 
-    // =========================================================================
-    // 4. APPLICATION STATE
-    // =========================================================================
     const state = {
-      logoImg: null,
-      logoName: 'Geometric Wordmark',
-      logoSrc: SAMPLE_LOGOS.wordmark.src,
-      tint: 'none',
-      bg: '#09090B',
-      checkerboard: false,
+      isSvg: true,
+      logoName: 'Prism Monolith',
+      rawSvg: SAMPLE_SVGS.prism.svg,
+      rasterSrc: null,
       ratio: '16:9',
       resHeight: 1080,
-      logoSize: 0.48,
-      durIn: 1.0,
-      durHold: 2.0,
-      durOut: 0.8,
-      easing: 'cubicOut',
-      intensity: 1.0,
+      posX: 50,
+      posY: 50,
+      scale: 42,
+      rotation: 0,
+      opacity: 100,
+      bgMode: 'solid',
+      bgColor: '#09090B',
+      chromaColor: '#00B140',
+      checkerOverride: false,
+      safeArea: false,
+      durIn: 1.2,
+      durHold: 2.1,
+      durOut: 0.9,
+      easing: 'expo.out',
       fps: 30,
-      selectedIn: 'blur_resolve',
-      selectedHold: 'breathe',
-      selectedOut: 'fade_out',
-      activeCat: 'in',
-      hoverPreview: null, // { cat, id } when hovering a preset card
-      isPlaying: true,
+      speed: 1,
       loop: true,
-      currentTime: 0,
-      lastFrameTs: 0,
+      isPlaying: true,
+      selectedIn: 'stroke_draw',
+      selectedHold: 'ambient_breath',
+      selectedOut: 'lens_defocus',
+      activeCat: 'in',
       isExporting: false
     };
 
-    // Offscreen canvas for tinting logo cleanly
-    const tintCanvas = document.createElement('canvas');
-    const tintCtx = tintCanvas.getContext('2d');
+    let masterTl = null;
+    let previewTl = null;
 
-    // Main canvas
-    const mainCanvas = document.getElementById('mainCanvas');
-    const mainCtx = mainCanvas.getContext('2d');
+    const stageFrame = document.getElementById('stageFrame');
+    const logoAnchor = document.getElementById('logoAnchor');
+    const logoStageInner = document.getElementById('logoStageInner');
+    const logoContent = document.getElementById('logoContent');
+    const sheenLayer = document.getElementById('sheenLayer');
 
-    // =========================================================================
-    // 5. LOGO LOADING & TINTING
-    // =========================================================================
-    function loadLogoFromSrc(src, name) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        state.logoImg = img;
-        state.logoSrc = src;
-        state.logoName = name;
-        document.getElementById('currentLogoThumb').src = src;
-        document.getElementById('currentLogoName').textContent = name;
-        renderPresetGrid();
-        drawFrame(state.currentTime);
-      };
-      img.onerror = () => showToast('Could not load image file');
-      img.src = src;
+    function getActiveBgCss() {
+      if (state.bgMode === 'transparent') return 'transparent';
+      if (state.bgMode === 'chroma') return state.chromaColor;
+      return state.bgColor;
     }
 
-    function getDrawableLogo(w, h) {
-      if (!state.logoImg) return null;
-      if (state.tint === 'none') return state.logoImg;
-      const cw = Math.max(1, Math.round(w));
-      const ch = Math.max(1, Math.round(h));
-      if (tintCanvas.width !== cw || tintCanvas.height !== ch) {
-        tintCanvas.width = cw;
-        tintCanvas.height = ch;
+    function getContrastColor(hex) {
+      if (!hex || hex === 'transparent') {
+        return document.documentElement.classList.contains('dark') ? '#FFFFFF' : '#1D1D1F';
       }
-      tintCtx.clearRect(0, 0, cw, ch);
-      tintCtx.globalCompositeOperation = 'source-over';
-      tintCtx.drawImage(state.logoImg, 0, 0, cw, ch);
-      tintCtx.globalCompositeOperation = 'source-in';
-      tintCtx.fillStyle = state.tint;
-      tintCtx.fillRect(0, 0, cw, ch);
-      tintCtx.globalCompositeOperation = 'source-over';
-      return tintCanvas;
+      const c = hex.replace('#', '');
+      const r = parseInt(c.substr(0, 2), 16) || 0;
+      const g = parseInt(c.substr(2, 2), 16) || 0;
+      const b = parseInt(c.substr(4, 2), 16) || 0;
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return lum > 0.56 ? '#111113' : '#FFFFFF';
     }
 
-    // =========================================================================
-    // 6. CORE CANVAS ANIMATION RENDERER (All 40 Presets)
-    // =========================================================================
+    function getTotalDuration() {
+      return state.durIn + state.durHold + state.durOut;
+    }
+
     function getCanvasDims() {
       const [rw, rh] = state.ratio.split(':').map(Number);
       const h = state.resHeight;
@@ -805,378 +817,81 @@
       return { w: w % 2 === 0 ? w : w + 1, h: h % 2 === 0 ? h : h + 1 };
     }
 
-    function fitLogoDimensions(canvasW, canvasH) {
-      if (!state.logoImg) return { lw: 100, lh: 100 };
-      const iw = state.logoImg.naturalWidth || state.logoImg.width || 200;
-      const ih = state.logoImg.naturalHeight || state.logoImg.height || 200;
-      const maxW = canvasW * state.logoSize;
-      const maxH = canvasH * state.logoSize;
-      const scale = Math.min(maxW / iw, maxH / ih);
-      return { lw: iw * scale, lh: ih * scale };
+    function getSvgPaths() {
+      if (!state.isSvg) return [];
+      const svg = logoContent.querySelector('svg');
+      if (!svg) return [];
+      return Array.from(svg.querySelectorAll('path, circle, rect, polygon, polyline, line, ellipse'));
     }
 
-    function renderSceneToContext(ctx, W, H, timeSec, opts = {}) {
-      const includeBg = opts.includeBg !== undefined ? opts.includeBg : true;
-      const overridePhase = opts.overridePhase || null; // { cat, id, p }
+    function prepareVectorStrokes(paths) {
+      paths.forEach(el => {
+        try {
+          if (typeof el.getTotalLength === 'function') {
+            const len = el.getTotalLength();
+            if (len && len > 0) {
+              el.dataset.pathLen = String(len);
+            }
+          }
+        } catch (err) {}
+      });
+    }
 
-      ctx.save();
-      ctx.clearRect(0, 0, W, H);
+    function resetLogoVisualProps() {
+      gsap.set(logoStageInner, {
+        clearProps: 'transform,opacity,filter,clipPath',
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotation: 0,
+        rotationX: 0,
+        rotationY: 0,
+        opacity: 1,
+        filter: 'none',
+        clipPath: 'inset(0% 0% 0% 0%)'
+      });
+      gsap.set(sheenLayer, { opacity: 0, xPercent: -120 });
 
-      if (includeBg && state.bg !== 'transparent') {
-        ctx.fillStyle = state.bg;
-        ctx.fillRect(0, 0, W, H);
-      }
+      const paths = getSvgPaths();
+      paths.forEach(el => {
+        gsap.set(el, {
+          clearProps: 'transform,opacity,strokeDasharray,strokeDashoffset,filter',
+          opacity: 1,
+          scale: 1,
+          x: 0,
+          y: 0,
+          rotation: 0,
+          transformOrigin: 'center center'
+        });
+      });
+    }
 
-      if (!state.logoImg) {
-        ctx.restore();
-        return;
-      }
+    function updateStageAppearance() {
+      const bg = getActiveBgCss();
+      const showChecker = state.bgMode === 'transparent' || state.checkerOverride;
+      stageFrame.classList.toggle('checkerboard', showChecker);
+      stageFrame.style.backgroundColor = bg === 'transparent' ? 'transparent' : bg;
 
-      const { lw, lh } = fitLogoDimensions(W, H);
-      const cx = W / 2;
-      const cy = H / 2;
-      const drawable = getDrawableLogo(lw, lh);
-      const k = state.intensity;
-      const ease = EASINGS[state.easing] || EASINGS.cubicOut;
+      const fgColor = getContrastColor(bg);
+      logoContent.style.color = fgColor;
 
-      let cat, presetId, p;
-      if (overridePhase) {
-        cat = overridePhase.cat;
-        presetId = overridePhase.id;
-        p = Math.max(0, Math.min(1, overridePhase.p));
+      if (state.isSvg) {
+        document.getElementById('currentLogoThumb').src = 'data:image/svg+xml;utf8,' + encodeURIComponent(state.rawSvg.replace(/currentColor/g, '#888888'));
+        document.getElementById('logoTypeBadge').textContent = 'SVG Vector';
       } else {
-        const total = state.durIn + state.durHold + state.durOut;
-        const t = Math.max(0, Math.min(total, timeSec));
-        if (t <= state.durIn) {
-          cat = 'in';
-          presetId = state.selectedIn;
-          p = state.durIn > 0 ? t / state.durIn : 1;
-        } else if (t <= state.durIn + state.durHold) {
-          cat = 'hold';
-          presetId = state.selectedHold;
-          p = state.durHold > 0 ? (t - state.durIn) / state.durHold : 1;
-        } else {
-          cat = 'out';
-          presetId = state.selectedOut;
-          p = state.durOut > 0 ? (t - state.durIn - state.durHold) / state.durOut : 1;
-        }
+        document.getElementById('currentLogoThumb').src = state.rasterSrc;
+        document.getElementById('logoTypeBadge').textContent = 'Raster Image';
       }
 
-      const e = ease(p);
-      let alpha = 1;
-      let tx = 0, ty = 0;
-      let sx = 1, sy = 1;
-      let rot = 0;
-      let blur = 0;
-      let glow = 0;
-      let shimmer = -1;
-      let chromatic = 0;
-      let clipFn = null;
-      let glitchAmt = 0;
-
-      // ---- BUILD IN ----
-      if (cat === 'in') {
-        const inv = 1 - e;
-        switch (presetId) {
-          case 'fade_in':
-            alpha = e;
-            break;
-          case 'blur_resolve':
-            alpha = Math.min(1, e * 1.15);
-            blur = inv * 28 * k;
-            sx = sy = 1 + inv * 0.16 * k;
-            break;
-          case 'rise_reveal':
-            alpha = Math.min(1, p * 1.4);
-            ty = inv * lh * 0.55 * k;
-            clipFn = () => ctx.rect(cx - lw, cy - lh * 0.7, lw * 2, lh * 1.4);
-            break;
-          case 'drop_reveal':
-            alpha = Math.min(1, p * 1.4);
-            ty = -inv * lh * 0.55 * k;
-            clipFn = () => ctx.rect(cx - lw, cy - lh * 0.7, lw * 2, lh * 1.4);
-            break;
-          case 'scale_pop': {
-            const pop = EASINGS.backOut(p);
-            alpha = Math.min(1, p * 2.5);
-            sx = sy = Math.max(0.01, pop);
-            break;
-          }
-          case 'elastic_expand': {
-            const pop = EASINGS.backOut(p);
-            alpha = Math.min(1, p * 2);
-            sx = Math.max(0.01, pop);
-            sy = 0.8 + 0.2 * e;
-            break;
-          }
-          case 'wipe_lr':
-            clipFn = () => ctx.rect(cx - lw / 2 - 2, cy - lh / 2 - 2, (lw + 4) * e, lh + 4);
-            break;
-          case 'wipe_rl':
-            clipFn = () => ctx.rect(cx + lw / 2 + 2 - (lw + 4) * e, cy - lh / 2 - 2, (lw + 4) * e, lh + 4);
-            break;
-          case 'wipe_up':
-            clipFn = () => ctx.rect(cx - lw / 2 - 2, cy + lh / 2 + 2 - (lh + 4) * e, lw + 4, (lh + 4) * e);
-            break;
-          case 'center_split':
-            clipFn = () => {
-              const half = (lw / 2 + 2) * e;
-              ctx.rect(cx - half, cy - lh / 2 - 2, half * 2, lh + 4);
-            };
-            break;
-          case 'iris_circle':
-            clipFn = () => {
-              const maxR = Math.hypot(lw, lh) * 0.55;
-              ctx.arc(cx, cy, Math.max(0, maxR * e), 0, Math.PI * 2);
-            };
-            break;
-          case 'diagonal_slice':
-            clipFn = () => {
-              const span = (lw + lh) * 1.2 * e;
-              ctx.moveTo(cx - lw * 0.7, cy - lh * 0.7);
-              ctx.lineTo(cx - lw * 0.7 + span, cy - lh * 0.7);
-              ctx.lineTo(cx - lw * 0.7 + span - lh * 1.2, cy + lh * 0.7);
-              ctx.lineTo(cx - lw * 0.7 - lh * 1.2, cy + lh * 0.7);
-              ctx.closePath();
-            };
-            break;
-          case 'rotate_unfold':
-            alpha = Math.min(1, p * 2.2);
-            sx = Math.max(0.02, Math.cos(inv * Math.PI * 0.5));
-            sy = 0.92 + 0.08 * e;
-            break;
-          case 'glitch_snap':
-            alpha = Math.min(1, p * 3);
-            glitchAmt = inv * 1.0 * k;
-            chromatic = inv * 12 * k;
-            break;
-          case 'shutter_blinds':
-            clipFn = () => {
-              const bands = 6;
-              const bw = (lh + 4) / bands;
-              for (let i = 0; i < bands; i++) {
-                ctx.rect(cx - lw / 2 - 2, cy - lh / 2 - 2 + i * bw, lw + 4, bw * e);
-              }
-            };
-            break;
-          case 'stroke_glow':
-            alpha = Math.min(1, e * 1.2);
-            shimmer = p * 1.6 - 0.3;
-            glow = Math.sin(p * Math.PI) * 28 * k;
-            break;
-        }
-      }
-
-      // ---- IN PLACE / HOLD ----
-      if (cat === 'hold') {
-        const wv = Math.sin(p * Math.PI * 2);
-        const wv2 = Math.sin(p * Math.PI * 4);
-        switch (presetId) {
-          case 'breathe':
-            sx = sy = 1 + wv * 0.045 * k;
-            break;
-          case 'levitate':
-            ty = wv * lh * 0.07 * k;
-            break;
-          case 'shimmer':
-            shimmer = (p * 1.8) - 0.4;
-            break;
-          case 'glow_pulse':
-            glow = (0.5 + 0.5 * wv) * 26 * k;
-            break;
-          case 'tilt_sway':
-            rot = wv * 0.07 * k;
-            break;
-          case 'heartbeat': {
-            const phase = (p * 2) % 1;
-            const pulse = phase < 0.15 ? Math.sin(phase / 0.15 * Math.PI) * 0.09
-              : (phase > 0.22 && phase < 0.38 ? Math.sin((phase - 0.22) / 0.16 * Math.PI) * 0.06 : 0);
-            sx = sy = 1 + pulse * k;
-            break;
-          }
-          case 'orbital':
-            tx = Math.sin(p * Math.PI * 2) * lw * 0.03 * k;
-            ty = Math.sin(p * Math.PI * 4) * lh * 0.04 * k;
-            break;
-          case 'coin_flip':
-            sx = Math.cos(p * Math.PI * 2);
-            if (Math.abs(sx) < 0.04) sx = sx >= 0 ? 0.04 : -0.04;
-            break;
-          case 'chromatic':
-            chromatic = (0.5 + 0.5 * Math.sin(p * Math.PI * 6)) * 6 * k;
-            break;
-          case 'micro_bounce':
-            ty = -Math.abs(wv2) * lh * 0.06 * k;
-            break;
-          case 'horizon_tilt':
-            sy = 0.88 + 0.12 * Math.cos(p * Math.PI * 2);
-            break;
-          case 'static':
-            break;
-        }
-      }
-
-      // ---- BUILD OUT ----
-      if (cat === 'out') {
-        const inv = 1 - e;
-        switch (presetId) {
-          case 'fade_out':
-            alpha = inv;
-            break;
-          case 'blur_dissolve':
-            alpha = inv;
-            blur = e * 28 * k;
-            sx = sy = 1 + e * 0.15 * k;
-            break;
-          case 'sink_out':
-            alpha = Math.max(0, 1 - p * 1.3);
-            ty = e * lh * 0.55 * k;
-            break;
-          case 'float_away':
-            alpha = inv;
-            ty = -e * lh * 0.45 * k;
-            break;
-          case 'shrink_vanish':
-            alpha = inv;
-            sx = sy = Math.max(0.01, inv);
-            break;
-          case 'collapse_center':
-            clipFn = () => {
-              const half = (lw / 2 + 2) * inv;
-              ctx.rect(cx - half, cy - lh / 2 - 2, half * 2, lh + 4);
-            };
-            break;
-          case 'iris_close':
-            clipFn = () => {
-              const maxR = Math.hypot(lw, lh) * 0.55;
-              ctx.arc(cx, cy, Math.max(0, maxR * inv), 0, Math.PI * 2);
-            };
-            break;
-          case 'wipe_out_r':
-            clipFn = () => ctx.rect(cx - lw / 2 - 2 + (lw + 4) * e, cy - lh / 2 - 2, (lw + 4) * inv, lh + 4);
-            break;
-          case 'wipe_out_l':
-            clipFn = () => ctx.rect(cx - lw / 2 - 2, cy - lh / 2 - 2, (lw + 4) * inv, lh + 4);
-            break;
-          case 'fold_away':
-            alpha = Math.max(0, 1 - p * 1.1);
-            sx = Math.max(0.01, Math.cos(e * Math.PI * 0.5));
-            break;
-          case 'glitch_out':
-            alpha = Math.max(0, 1 - p * 1.2);
-            glitchAmt = e * 1.2 * k;
-            chromatic = e * 14 * k;
-            break;
-          case 'evaporate':
-            alpha = inv;
-            sy = 1 + e * 0.6 * k;
-            sx = 1 - e * 0.25 * k;
-            ty = -e * lh * 0.3 * k;
-            break;
-        }
-      }
-
-      // Apply Clip Path if present
-      if (clipFn) {
-        ctx.beginPath();
-        clipFn();
-        ctx.clip();
-      }
-
-      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-      if (blur > 0.2) ctx.filter = `blur(${blur.toFixed(1)}px)`;
-      if (glow > 0.5) {
-        ctx.shadowColor = state.tint !== 'none' ? state.tint : 'rgba(255,255,255,0.85)';
-        ctx.shadowBlur = glow;
-      }
-
-      ctx.translate(cx + tx, cy + ty);
-      ctx.rotate(rot);
-      ctx.scale(sx, sy);
-
-      // Draw Glitch Slices or Chromatic Split or Clean Logo
-      if (glitchAmt > 0.05) {
-        const slices = 8;
-        const sh = lh / slices;
-        for (let i = 0; i < slices; i++) {
-          const jitter = Math.sin(p * 42 + i * 7.3) * lw * 0.14 * glitchAmt;
-          ctx.drawImage(
-            drawable,
-            0, (drawable.height / slices) * i, drawable.width, drawable.height / slices,
-            -lw / 2 + jitter, -lh / 2 + i * sh, lw, sh + 1
-          );
-        }
-      } else if (chromatic > 0.4) {
-        ctx.save();
-        ctx.globalAlpha = alpha * 0.5;
-        ctx.translate(-chromatic, 0);
-        ctx.drawImage(drawable, -lw / 2, -lh / 2, lw, lh);
-        ctx.restore();
-
-        ctx.save();
-        ctx.globalAlpha = alpha * 0.5;
-        ctx.translate(chromatic, 0);
-        ctx.drawImage(drawable, -lw / 2, -lh / 2, lw, lh);
-        ctx.restore();
-
-        ctx.drawImage(drawable, -lw / 2, -lh / 2, lw, lh);
-      } else {
-        ctx.drawImage(drawable, -lw / 2, -lh / 2, lw, lh);
-      }
-
-      // Shimmer / Light Sheen Overlay
-      if (shimmer >= -0.4 && shimmer <= 1.4) {
-        ctx.filter = 'none';
-        ctx.shadowBlur = 0;
-        const sxPos = -lw / 2 + shimmer * lw;
-        const grad = ctx.createLinearGradient(sxPos - lw * 0.18, -lh / 2, sxPos + lw * 0.18, lh / 2);
-        grad.addColorStop(0, 'rgba(255,255,255,0)');
-        grad.addColorStop(0.5, 'rgba(255,255,255,0.65)');
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.globalCompositeOperation = 'source-atop';
-        ctx.fillStyle = grad;
-        ctx.fillRect(-lw / 2, -lh / 2, lw, lh);
-        ctx.globalCompositeOperation = 'source-over';
-      }
-
-      ctx.restore();
-    }
-
-    function drawFrame(timeSec) {
-      const { w, h } = getCanvasDims();
-      if (mainCanvas.width !== w || mainCanvas.height !== h) {
-        mainCanvas.width = w;
-        mainCanvas.height = h;
-      }
-
-      const opts = {};
-      if (state.hoverPreview) {
-        const totalP = (performance.now() % 1400) / 1400;
-        opts.overridePhase = {
-          cat: state.hoverPreview.cat,
-          id: state.hoverPreview.id,
-          p: totalP
-        };
-      }
-
-      renderSceneToContext(mainCtx, w, h, timeSec, opts);
-      updateTimelineUI(timeSec);
-    }
-
-    // =========================================================================
-    // 7. TIMELINE, PLAYBACK LOOP & RESPONSIVE STAGE SIZING
-    // =========================================================================
-    function getTotalDuration() {
-      return state.durIn + state.durHold + state.durOut;
+      document.getElementById('safeAreaOverlay').classList.toggle('hidden', !state.safeArea);
     }
 
     function updateStageAspectSize() {
       const vp = document.getElementById('stageViewport');
-      const frame = document.getElementById('canvasFrame');
       const [rw, rh] = state.ratio.split(':').map(Number);
       const pad = window.innerWidth < 640 ? 24 : 48;
-      const availW = Math.max(100, vp.clientWidth - pad);
-      const availH = Math.max(100, vp.clientHeight - pad);
+      const availW = Math.max(120, vp.clientWidth - pad);
+      const availH = Math.max(120, vp.clientHeight - pad);
 
       let fw = availW;
       let fh = fw * (rh / rw);
@@ -1184,72 +899,406 @@
         fh = availH;
         fw = fh * (rw / rh);
       }
-      frame.style.width = `${Math.round(fw)}px`;
-      frame.style.height = `${Math.round(fh)}px`;
+      stageFrame.style.width = `${Math.round(fw)}px`;
+      stageFrame.style.height = `${Math.round(fh)}px`;
+      applyAnchorTransform();
+    }
 
-      if (state.bg === 'transparent' || state.checkerboard) {
-        frame.classList.add('checkerboard');
-      } else {
-        frame.classList.remove('checkerboard');
+    function applyAnchorTransform() {
+      const fw = stageFrame.clientWidth || 640;
+      const fh = stageFrame.clientHeight || 360;
+      const sizePx = Math.min(fw, fh) * (state.scale / 100);
+      logoAnchor.style.left = `${state.posX}%`;
+      logoAnchor.style.top = `${state.posY}%`;
+      logoAnchor.style.opacity = String(state.opacity / 100);
+      logoAnchor.style.transform = `translate(-50%, -50%) rotate(${state.rotation}deg)`;
+      logoStageInner.style.width = `${Math.round(sizePx)}px`;
+      logoStageInner.style.height = `${Math.round(sizePx)}px`;
+    }
+
+    function loadLogoSvg(svgString, name) {
+      state.isSvg = true;
+      state.rawSvg = svgString;
+      state.logoName = name;
+      logoContent.innerHTML = svgString;
+      const svgEl = logoContent.querySelector('svg');
+      if (svgEl) {
+        svgEl.removeAttribute('width');
+        svgEl.removeAttribute('height');
+        svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      }
+      document.getElementById('currentLogoName').textContent = name;
+      updateStageAppearance();
+      prepareVectorStrokes(getSvgPaths());
+      buildMasterTimeline(true);
+    }
+
+    function loadLogoRaster(dataUrl, name) {
+      state.isSvg = false;
+      state.rasterSrc = dataUrl;
+      state.logoName = name;
+      logoContent.innerHTML = `<img src="${dataUrl}" alt="" class="w-full h-full object-contain pointer-events-none select-none" draggable="false" />`;
+      document.getElementById('currentLogoName').textContent = name;
+      updateStageAppearance();
+      buildMasterTimeline(true);
+    }
+
+    function addInPhaseToTimeline(tl, presetId, dur, ease) {
+      const paths = getSvgPaths();
+      const target = logoStageInner;
+
+      if (presetId === 'stroke_draw' && paths.length > 0) {
+        paths.forEach(el => {
+          const len = parseFloat(el.dataset.pathLen || '0');
+          if (len > 0) {
+            gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+          } else {
+            gsap.set(el, { opacity: 0, scale: 0.7 });
+          }
+        });
+        tl.to(paths, {
+          strokeDashoffset: 0,
+          opacity: 1,
+          scale: 1,
+          duration: dur * 0.85,
+          stagger: { amount: dur * 0.35, from: 'start' },
+          ease: ease
+        }, 0);
+        return;
+      }
+
+      if (presetId === 'stagger_assembly' && paths.length > 0) {
+        tl.fromTo(paths,
+          { opacity: 0, scale: 0.2, y: 24, rotation: -12, transformOrigin: 'center center' },
+          { opacity: 1, scale: 1, y: 0, rotation: 0, duration: dur * 0.78, stagger: { amount: dur * 0.4, from: 'center' }, ease: ease },
+          0
+        );
+        return;
+      }
+
+      if (presetId === 'radial_build' && paths.length > 0) {
+        tl.fromTo(paths,
+          { opacity: 0, scale: 0, rotation: 45, transformOrigin: 'center center' },
+          { opacity: 1, scale: 1, rotation: 0, duration: dur * 0.75, stagger: { amount: dur * 0.45, from: 'edges' }, ease: ease },
+          0
+        );
+        return;
+      }
+
+      switch (presetId) {
+        case 'optical_focus':
+          tl.fromTo(target,
+            { opacity: 0, scale: 1.18, filter: 'blur(26px)' },
+            { opacity: 1, scale: 1, filter: 'blur(0px)', duration: dur, ease: ease }, 0);
+          break;
+        case 'aperture_iris':
+          tl.fromTo(target,
+            { clipPath: 'circle(0% at 50% 50%)', scale: 0.92, opacity: 0.6 },
+            { clipPath: 'circle(75% at 50% 50%)', scale: 1, opacity: 1, duration: dur, ease: ease }, 0);
+          break;
+        case 'kinetic_mask':
+          tl.fromTo(target,
+            { clipPath: 'inset(0% 100% 0% 0%)', x: -24, opacity: 0.4 },
+            { clipPath: 'inset(0% 0% 0% 0%)', x: 0, opacity: 1, duration: dur, ease: ease }, 0);
+          break;
+        case 'specular_reveal':
+          tl.fromTo(target,
+            { opacity: 0, scale: 0.96, filter: 'blur(8px)' },
+            { opacity: 1, scale: 1, filter: 'blur(0px)', duration: dur * 0.85, ease: ease }, 0);
+          tl.fromTo(sheenLayer,
+            { opacity: 0.9, xPercent: -120 },
+            { opacity: 0, xPercent: 140, duration: dur * 0.95, ease: 'power2.inOut' }, 0.05);
+          break;
+        case 'fluid_elastic':
+          tl.fromTo(target,
+            { opacity: 0, scale: 0.68, y: 18 },
+            { opacity: 1, scale: 1, y: 0, duration: dur, ease: 'back.out(1.6)' }, 0);
+          break;
+        case 'magnetic_snap':
+          tl.fromTo(target,
+            { opacity: 0, scale: 1.35, letterSpacing: '12px' },
+            { opacity: 1, scale: 1, letterSpacing: '0px', duration: dur, ease: 'expo.out' }, 0);
+          break;
+        case 'arch_unfold':
+          tl.fromTo(target,
+            { opacity: 0, rotationY: 78, scale: 0.88, transformPerspective: 900 },
+            { opacity: 1, rotationY: 0, scale: 1, duration: dur, ease: ease }, 0);
+          break;
+        case 'horizon_rise':
+          tl.fromTo(target,
+            { clipPath: 'inset(100% 0% 0% 0%)', y: 42, opacity: 0.2 },
+            { clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1, duration: dur, ease: ease }, 0);
+          break;
+        case 'curtain_split':
+          tl.fromTo(target,
+            { clipPath: 'inset(0% 50% 0% 50%)', scale: 1.04 },
+            { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: dur, ease: ease }, 0);
+          break;
+        case 'lens_zoom':
+          tl.fromTo(target,
+            { opacity: 0, scale: 0.35, filter: 'blur(12px)' },
+            { opacity: 1, scale: 1, filter: 'blur(0px)', duration: dur, ease: ease }, 0);
+          break;
+        case 'glide_settle':
+        default:
+          tl.fromTo(target,
+            { opacity: 0, x: -36, filter: 'blur(6px)' },
+            { opacity: 1, x: 0, filter: 'blur(0px)', duration: dur, ease: ease }, 0);
+          break;
       }
     }
 
-    function updateTimelineUI(timeSec) {
-      const total = getTotalDuration();
-      const pct = total > 0 ? (timeSec / total) * 100 : 0;
-      document.getElementById('playhead').style.left = `${Math.max(0, Math.min(100, pct))}%`;
-      document.getElementById('timeCurrent').textContent = `${timeSec.toFixed(2)}s`;
-      document.getElementById('timeTotal').textContent = `${total.toFixed(2)}s`;
+    function addHoldPhaseToTimeline(tl, presetId, startAt, dur) {
+      const target = logoStageInner;
+      const paths = getSvgPaths();
+      const half = dur / 2;
 
-      document.getElementById('segIn').style.width = `${(state.durIn / total) * 100}%`;
-      document.getElementById('segHold').style.width = `${(state.durHold / total) * 100}%`;
-      document.getElementById('segOut').style.width = `${(state.durOut / total) * 100}%`;
-
-      const { w, h } = getCanvasDims();
-      document.getElementById('exportMeta').textContent = `${w}×${h} · ${state.fps} fps · ${total.toFixed(2)}s`;
+      switch (presetId) {
+        case 'ambient_breath':
+          tl.to(target, { scale: 1.055, duration: half, ease: 'sine.inOut' }, startAt)
+            .to(target, { scale: 1, duration: half, ease: 'sine.inOut' }, startAt + half);
+          break;
+        case 'glass_sheen':
+          tl.fromTo(sheenLayer,
+            { opacity: 0.85, xPercent: -130 },
+            { opacity: 0, xPercent: 140, duration: dur * 0.8, ease: 'power2.inOut' }, startAt + dur * 0.1);
+          break;
+        case 'orbital_float':
+          tl.to(target, { x: 8, y: -10, duration: dur * 0.33, ease: 'sine.inOut' }, startAt)
+            .to(target, { x: -8, y: 6, duration: dur * 0.34, ease: 'sine.inOut' }, startAt + dur * 0.33)
+            .to(target, { x: 0, y: 0, duration: dur * 0.33, ease: 'sine.inOut' }, startAt + dur * 0.67);
+          break;
+        case 'chromatic_micro':
+          tl.to(target, { scale: 1.06, duration: dur * 0.14, ease: 'power2.out' }, startAt + dur * 0.15)
+            .to(target, { scale: 1, duration: dur * 0.18, ease: 'power2.in' }, startAt + dur * 0.29)
+            .to(target, { scale: 1.045, duration: dur * 0.14, ease: 'power2.out' }, startAt + dur * 0.55)
+            .to(target, { scale: 1, duration: dur * 0.18, ease: 'power2.in' }, startAt + dur * 0.69);
+          break;
+        case 'levitate':
+          tl.to(target, { y: -12, duration: half, ease: 'sine.inOut' }, startAt)
+            .to(target, { y: 0, duration: half, ease: 'sine.inOut' }, startAt + half);
+          break;
+        case 'horizon_tilt':
+          tl.to(target, { rotationX: 16, transformPerspective: 800, duration: half, ease: 'sine.inOut' }, startAt)
+            .to(target, { rotationX: 0, duration: half, ease: 'sine.inOut' }, startAt + half);
+          break;
+        case 'stroke_shimmer':
+          if (paths.length > 0) {
+            tl.to(paths, { opacity: 0.45, duration: dur * 0.25, stagger: { amount: dur * 0.25, from: 'start' }, ease: 'sine.inOut' }, startAt)
+              .to(paths, { opacity: 1, duration: dur * 0.25, stagger: { amount: dur * 0.25, from: 'start' }, ease: 'sine.inOut' }, startAt + dur * 0.45);
+          } else {
+            tl.to(target, { opacity: 0.72, duration: half, ease: 'sine.inOut' }, startAt)
+              .to(target, { opacity: 1, duration: half, ease: 'sine.inOut' }, startAt + half);
+          }
+          break;
+        case 'pivot_sway':
+          tl.to(target, { rotation: 4.5, duration: half * 0.5, ease: 'sine.inOut' }, startAt)
+            .to(target, { rotation: -4.5, duration: half, ease: 'sine.inOut' }, startAt + half * 0.5)
+            .to(target, { rotation: 0, duration: half * 0.5, ease: 'sine.inOut' }, startAt + half * 1.5);
+          break;
+        case 'soft_glow':
+          tl.to(target, { filter: 'drop-shadow(0 0 22px currentColor)', duration: half, ease: 'sine.inOut' }, startAt)
+            .to(target, { filter: 'drop-shadow(0 0 0px currentColor)', duration: half, ease: 'sine.inOut' }, startAt + half);
+          break;
+        case 'static':
+        default:
+          tl.to({}, { duration: dur }, startAt);
+          break;
+      }
     }
 
-    function animate(ts) {
-      if (!state.lastFrameTs) state.lastFrameTs = ts;
-      const dt = (ts - state.lastFrameTs) / 1000;
-      state.lastFrameTs = ts;
+    function addOutPhaseToTimeline(tl, presetId, startAt, dur, ease) {
+      const target = logoStageInner;
+      const paths = getSvgPaths();
+
+      if (presetId === 'stroke_erase' && paths.length > 0) {
+        paths.forEach(el => {
+          const len = parseFloat(el.dataset.pathLen || '0');
+          if (len > 0) el.style.strokeDasharray = String(len);
+        });
+        tl.to(paths, {
+          strokeDashoffset: (_, el) => parseFloat(el.dataset.pathLen || '0'),
+          opacity: 0,
+          duration: dur * 0.85,
+          stagger: { amount: dur * 0.25, from: 'end' },
+          ease: ease
+        }, startAt);
+        return;
+      }
+
+      if (presetId === 'stagger_exit' && paths.length > 0) {
+        tl.to(paths, {
+          opacity: 0,
+          scale: 0.2,
+          y: -18,
+          rotation: 18,
+          duration: dur * 0.78,
+          stagger: { amount: dur * 0.3, from: 'edges' },
+          ease: 'power3.in'
+        }, startAt);
+        return;
+      }
+
+      switch (presetId) {
+        case 'lens_defocus':
+          tl.to(target, { opacity: 0, scale: 1.14, filter: 'blur(24px)', duration: dur, ease: 'power3.in' }, startAt);
+          break;
+        case 'precision_retract':
+          tl.to(target, { opacity: 0, scale: 0.45, duration: dur, ease: 'expo.in' }, startAt);
+          break;
+        case 'iris_close':
+          tl.to(target, { clipPath: 'circle(0% at 50% 50%)', scale: 0.9, opacity: 0.3, duration: dur, ease: 'power3.in' }, startAt);
+          break;
+        case 'wipe_dissolve':
+          tl.to(target, { clipPath: 'inset(0% 0% 0% 100%)', x: 24, opacity: 0.2, duration: dur, ease: 'power3.in' }, startAt);
+          break;
+        case 'fold_away':
+          tl.to(target, { opacity: 0, rotationY: -78, scale: 0.86, transformPerspective: 900, duration: dur, ease: 'power3.in' }, startAt);
+          break;
+        case 'sink_mask':
+          tl.to(target, { clipPath: 'inset(0% 0% 100% 0%)', y: 36, opacity: 0.1, duration: dur, ease: 'power3.in' }, startAt);
+          break;
+        case 'vapor_drift':
+          tl.to(target, { opacity: 0, y: -32, scale: 1.06, filter: 'blur(12px)', duration: dur, ease: 'power2.in' }, startAt);
+          break;
+        case 'fade_out':
+        default:
+          tl.to(target, { opacity: 0, duration: dur, ease: 'power2.inOut' }, startAt);
+          break;
+      }
+    }
+
+    function buildMasterTimeline(restart = false) {
+      if (masterTl) {
+        masterTl.kill();
+        masterTl = null;
+      }
+      if (previewTl) {
+        previewTl.kill();
+        previewTl = null;
+      }
+
+      resetLogoVisualProps();
 
       const total = getTotalDuration();
-      if (state.isPlaying && !state.isExporting) {
-        state.currentTime += dt;
-        if (state.currentTime >= total) {
-          if (state.loop) {
-            state.currentTime = state.currentTime % total;
-          } else {
-            state.currentTime = total;
+      masterTl = gsap.timeline({
+        repeat: state.loop ? -1 : 0,
+        paused: !state.isPlaying,
+        onUpdate: updateTimelineReadout,
+        onComplete: () => {
+          if (!state.loop) {
             state.isPlaying = false;
             updatePlayPauseIcon();
           }
         }
-      }
+      });
 
-      if (!state.isExporting) {
-        drawFrame(state.currentTime);
-      }
+      masterTl.timeScale(state.speed);
+      addInPhaseToTimeline(masterTl, state.selectedIn, state.durIn, state.easing);
+      addHoldPhaseToTimeline(masterTl, state.selectedHold, state.durIn, state.durHold);
+      addOutPhaseToTimeline(masterTl, state.selectedOut, state.durIn + state.durHold, state.durOut, state.easing);
 
-      requestAnimationFrame(animate);
+      updateSegmentWidths();
+      updateSequencePills();
+
+      if (restart) masterTl.progress(0);
+      if (state.isPlaying) masterTl.play();
+      updateTimelineReadout();
+    }
+
+    function previewPresetHover(cat, id, name) {
+      if (masterTl) masterTl.pause();
+      if (previewTl) previewTl.kill();
+
+      resetLogoVisualProps();
+      const badge = document.getElementById('stageBadge');
+      badge.textContent = `Preview: ${name}`;
+      badge.style.opacity = '1';
+
+      previewTl = gsap.timeline({ repeat: -1, repeatDelay: 0.28 });
+      if (cat === 'in') addInPhaseToTimeline(previewTl, id, 1.0, state.easing);
+      if (cat === 'hold') addHoldPhaseToTimeline(previewTl, id, 0, 1.6);
+      if (cat === 'out') addOutPhaseToTimeline(previewTl, id, 0, 0.9, state.easing);
+    }
+
+    function endPresetHover() {
+      if (previewTl) {
+        previewTl.kill();
+        previewTl = null;
+      }
+      document.getElementById('stageBadge').style.opacity = '0';
+      const prog = masterTl ? masterTl.progress() : 0;
+      buildMasterTimeline(false);
+      if (masterTl) {
+        masterTl.progress(prog);
+        if (state.isPlaying) masterTl.play();
+        else masterTl.pause();
+      }
+    }
+
+    function updateSegmentWidths() {
+      const total = getTotalDuration();
+      document.getElementById('segIn').style.width = `${(state.durIn / total) * 100}%`;
+      document.getElementById('segHold').style.width = `${(state.durHold / total) * 100}%`;
+      document.getElementById('segOut').style.width = `${(state.durOut / total) * 100}%`;
+      const { w, h } = getCanvasDims();
+      document.getElementById('exportMeta').textContent = `${w}×${h} · ${state.fps} fps · ${total.toFixed(2)}s`;
+    }
+
+    function updateTimelineReadout() {
+      if (!masterTl) return;
+      const total = getTotalDuration();
+      const t = masterTl.time();
+      const pct = total > 0 ? Math.max(0, Math.min(100, (t / total) * 100)) : 0;
+      document.getElementById('playhead').style.left = `${pct}%`;
+      document.getElementById('timeCurrent').textContent = `${t.toFixed(2)}s`;
+      document.getElementById('timeTotal').textContent = `${total.toFixed(2)}s`;
+      const frameNum = Math.round(t * state.fps);
+      document.getElementById('frameCounter').textContent = `F${String(frameNum).padStart(3, '0')}`;
     }
 
     function updatePlayPauseIcon() {
-      const icon = document.getElementById('playPauseIcon');
-      icon.className = state.isPlaying ? 'ph-fill ph-pause text-[16px]' : 'ph-fill ph-play text-[16px] ml-0.5';
+      document.getElementById('playPauseIcon').className = state.isPlaying ? 'ph-fill ph-pause text-[15px]' : 'ph-fill ph-play text-[15px] ml-0.5';
     }
 
     function updateSequencePills() {
-      const findName = (cat, id) => (PRESETS[cat].find(p => p.id === id) || {}).name || id;
-      document.getElementById('pillIn').textContent = findName('in', state.selectedIn);
-      document.getElementById('pillHold').textContent = findName('hold', state.selectedHold);
-      document.getElementById('pillOut').textContent = findName('out', state.selectedOut);
+      const getName = (cat, id) => (PRESETS[cat].find(p => p.id === id) || {}).name || id;
+      document.getElementById('pillIn').textContent = getName('in', state.selectedIn);
+      document.getElementById('pillHold').textContent = getName('hold', state.selectedHold);
+      document.getElementById('pillOut').textContent = getName('out', state.selectedOut);
     }
 
-    // =========================================================================
-    // 8. PRESET LIBRARY RENDERING
-    // =========================================================================
+    function togglePlayPause() {
+      if (!masterTl) return;
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying) {
+        if (masterTl.progress() >= 0.999) masterTl.progress(0);
+        masterTl.play();
+      } else {
+        masterTl.pause();
+      }
+      updatePlayPauseIcon();
+    }
+
+    function restartPlayback() {
+      if (!masterTl) return;
+      state.isPlaying = true;
+      masterTl.progress(0).play();
+      updatePlayPauseIcon();
+    }
+
+    function stepFrame(dir) {
+      if (!masterTl) return;
+      state.isPlaying = false;
+      masterTl.pause();
+      updatePlayPauseIcon();
+      const total = getTotalDuration();
+      const step = 1 / state.fps;
+      const next = Math.max(0, Math.min(total, masterTl.time() + dir * step));
+      masterTl.time(next);
+      updateTimelineReadout();
+    }
+
     function renderPresetGrid() {
       const grid = document.getElementById('presetGrid');
       const list = PRESETS[state.activeCat];
@@ -1264,35 +1313,33 @@
         const btn = document.createElement('button');
         btn.className = `preset-card rounded-xl p-2.5 text-left flex flex-col gap-2 ${item.id === selectedId ? 'active' : ''}`;
         btn.innerHTML = `
-          <div class="w-full h-11 rounded-lg flex items-center justify-center bg-black/20 dark:bg-black/30 border border-hairline overflow-hidden relative">
-            <i class="ph ${item.icon} text-[20px] text-sec"></i>
+          <div class="w-full h-11 rounded-lg flex items-center justify-center bg-black/10 dark:bg-black/30 border border-hairline">
+            <i class="ph ${item.icon} text-[19px] text-sec"></i>
           </div>
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[11.5px] font-medium truncate">${item.name}</span>
+            <span class="text-[11px] font-medium truncate">${item.name}</span>
             ${item.id === selectedId ? '<i class="ph-fill ph-check-circle text-[13px] shrink-0"></i>' : ''}
           </div>
         `;
 
-        btn.addEventListener('mouseenter', () => {
-          state.hoverPreview = { cat: state.activeCat, id: item.id };
-          const badge = document.getElementById('stageBadge');
-          badge.textContent = `Preview: ${item.name}`;
-          badge.style.opacity = '1';
-        });
-
-        btn.addEventListener('mouseleave', () => {
-          state.hoverPreview = null;
-          document.getElementById('stageBadge').style.opacity = '0';
-        });
-
+        btn.addEventListener('mouseenter', () => previewPresetHover(state.activeCat, item.id, item.name));
+        btn.addEventListener('mouseleave', endPresetHover);
         btn.addEventListener('click', () => {
           if (state.activeCat === 'in') state.selectedIn = item.id;
           if (state.activeCat === 'hold') state.selectedHold = item.id;
           if (state.activeCat === 'out') state.selectedOut = item.id;
-          state.currentTime = state.activeCat === 'in' ? 0 : state.activeCat === 'hold' ? state.durIn : state.durIn + state.durHold;
+          if (previewTl) {
+            previewTl.kill();
+            previewTl = null;
+          }
+          document.getElementById('stageBadge').style.opacity = '0';
           state.isPlaying = true;
           updatePlayPauseIcon();
-          updateSequencePills();
+          buildMasterTimeline(false);
+          if (state.activeCat === 'in') masterTl.time(0);
+          if (state.activeCat === 'hold') masterTl.time(state.durIn);
+          if (state.activeCat === 'out') masterTl.time(state.durIn + state.durHold);
+          masterTl.play();
           renderPresetGrid();
         });
 
@@ -1300,9 +1347,121 @@
       });
     }
 
-    // =========================================================================
-    // 9. REAL MULTI-FORMAT EXPORT ENGINE (PNG, ZIP, WebM, Pure-JS GIF)
-    // =========================================================================
+    function setupCanvasDragging() {
+      let dragging = false;
+      const snapV = document.getElementById('snapGuideV');
+      const snapH = document.getElementById('snapGuideH');
+      const coordBadge = document.getElementById('dragCoordBadge');
+
+      function onMove(e) {
+        if (!dragging) return;
+        const rect = stageFrame.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        let px = ((cx - rect.left) / rect.width) * 100;
+        let py = ((cy - rect.top) / rect.height) * 100;
+        px = Math.max(0, Math.min(100, px));
+        py = Math.max(0, Math.min(100, py));
+
+        const snappedX = Math.abs(px - 50) < 2.2;
+        const snappedY = Math.abs(py - 50) < 2.2;
+        if (snappedX) px = 50;
+        if (snappedY) py = 50;
+
+        snapV.classList.toggle('hidden', !snappedX);
+        snapH.classList.toggle('hidden', !snappedY);
+
+        state.posX = Math.round(px);
+        state.posY = Math.round(py);
+        document.getElementById('sliderPosX').value = state.posX;
+        document.getElementById('sliderPosY').value = state.posY;
+        document.getElementById('valPosX').textContent = `${state.posX}%`;
+        document.getElementById('valPosY').textContent = `${state.posY}%`;
+        coordBadge.textContent = `X: ${state.posX}% · Y: ${state.posY}%`;
+        coordBadge.style.opacity = '1';
+        applyAnchorTransform();
+      }
+
+      function onUp() {
+        if (!dragging) return;
+        dragging = false;
+        snapV.classList.add('hidden');
+        snapH.classList.add('hidden');
+        coordBadge.style.opacity = '0';
+      }
+
+      logoAnchor.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      logoAnchor.addEventListener('touchstart', () => { dragging = true; }, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onUp);
+    }
+
+    async function renderCurrentLogoFrameToCanvas(ctx, W, H, includeBg = true) {
+      ctx.clearRect(0, 0, W, H);
+      const bg = getActiveBgCss();
+      if (includeBg && bg !== 'transparent') {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const stageRect = stageFrame.getBoundingClientRect();
+      const sx = W / stageRect.width;
+      const sy = H / stageRect.height;
+
+      const innerCS = getComputedStyle(logoStageInner);
+      const baseSize = Math.min(W, H) * (state.scale / 100);
+      const posX = (state.posX / 100) * W;
+      const posY = (state.posY / 100) * H;
+      const totalOpacity = (state.opacity / 100) * parseFloat(innerCS.opacity || '1');
+
+      if (totalOpacity <= 0.005) return;
+
+      let img = null;
+      if (state.isSvg) {
+        const liveSvg = logoContent.querySelector('svg');
+        if (!liveSvg) return;
+        const clone = liveSvg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        const fg = getContrastColor(bg);
+        const xml = new XMLSerializer().serializeToString(clone).replace(/currentColor/g, fg);
+        img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml));
+      } else {
+        img = await loadImg(state.rasterSrc);
+      }
+
+      if (!img) return;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, totalOpacity));
+      const filterStr = innerCS.filter;
+      if (filterStr && filterStr !== 'none') ctx.filter = filterStr;
+
+      const matrix = new DOMMatrixReadOnly(innerCS.transform === 'none' ? undefined : innerCS.transform);
+      ctx.translate(posX + matrix.e * sx, posY + matrix.f * sy);
+      ctx.rotate((state.rotation * Math.PI) / 180);
+      ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, 0, 0);
+
+      const iw = img.naturalWidth || 200;
+      const ih = img.naturalHeight || 200;
+      const fit = Math.min(baseSize / iw, baseSize / ih);
+      const dw = iw * fit;
+      const dh = ih * fit;
+      ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+    }
+
+    function loadImg(src) {
+      return new Promise(resolve => {
+        const i = new Image();
+        i.crossOrigin = 'anonymous';
+        i.onload = () => resolve(i);
+        i.onerror = () => resolve(null);
+        i.src = src;
+      });
+    }
+
     function downloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1311,39 +1470,36 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
     }
 
     function setExportProgress(show, text = '', pct = 0) {
-      const wrap = document.getElementById('exportProgressWrap');
-      wrap.classList.toggle('hidden', !show);
+      document.getElementById('exportProgressWrap').classList.toggle('hidden', !show);
       document.getElementById('exportStatusText').textContent = text;
       document.getElementById('exportPctText').textContent = `${Math.round(pct)}%`;
       document.getElementById('exportProgressBar').style.width = `${Math.round(pct)}%`;
     }
 
-    // 9A. Single Current Frame PNG
-    function exportSinglePng() {
+    async function exportSinglePng() {
       const { w, h } = getCanvasDims();
       const off = document.createElement('canvas');
       off.width = w;
       off.height = h;
-      renderSceneToContext(off.getContext('2d'), w, h, state.currentTime, {
-        includeBg: state.bg !== 'transparent'
-      });
-      off.toBlob(blob => {
-        if (blob) {
-          downloadBlob(blob, `logomation-frame.png`);
+      await renderCurrentLogoFrameToCanvas(off.getContext('2d'), w, h, state.bgMode !== 'transparent');
+      off.toBlob(b => {
+        if (b) {
+          downloadBlob(b, 'logomation-frame.png');
           showToast('Frame downloaded (.png)');
         }
       }, 'image/png');
     }
 
-    // 9B. PNG Image Series (.zip via JSZip)
     async function exportPngZip() {
-      if (state.isExporting) return;
+      if (state.isExporting || !masterTl) return;
       state.isExporting = true;
-      setExportProgress(true, 'Generating PNG sequence...', 0);
+      const wasPlaying = state.isPlaying;
+      masterTl.pause();
+      setExportProgress(true, 'Preparing PNG sequence...', 0);
 
       try {
         const zip = new JSZip();
@@ -1357,37 +1513,34 @@
 
         for (let i = 0; i < totalFrames; i++) {
           const t = (i / (totalFrames - 1)) * total;
-          renderSceneToContext(octx, w, h, t, { includeBg: state.bg !== 'transparent' });
-          const blob = await new Promise(res => off.toBlob(res, 'image/png'));
-          const padIdx = String(i + 1).padStart(4, '0');
-          zip.file(`frame_${padIdx}.png`, blob);
-          setExportProgress(true, `Rendering frame ${i + 1} / ${totalFrames}`, ((i + 1) / totalFrames) * 80);
-          if (i % 5 === 0) await new Promise(r => setTimeout(r, 0));
+          masterTl.time(t, true);
+          await renderCurrentLogoFrameToCanvas(octx, w, h, state.bgMode !== 'transparent');
+          const blob = await new Promise(r => off.toBlob(r, 'image/png'));
+          zip.file(`frame_${String(i + 1).padStart(4, '0')}.png`, blob);
+          setExportProgress(true, `Rendering ${i + 1} / ${totalFrames}`, ((i + 1) / totalFrames) * 85);
+          if (i % 4 === 0) await new Promise(r => setTimeout(r, 0));
         }
 
-        setExportProgress(true, 'Packaging ZIP archive...', 90);
+        setExportProgress(true, 'Packaging ZIP...', 92);
         const content = await zip.generateAsync({ type: 'blob' });
-        downloadBlob(content, 'logomation-frames.zip');
+        downloadBlob(content, 'logomation-sequence.zip');
         setExportProgress(false);
-        showToast('Image series downloaded (.zip)');
+        showToast('PNG sequence exported (.zip)');
       } catch (err) {
-        console.error(err);
         setExportProgress(false);
         showToast('Export failed');
       } finally {
         state.isExporting = false;
+        if (wasPlaying) masterTl.play();
       }
     }
 
-    // 9C. Video (.webm via MediaRecorder)
     async function exportWebm() {
-      if (state.isExporting) return;
-      if (!window.MediaRecorder) {
-        showToast('MediaRecorder not supported in this browser');
-        return;
-      }
+      if (state.isExporting || !masterTl || !window.MediaRecorder) return;
       state.isExporting = true;
-      setExportProgress(true, 'Recording video...', 0);
+      const wasPlaying = state.isPlaying;
+      masterTl.pause();
+      setExportProgress(true, 'Recording WebM video...', 0);
 
       try {
         const { w, h } = getCanvasDims();
@@ -1398,56 +1551,47 @@
         const octx = off.getContext('2d');
 
         const stream = off.captureStream(state.fps);
-        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-          ? 'video/webm;codecs=vp9' : 'video/webm';
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
         const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
         const chunks = [];
         recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-
-        const done = new Promise(resolve => { recorder.onstop = resolve; });
+        const stopped = new Promise(res => { recorder.onstop = res; });
         recorder.start();
 
-        const start = performance.now();
-        await new Promise(resolve => {
-          function step() {
-            const elapsed = (performance.now() - start) / 1000;
-            const t = Math.min(total, elapsed);
-            renderSceneToContext(octx, w, h, t, { includeBg: true });
-            setExportProgress(true, 'Recording video...', (t / total) * 100);
-            if (elapsed < total) {
-              requestAnimationFrame(step);
-            } else {
-              resolve();
-            }
-          }
-          requestAnimationFrame(step);
-        });
+        const frames = Math.max(2, Math.round(total * state.fps));
+        const frameDelay = 1000 / state.fps;
+        for (let i = 0; i < frames; i++) {
+          const t = (i / (frames - 1)) * total;
+          masterTl.time(t, true);
+          await renderCurrentLogoFrameToCanvas(octx, w, h, state.bgMode !== 'transparent');
+          setExportProgress(true, `Recording ${i + 1} / ${frames}`, ((i + 1) / frames) * 98);
+          await new Promise(r => setTimeout(r, frameDelay * 0.6));
+        }
 
         recorder.stop();
-        await done;
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        downloadBlob(blob, 'logomation-animation.webm');
+        await stopped;
+        downloadBlob(new Blob(chunks, { type: mime }), 'logomation-animation.webm');
         setExportProgress(false);
-        showToast('Video downloaded (.webm)');
+        showToast('Video exported (.webm)');
       } catch (err) {
-        console.error(err);
         setExportProgress(false);
-        showToast('Video export failed');
+        showToast('WebM export failed');
       } finally {
         state.isExporting = false;
+        if (wasPlaying) masterTl.play();
       }
     }
 
-    // 9D. Pure-JS Animated GIF Encoder (No external worker CORS issues)
     async function exportGif() {
-      if (state.isExporting) return;
+      if (state.isExporting || !masterTl) return;
       state.isExporting = true;
-      setExportProgress(true, 'Encoding GIF frames...', 0);
+      const wasPlaying = state.isPlaying;
+      masterTl.pause();
+      setExportProgress(true, 'Encoding GIF...', 0);
 
       try {
         const { w, h } = getCanvasDims();
-        // Cap GIF resolution for fast, reliable browser encoding
-        const scale = Math.min(1, 560 / Math.max(w, h));
+        const scale = Math.min(1, 520 / Math.max(w, h));
         const gw = Math.max(16, Math.round(w * scale));
         const gh = Math.max(16, Math.round(h * scale));
         const gifFps = Math.min(15, state.fps);
@@ -1460,68 +1604,46 @@
         off.height = gh;
         const octx = off.getContext('2d', { willReadFrequently: true });
 
-        // Build simple uniform 6x6x6 RGB color table (216 colors + padding to 256)
         const palette = [];
-        for (let r = 0; r < 6; r++) {
-          for (let g = 0; g < 6; g++) {
-            for (let b = 0; b < 6; b++) {
+        for (let r = 0; r < 6; r++)
+          for (let g = 0; g < 6; g++)
+            for (let b = 0; b < 6; b++)
               palette.push(Math.round(r * 51), Math.round(g * 51), Math.round(b * 51));
-            }
-          }
-        }
         while (palette.length < 256 * 3) palette.push(0);
 
         const bytes = [];
         const writeStr = s => { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); };
         const write16 = v => { bytes.push(v & 0xff, (v >> 8) & 0xff); };
 
-        // Header & Logical Screen Descriptor
         writeStr('GIF89a');
         write16(gw);
         write16(gh);
-        bytes.push(0xf7, 0, 0); // Global Color Table flag, 256 colors
+        bytes.push(0xf7, 0, 0);
         for (let i = 0; i < palette.length; i++) bytes.push(palette[i]);
 
-        // Netscape Loop Extension
         bytes.push(0x21, 0xff, 0x0b);
         writeStr('NETSCAPE2.0');
         bytes.push(0x03, 0x01);
-        write16(0); // Loop forever
+        write16(0);
         bytes.push(0x00);
 
         for (let f = 0; f < totalFrames; f++) {
           const t = (f / (totalFrames - 1)) * total;
-          renderSceneToContext(octx, gw, gh, t, { includeBg: true });
-          const imgData = octx.getImageData(0, 0, gw, gh).data;
+          masterTl.time(t, true);
+          await renderCurrentLogoFrameToCanvas(octx, gw, gh, true);
+          const data = octx.getImageData(0, 0, gw, gh).data;
 
-          // Graphic Control Extension
           bytes.push(0x21, 0xf9, 0x04, 0x04);
           write16(delayCs);
           bytes.push(0x00, 0x00);
-
-          // Image Descriptor
           bytes.push(0x2c);
           write16(0); write16(0); write16(gw); write16(gh);
-          bytes.push(0x00);
+          bytes.push(0x00, 0x08);
 
-          // Uncompressed LZW stream (8-bit min code size with clear codes)
-          bytes.push(0x08);
           const pixels = gw * gh;
-          const indices = new Uint8Array(pixels);
-          for (let i = 0; i < pixels; i++) {
-            const r = imgData[i * 4];
-            const g = imgData[i * 4 + 1];
-            const b = imgData[i * 4 + 2];
-            const ri = Math.round((r / 255) * 5);
-            const gi = Math.round((g / 255) * 5);
-            const bi = Math.round((b / 255) * 5);
-            indices[i] = ri * 36 + gi * 6 + bi;
-          }
-
-          // Write as simple 9-bit clear-code chunks (universally valid GIF)
           let bitBuf = 0, bitCount = 0;
           const sub = [];
-          const flushBits = (code, size) => {
+          const flush = (code, size) => {
             bitBuf |= (code << bitCount);
             bitCount += size;
             while (bitCount >= 8) {
@@ -1530,12 +1652,15 @@
               bitCount -= 8;
             }
           };
-          flushBits(256, 9); // Clear code
+          flush(256, 9);
           for (let i = 0; i < pixels; i++) {
-            flushBits(indices[i], 9);
-            if ((i & 255) === 255) flushBits(256, 9);
+            const ri = Math.round((data[i * 4] / 255) * 5);
+            const gi = Math.round((data[i * 4 + 1] / 255) * 5);
+            const bi = Math.round((data[i * 4 + 2] / 255) * 5);
+            flush(ri * 36 + gi * 6 + bi, 9);
+            if ((i & 255) === 255) flush(256, 9);
           }
-          flushBits(257, 9); // EOI
+          flush(257, 9);
           if (bitCount > 0) sub.push(bitBuf & 0xff);
 
           for (let i = 0; i < sub.length; i += 255) {
@@ -1544,28 +1669,23 @@
             for (let j = 0; j < chunk.length; j++) bytes.push(chunk[j]);
           }
           bytes.push(0x00);
-
           setExportProgress(true, `Encoding GIF ${f + 1} / ${totalFrames}`, ((f + 1) / totalFrames) * 95);
           await new Promise(r => setTimeout(r, 0));
         }
 
-        bytes.push(0x3b); // Trailer
-        const blob = new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
-        downloadBlob(blob, 'logomation-animation.gif');
+        bytes.push(0x3b);
+        downloadBlob(new Blob([new Uint8Array(bytes)], { type: 'image/gif' }), 'logomation-animation.gif');
         setExportProgress(false);
-        showToast('GIF downloaded (.gif)');
+        showToast('GIF exported (.gif)');
       } catch (err) {
-        console.error(err);
         setExportProgress(false);
         showToast('GIF export failed');
       } finally {
         state.isExporting = false;
+        if (wasPlaying) masterTl.play();
       }
     }
 
-    // =========================================================================
-    // 10. UI HELPERS & EVENT LISTENERS
-    // =========================================================================
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1579,58 +1699,71 @@
       }, 2400);
     }
 
-    // Theme toggle
-    document.getElementById('btnThemeToggle').addEventListener('click', () => {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
-      document.getElementById('themeIcon').className = isDark ? 'ph ph-sun text-[16px]' : 'ph ph-moon text-[16px]';
+    window.addEventListener('keydown', e => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.key === 'r' || e.key === 'R') {
+        restartPlayback();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepFrame(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepFrame(1);
+      }
     });
 
-    // File upload
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').className = isDark ? 'ph ph-sun text-[15px]' : 'ph ph-moon text-[15px]';
+      updateStageAppearance();
+    });
+
     const fileInput = document.getElementById('fileInput');
     document.getElementById('btnUploadHeader').addEventListener('click', () => fileInput.click());
     const dropZone = document.getElementById('dropZone');
     dropZone.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (file) handleUploadedFile(file);
-    });
-    dropZone.addEventListener('dragover', e => {
-      e.preventDefault();
-      dropZone.style.borderColor = 'var(--text-primary)';
-    });
-    dropZone.addEventListener('dragleave', () => {
-      dropZone.style.borderColor = 'var(--border-strong)';
-    });
+    fileInput.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--text-primary)'; });
+    dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = 'var(--border-strong)'; });
     dropZone.addEventListener('drop', e => {
       e.preventDefault();
       dropZone.style.borderColor = 'var(--border-strong)';
-      const file = e.dataTransfer.files[0];
-      if (file) handleUploadedFile(file);
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
     });
-    function handleUploadedFile(file) {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        loadLogoFromSrc(ev.target.result, file.name);
-        document.querySelectorAll('.sample-btn').forEach(b => b.classList.remove('active', 'border-[var(--text-primary)]'));
-        showToast('Logo loaded');
-      };
-      reader.readAsDataURL(file);
+
+    function handleFile(file) {
+      document.querySelectorAll('.sample-btn').forEach(b => b.classList.remove('border-[var(--text-primary)]'));
+      if (file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          loadLogoSvg(ev.target.result, file.name);
+          showToast('SVG vector loaded');
+        };
+        reader.readAsText(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          loadLogoRaster(ev.target.result, file.name);
+          showToast('Image logo loaded');
+        };
+        reader.readAsDataURL(file);
+      }
     }
 
-    // Sample logo buttons
     document.querySelectorAll('.sample-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const key = btn.dataset.sample;
-        const sample = SAMPLE_LOGOS[key];
-        if (!sample) return;
-        document.querySelectorAll('.sample-btn').forEach(b => b.classList.remove('active', 'border-[var(--text-primary)]'));
-        btn.classList.add('active', 'border-[var(--text-primary)]');
-        loadLogoFromSrc(sample.src, sample.name);
+        const s = SAMPLE_SVGS[btn.dataset.sample];
+        if (!s) return;
+        document.querySelectorAll('.sample-btn').forEach(b => b.classList.remove('border-[var(--text-primary)]'));
+        btn.classList.add('border-[var(--text-primary)]');
+        loadLogoSvg(s.svg, s.name);
       });
     });
 
-    // Category tabs
     document.querySelectorAll('.cat-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeCat = btn.dataset.cat;
@@ -1644,7 +1777,6 @@
       });
     });
 
-    // Aspect ratio buttons
     document.querySelectorAll('.ratio-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.ratio = btn.dataset.ratio;
@@ -1655,119 +1787,183 @@
         btn.classList.add('surface-bg', 'border-hairline');
         btn.classList.remove('border-transparent', 'text-sec');
         updateStageAspectSize();
-        drawFrame(state.currentTime);
+        updateSegmentWidths();
       });
     });
 
-    // Resolution select
     document.getElementById('resolutionSelect').addEventListener('change', e => {
       state.resHeight = parseInt(e.target.value, 10);
-      drawFrame(state.currentTime);
+      updateSegmentWidths();
     });
 
-    // Checkerboard toggle
-    document.getElementById('btnCheckerToggle').addEventListener('click', () => {
-      state.checkerboard = !state.checkerboard;
-      updateStageAspectSize();
+    document.getElementById('btnSafeArea').addEventListener('click', e => {
+      state.safeArea = !state.safeArea;
+      e.currentTarget.classList.toggle('border-[var(--text-primary)]', state.safeArea);
+      updateStageAppearance();
     });
 
-    // Background swatches
+    document.getElementById('btnCheckerToggle').addEventListener('click', e => {
+      state.checkerOverride = !state.checkerOverride;
+      e.currentTarget.classList.toggle('border-[var(--text-primary)]', state.checkerOverride);
+      updateStageAppearance();
+    });
+
+    document.querySelectorAll('.align-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const a = btn.dataset.align;
+        if (a === 'center') { state.posX = 50; state.posY = 50; }
+        if (a === 'top') { state.posY = 20; }
+        if (a === 'bottom') { state.posY = 80; }
+        if (a === 'left') { state.posX = 22; }
+        if (a === 'right') { state.posX = 78; }
+        syncTransformSliders();
+        applyAnchorTransform();
+      });
+    });
+
+    function syncTransformSliders() {
+      document.getElementById('sliderPosX').value = state.posX;
+      document.getElementById('sliderPosY').value = state.posY;
+      document.getElementById('sliderScale').value = state.scale;
+      document.getElementById('sliderRotation').value = state.rotation;
+      document.getElementById('sliderOpacity').value = state.opacity;
+      document.getElementById('valPosX').textContent = `${state.posX}%`;
+      document.getElementById('valPosY').textContent = `${state.posY}%`;
+      document.getElementById('valScale').textContent = `${state.scale}%`;
+      document.getElementById('valRotation').textContent = `${state.rotation}°`;
+      document.getElementById('valOpacity').textContent = `${state.opacity}%`;
+    }
+
+    document.getElementById('btnResetTransform').addEventListener('click', () => {
+      state.posX = 50;
+      state.posY = 50;
+      state.scale = 42;
+      state.rotation = 0;
+      state.opacity = 100;
+      syncTransformSliders();
+      applyAnchorTransform();
+    });
+
+    document.getElementById('sliderPosX').addEventListener('input', e => {
+      state.posX = parseInt(e.target.value, 10);
+      document.getElementById('valPosX').textContent = `${state.posX}%`;
+      applyAnchorTransform();
+    });
+    document.getElementById('sliderPosY').addEventListener('input', e => {
+      state.posY = parseInt(e.target.value, 10);
+      document.getElementById('valPosY').textContent = `${state.posY}%`;
+      applyAnchorTransform();
+    });
+    document.getElementById('sliderScale').addEventListener('input', e => {
+      state.scale = parseInt(e.target.value, 10);
+      document.getElementById('valScale').textContent = `${state.scale}%`;
+      applyAnchorTransform();
+    });
+    document.getElementById('sliderRotation').addEventListener('input', e => {
+      state.rotation = parseInt(e.target.value, 10);
+      document.getElementById('valRotation').textContent = `${state.rotation}°`;
+      applyAnchorTransform();
+    });
+    document.getElementById('sliderOpacity').addEventListener('input', e => {
+      state.opacity = parseInt(e.target.value, 10);
+      document.getElementById('valOpacity').textContent = `${state.opacity}%`;
+      applyAnchorTransform();
+    });
+
+    document.querySelectorAll('.bg-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bgMode = btn.dataset.bgMode;
+        document.querySelectorAll('.bg-mode-btn').forEach(b => {
+          b.classList.remove('bg-[var(--bg-panel)]', 'shadow-sm');
+          b.classList.add('text-sec');
+        });
+        btn.classList.add('bg-[var(--bg-panel)]', 'shadow-sm');
+        btn.classList.remove('text-sec');
+
+        document.getElementById('bgSolidControls').classList.toggle('hidden', state.bgMode !== 'solid');
+        document.getElementById('bgAlphaNote').classList.toggle('hidden', state.bgMode !== 'transparent');
+        document.getElementById('bgChromaControls').classList.toggle('hidden', state.bgMode !== 'chroma');
+        updateStageAppearance();
+      });
+    });
+
     document.querySelectorAll('.bg-swatch').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.bg = btn.dataset.bg;
-        document.getElementById('bgLabel').textContent = state.bg === 'transparent' ? 'Clear' : state.bg.toUpperCase();
+        state.bgColor = btn.dataset.bg;
         document.querySelectorAll('.bg-swatch').forEach(b => b.classList.remove('ring-2', 'ring-[var(--text-primary)]'));
         btn.classList.add('ring-2', 'ring-[var(--text-primary)]');
-        updateStageAspectSize();
-        drawFrame(state.currentTime);
+        updateStageAppearance();
       });
     });
     document.getElementById('bgColorPicker').addEventListener('input', e => {
-      state.bg = e.target.value;
-      document.getElementById('bgLabel').textContent = state.bg.toUpperCase();
-      updateStageAspectSize();
-      drawFrame(state.currentTime);
+      state.bgColor = e.target.value;
+      updateStageAppearance();
     });
 
-    // Tint swatches
-    document.querySelectorAll('.tint-swatch').forEach(btn => {
+    document.querySelectorAll('.chroma-swatch').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.tint = btn.dataset.tint;
-        document.querySelectorAll('.tint-swatch').forEach(b => b.classList.remove('ring-2', 'ring-[var(--text-primary)]'));
-        btn.classList.add('ring-2', 'ring-[var(--text-primary)]');
-        drawFrame(state.currentTime);
+        state.chromaColor = btn.dataset.chroma;
+        document.getElementById('bgHexReadout').textContent = `Key Color: ${state.chromaColor.toUpperCase()}`;
+        updateStageAppearance();
       });
     });
-    document.getElementById('tintColorPicker').addEventListener('input', e => {
-      state.tint = e.target.value;
-      drawFrame(state.currentTime);
-    });
-    document.getElementById('btnResetTint').addEventListener('click', () => {
-      state.tint = 'none';
-      drawFrame(state.currentTime);
+    document.getElementById('chromaColorPicker').addEventListener('input', e => {
+      state.chromaColor = e.target.value;
+      document.getElementById('bgHexReadout').textContent = `Key Color: ${state.chromaColor.toUpperCase()}`;
+      updateStageAppearance();
     });
 
-    // Sliders
-    document.getElementById('sliderLogoSize').addEventListener('input', e => {
-      state.logoSize = e.target.value / 100;
-      document.getElementById('valLogoSize').textContent = `${e.target.value}%`;
-    });
     document.getElementById('sliderDurIn').addEventListener('input', e => {
       state.durIn = parseFloat(e.target.value);
       document.getElementById('valDurIn').textContent = `${state.durIn.toFixed(1)}s`;
+      buildMasterTimeline(false);
     });
     document.getElementById('sliderDurHold').addEventListener('input', e => {
       state.durHold = parseFloat(e.target.value);
       document.getElementById('valDurHold').textContent = `${state.durHold.toFixed(1)}s`;
+      buildMasterTimeline(false);
     });
     document.getElementById('sliderDurOut').addEventListener('input', e => {
       state.durOut = parseFloat(e.target.value);
       document.getElementById('valDurOut').textContent = `${state.durOut.toFixed(1)}s`;
+      buildMasterTimeline(false);
     });
     document.getElementById('easingSelect').addEventListener('change', e => {
       state.easing = e.target.value;
-    });
-    document.getElementById('sliderIntensity').addEventListener('input', e => {
-      state.intensity = parseFloat(e.target.value);
-      document.getElementById('valIntensity').textContent = `${state.intensity.toFixed(1)}×`;
+      buildMasterTimeline(true);
     });
 
-    // FPS buttons
     document.querySelectorAll('.fps-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.fps = parseInt(btn.dataset.fps, 10);
         document.querySelectorAll('.fps-btn').forEach(b => b.classList.remove('border-[var(--text-primary)]'));
         btn.classList.add('border-[var(--text-primary)]');
-        updateTimelineUI(state.currentTime);
+        updateSegmentWidths();
       });
     });
 
-    // Playback controls
-    document.getElementById('btnPlayPause').addEventListener('click', () => {
-      state.isPlaying = !state.isPlaying;
-      if (state.isPlaying && state.currentTime >= getTotalDuration()) state.currentTime = 0;
-      updatePlayPauseIcon();
-    });
-    document.getElementById('btnReplay').addEventListener('click', () => {
-      state.currentTime = 0;
-      state.isPlaying = true;
-      updatePlayPauseIcon();
-    });
+    document.getElementById('btnPlayPause').addEventListener('click', togglePlayPause);
+    document.getElementById('btnReplay').addEventListener('click', restartPlayback);
     document.getElementById('btnLoop').addEventListener('click', e => {
       state.loop = !state.loop;
       e.currentTarget.classList.toggle('border-[var(--text-primary)]', state.loop);
       e.currentTarget.classList.toggle('border-hairline', !state.loop);
+      if (masterTl) masterTl.repeat(state.loop ? -1 : 0);
+    });
+    document.getElementById('speedSelect').addEventListener('change', e => {
+      state.speed = parseFloat(e.target.value);
+      if (masterTl) masterTl.timeScale(state.speed);
     });
 
-    // Timeline scrubbing
     const timelineTrack = document.getElementById('timelineTrack');
     let isScrubbing = false;
     function scrubToEvent(e) {
+      if (!masterTl) return;
       const rect = timelineTrack.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      state.currentTime = ratio * getTotalDuration();
-      drawFrame(state.currentTime);
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const ratio = Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
+      masterTl.progress(ratio);
+      updateTimelineReadout();
     }
     timelineTrack.addEventListener('mousedown', e => { isScrubbing = true; scrubToEvent(e); });
     window.addEventListener('mousemove', e => { if (isScrubbing) scrubToEvent(e); });
@@ -1776,21 +1972,18 @@
     window.addEventListener('touchmove', e => { if (isScrubbing) scrubToEvent(e); }, { passive: true });
     window.addEventListener('touchend', () => { isScrubbing = false; });
 
-    // Randomize combo
     document.getElementById('btnRandomize').addEventListener('click', () => {
       const pick = arr => arr[Math.floor(Math.random() * arr.length)].id;
       state.selectedIn = pick(PRESETS.in);
       state.selectedHold = pick(PRESETS.hold);
       state.selectedOut = pick(PRESETS.out);
-      state.currentTime = 0;
       state.isPlaying = true;
       updatePlayPauseIcon();
-      updateSequencePills();
+      buildMasterTimeline(true);
       renderPresetGrid();
-      showToast('Randomized animation combo');
+      showToast('Randomized motion combo');
     });
 
-    // Export modal controls
     const exportModal = document.getElementById('exportModal');
     const openExport = () => exportModal.classList.remove('hidden');
     const closeExport = () => exportModal.classList.add('hidden');
@@ -1801,18 +1994,14 @@
 
     document.getElementById('exportPngBtn').addEventListener('click', exportSinglePng);
     document.getElementById('exportZipBtn').addEventListener('click', exportPngZip);
-    document.getElementById('exportWebmBtn').addEventListener('click', exportWebm);
+    document.getElementById('exportWebmAlphaBtn').addEventListener('click', exportWebm);
     document.getElementById('exportGifBtn').addEventListener('click', exportGif);
 
-    // Mobile tab switching
     document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const tab = btn.dataset.mobileTab;
-        document.querySelectorAll('.mobile-tab-btn').forEach(b => {
-          b.classList.remove('bg-[var(--bg-surface)]', 'text-[var(--text-primary)]');
-        });
+        document.querySelectorAll('.mobile-tab-btn').forEach(b => b.classList.remove('bg-[var(--bg-surface)]', 'text-[var(--text-primary)]'));
         btn.classList.add('bg-[var(--bg-surface)]', 'text-[var(--text-primary)]');
-
         document.getElementById('panelAnimate').classList.toggle('mobile-hidden', tab !== 'animate');
         document.getElementById('panelPreview').classList.toggle('mobile-hidden', tab !== 'preview');
         document.getElementById('panelExport').classList.toggle('mobile-hidden', tab !== 'export');
@@ -1820,19 +2009,14 @@
       });
     });
 
-    // Resize handling
-    window.addEventListener('resize', () => {
-      updateStageAspectSize();
-    });
+    window.addEventListener('resize', updateStageAspectSize);
 
-    // =========================================================================
-    // 11. INITIALIZE
-    // =========================================================================
     window.onload = function () {
-      updateSequencePills();
       updateStageAspectSize();
-      loadLogoFromSrc(SAMPLE_LOGOS.wordmark.src, SAMPLE_LOGOS.wordmark.name);
-      requestAnimationFrame(animate);
+      setupCanvasDragging();
+      renderPresetGrid();
+      loadLogoSvg(SAMPLE_SVGS.prism.svg, SAMPLE_SVGS.prism.name);
+      applyAnchorTransform();
     };
   </script>
 </body>
