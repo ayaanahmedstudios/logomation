@@ -27,19 +27,19 @@
   </script>
   <style>
     :root {
-      --bg-app: #0A0A0C;
-      --bg-panel: #121216;
-      --bg-surface: #1A1A20;
-      --bg-surface-hover: #24242C;
+      --bg-app: #09090B;
+      --bg-panel: #111114;
+      --bg-surface: #18181D;
+      --bg-surface-hover: #212128;
       --border-hairline: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text-primary: #F4F4F5;
       --text-secondary: #A1A1AA;
       --text-muted: #71717A;
       --accent: #FACC15;
-      --stage-backdrop: #060608;
-      --checker-a: #1A1A20;
-      --checker-b: #25252D;
+      --stage-backdrop: #050507;
+      --checker-a: #18181D;
+      --checker-b: #23232A;
     }
 
     * { box-sizing: border-box; }
@@ -65,8 +65,11 @@
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .checkerboard {
       background-image:
@@ -112,7 +115,7 @@
     .preset-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
     }
     .preset-card:hover {
       border-color: var(--border-strong);
@@ -136,14 +139,14 @@
     }
     .filter-pill.active {
       background: var(--accent);
-      color: #0A0A0C;
+      color: #09090B;
       border-color: var(--accent);
       font-weight: 600;
     }
 
     .phase-toggle {
       position: relative;
-      width: 30px;
+      width: 28px;
       height: 16px;
       border-radius: 999px;
       background: rgba(255,255,255,0.14);
@@ -166,15 +169,15 @@
       background: var(--accent);
     }
     .phase-toggle.on::after {
-      transform: translateX(14px);
-      background: #0A0A0C;
+      transform: translateX(12px);
+      background: #09090B;
     }
 
     .stage-wrap { background-color: var(--stage-backdrop); }
     .logo-stage-inner { will-change: transform, opacity, filter, clip-path; transform-origin: center center; }
     .logo-stage-inner svg { width: 100%; height: 100%; overflow: visible; display: block; }
     .sheen-overlay {
-      background: linear-gradient(110deg, transparent 28%, rgba(255,255,255,0.72) 48%, rgba(255,255,255,0.12) 56%, transparent 72%);
+      background: linear-gradient(110deg, transparent 28%, rgba(255,255,255,0.75) 48%, rgba(255,255,255,0.12) 56%, transparent 72%);
       mix-blend-mode: overlay;
       pointer-events: none;
     }
@@ -190,11 +193,11 @@
 </head>
 <body class="h-screen w-screen flex flex-col select-none">
 
-  <header class="h-13 py-2.5 shrink-0 px-4 lg:px-5 flex items-center justify-between border-b panel-bg z-20">
+  <header class="h-12 shrink-0 px-4 lg:px-5 flex items-center justify-between border-b panel-bg z-20">
     <div class="flex items-center gap-3">
-      <h1 class="text-[15.5px] font-semibold tracking-[-0.03em] leading-none">Logomation</h1>
+      <h1 class="text-[15px] font-semibold tracking-[-0.03em] leading-none">Logomation</h1>
       <span class="hidden sm:inline-block h-3.5 w-[1px] bg-[var(--border-strong)]"></span>
-      <span class="hidden sm:inline-block text-[11.5px] text-mut tracking-tight">108 Motion Presets</span>
+      <span id="totalPresetHeaderBadge" class="hidden sm:inline-block text-[11.5px] text-mut tabular">210 Motion Presets</span>
     </div>
 
     <div class="flex items-center gap-2">
@@ -208,7 +211,7 @@
         <i class="ph ph-upload-simple text-[14px]"></i>
         <span class="hidden sm:inline">Upload Logo</span>
       </button>
-      <button id="btnExportModalOpen" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-[var(--accent)] text-[#0A0A0C] hover:brightness-95 transition">
+      <button id="btnExportModalOpen" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-[var(--accent)] text-[#09090B] hover:brightness-95 transition">
         <i class="ph ph-export text-[14px]"></i>
         <span>Export</span>
       </button>
@@ -217,7 +220,7 @@
 
   <div class="lg:hidden shrink-0 flex items-center border-b panel-bg px-2 py-1.5 gap-1">
     <button data-mobile-tab="animate" class="mobile-tab-btn flex-1 py-1.5 rounded-lg text-[12px] font-medium flex items-center justify-center gap-1.5 text-sec transition">
-      <i class="ph ph-sparkle text-[14px]"></i> Presets
+      <i class="ph ph-squares-four text-[14px]"></i> Presets
     </button>
     <button data-mobile-tab="preview" class="mobile-tab-btn flex-1 py-1.5 rounded-lg text-[12px] font-medium flex items-center justify-center gap-1.5 bg-[var(--bg-surface)] text-[var(--text-primary)] transition">
       <i class="ph ph-play-circle text-[14px]"></i> Stage
@@ -229,7 +232,7 @@
 
   <main class="flex-1 flex min-h-0 overflow-hidden">
 
-    <aside id="panelAnimate" class="mobile-hidden lg:flex flex-col w-full lg:w-[336px] xl:w-[360px] shrink-0 border-r panel-bg min-h-0">
+    <aside id="panelAnimate" class="mobile-hidden lg:flex flex-col w-full lg:w-[376px] xl:w-[404px] shrink-0 border-r panel-bg min-h-0">
       <div class="p-3.5 border-b border-hairline">
         <div class="flex items-center justify-between mb-2">
           <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-mut">Logo Source</span>
@@ -257,42 +260,48 @@
 
       <div class="px-3.5 pt-3 pb-2.5 border-b border-hairline space-y-2.5">
         <div class="grid grid-cols-3 gap-1 p-1 rounded-xl surface-bg border border-hairline">
-          <button data-cat="in" class="cat-tab-btn py-1.5 rounded-lg text-[11.5px] font-medium transition bg-[var(--bg-panel)] text-[var(--text-primary)] shadow-sm">
-            Build In
+          <button data-cat="in" class="cat-tab-btn py-1.5 px-2 rounded-lg text-[11.5px] font-medium transition bg-[var(--bg-panel)] text-[var(--text-primary)] shadow-sm flex items-center justify-center gap-1.5">
+            <span>Build In</span>
+            <span class="text-[9.5px] tabular opacity-65">80</span>
           </button>
-          <button data-cat="hold" class="cat-tab-btn py-1.5 rounded-lg text-[11.5px] font-medium text-sec hover:text-[var(--text-primary)] transition">
-            In Place
+          <button data-cat="hold" class="cat-tab-btn py-1.5 px-2 rounded-lg text-[11.5px] font-medium text-sec hover:text-[var(--text-primary)] transition flex items-center justify-center gap-1.5">
+            <span>In Place</span>
+            <span class="text-[9.5px] tabular opacity-65">60</span>
           </button>
-          <button data-cat="out" class="cat-tab-btn py-1.5 rounded-lg text-[11.5px] font-medium text-sec hover:text-[var(--text-primary)] transition">
-            Build Out
+          <button data-cat="out" class="cat-tab-btn py-1.5 px-2 rounded-lg text-[11.5px] font-medium text-sec hover:text-[var(--text-primary)] transition flex items-center justify-center gap-1.5">
+            <span>Build Out</span>
+            <span class="text-[9.5px] tabular opacity-65">70</span>
           </button>
         </div>
 
         <div class="relative">
           <i class="ph ph-magnifying-glass text-[14px] text-mut absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="presetSearch" type="text" placeholder="Search 36 animations..." class="w-full surface-bg border border-hairline rounded-lg pl-8 pr-7 py-1.5 text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] transition" />
+          <input id="presetSearch" type="text" placeholder="Search 210 animations..." class="w-full surface-bg border border-hairline rounded-lg pl-8 pr-7 py-1.5 text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] transition" />
           <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-mut hover:text-[var(--text-primary)]">
             <i class="ph ph-x text-[12px]"></i>
           </button>
         </div>
 
-        <div id="filterPills" class="flex items-center gap-1 overflow-x-auto pb-0.5">
-          <button data-tag="All" class="filter-pill active shrink-0 px-2 py-0.5 rounded-full text-[10.5px]">All</button>
-          <button data-tag="Vector SVG" class="filter-pill shrink-0 px-2 py-0.5 rounded-full text-[10.5px]">Vector SVG</button>
-          <button data-tag="Optical" class="filter-pill shrink-0 px-2 py-0.5 rounded-full text-[10.5px]">Optical</button>
-          <button data-tag="3D & Depth" class="filter-pill shrink-0 px-2 py-0.5 rounded-full text-[10.5px]">3D & Depth</button>
-          <button data-tag="Kinetic" class="filter-pill shrink-0 px-2 py-0.5 rounded-full text-[10.5px]">Kinetic</button>
-          <button data-tag="Geometric" class="filter-pill shrink-0 px-2 py-0.5 rounded-full text-[10.5px]">Geometric</button>
-          <button data-tag="Minimal" class="filter-pill shrink-0 px-2 py-0.5 rounded-full text-[10.5px]">Minimal</button>
+        <div id="filterPills" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-tag="All" class="filter-pill active shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">All</button>
+          <button data-tag="Vector SVG" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Vector SVG</button>
+          <button data-tag="Assembly" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Assembly</button>
+          <button data-tag="Mask & Reveal" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Mask & Reveal</button>
+          <button data-tag="Optical" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Optical</button>
+          <button data-tag="3D & Depth" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">3D & Depth</button>
+          <button data-tag="Kinetic" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Kinetic</button>
+          <button data-tag="Mechanical" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Mechanical</button>
+          <button data-tag="Glitch & Cyber" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Glitch & Cyber</button>
+          <button data-tag="Organic" class="filter-pill shrink-0 px-2.5 py-0.5 rounded-full text-[10.5px]">Organic</button>
         </div>
 
         <div class="flex items-center justify-between px-0.5">
-          <span id="catCountLabel" class="text-[10.5px] text-mut tabular">36 presets</span>
-          <span class="text-[10.5px] text-mut">Click to apply & preview</span>
+          <span id="catCountLabel" class="text-[10.5px] text-mut tabular">80 of 80 presets</span>
+          <span class="text-[10.5px] text-mut">Click card to apply</span>
         </div>
       </div>
 
-      <div id="presetGrid" class="flex-1 overflow-y-auto p-3 grid grid-cols-1 gap-1.5 content-start"></div>
+      <div id="presetGrid" class="flex-1 overflow-y-auto p-3 grid grid-cols-2 gap-2 content-start"></div>
     </aside>
 
     <section id="panelPreview" class="flex-1 flex flex-col min-w-0 min-h-0 stage-wrap">
@@ -372,7 +381,7 @@
 
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-1.5">
-            <button id="btnPlayPause" title="Play / Pause (Space)" class="w-9 h-9 rounded-full bg-[var(--accent)] text-[#0A0A0C] flex items-center justify-center hover:brightness-95 transition">
+            <button id="btnPlayPause" title="Play / Pause (Space)" class="w-9 h-9 rounded-full bg-[var(--accent)] text-[#09090B] flex items-center justify-center hover:brightness-95 transition">
               <i id="playPauseIcon" class="ph-fill ph-pause text-[15px]"></i>
             </button>
             <button id="btnReplay" title="Restart (R)" class="w-8 h-8 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center transition">
@@ -390,11 +399,11 @@
           </div>
 
           <div class="hidden xl:flex items-center gap-1.5 text-[11px] text-sec truncate">
-            <span id="pillIn" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[120px]">Stroke Draw Sequence</span>
+            <span id="pillIn" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[130px]">Sequential Path Draw</span>
             <i id="arrow1" class="ph ph-caret-right text-[10px] text-mut"></i>
-            <span id="pillHold" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[120px]">Ambient Float</span>
+            <span id="pillHold" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[130px]">Harmonic Path Wave</span>
             <i id="arrow2" class="ph ph-caret-right text-[10px] text-mut"></i>
-            <span id="pillOut" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[120px]">Optical Blur Out</span>
+            <span id="pillOut" class="px-2 py-0.5 rounded-md surface-bg border border-hairline truncate max-w-[130px]">Reverse Path Retract</span>
           </div>
 
           <div class="tabular text-[12px] text-sec shrink-0 flex items-center gap-2">
@@ -405,7 +414,7 @@
       </div>
     </section>
 
-    <aside id="panelExport" class="mobile-hidden lg:flex flex-col w-full lg:w-[296px] xl:w-[316px] shrink-0 border-l panel-bg min-h-0">
+    <aside id="panelExport" class="mobile-hidden lg:flex flex-col w-full lg:w-[288px] xl:w-[308px] shrink-0 border-l panel-bg min-h-0">
       <div class="flex-1 overflow-y-auto p-4 space-y-5">
 
         <div>
@@ -421,7 +430,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-xl surface-bg border border-hairline">
               <div class="flex items-center gap-2.5">
                 <i class="ph ph-infinity text-[15px] text-sec"></i>
-                <span class="text-[12px] font-medium">Hold / In Place</span>
+                <span class="text-[12px] font-medium">In Place (Hold)</span>
               </div>
               <button data-phase-toggle="hold" class="phase-toggle on" id="toggleInspHold"></button>
             </div>
@@ -508,14 +517,14 @@
 
           <div id="bgChromaControls" class="hidden space-y-2">
             <div class="flex items-center gap-1.5">
-              <button data-chroma="#00FF00" class="chroma-swatch flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-black border border-black/10" style="background:#00FF00;">Green</button>
-              <button data-chroma="#0000FF" class="chroma-swatch flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-white border border-white/10" style="background:#0000FF;">Blue</button>
+              <button data-chroma="#00B140" class="chroma-swatch flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-white border border-white/10" style="background:#00B140;">Green</button>
+              <button data-chroma="#0047BB" class="chroma-swatch flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-white border border-white/10" style="background:#0047BB;">Blue</button>
               <label class="w-8 h-8 rounded-lg border border-hairline overflow-hidden cursor-pointer relative flex items-center justify-center surface-bg shrink-0" title="Custom Key Color">
                 <i class="ph ph-eyedropper text-[13px] pointer-events-none"></i>
-                <input id="chromaColorPicker" type="color" value="#00FF00" class="absolute inset-0 opacity-0 cursor-pointer" />
+                <input id="chromaColorPicker" type="color" value="#00B140" class="absolute inset-0 opacity-0 cursor-pointer" />
               </label>
             </div>
-            <p id="bgHexReadout" class="text-[11px] text-mut tabular">Key Color: #00FF00</p>
+            <p id="bgHexReadout" class="text-[11px] text-mut tabular">Key Color: #00B140</p>
           </div>
 
           <div id="bgAlphaNote" class="hidden text-[11px] text-mut leading-relaxed surface-bg border border-hairline rounded-lg p-2.5">
@@ -568,7 +577,7 @@
           <button id="btnRandomize" class="w-full py-2 rounded-xl surface-bg border border-hairline surface-hover text-[12px] font-medium flex items-center justify-center gap-2 transition">
             <i class="ph ph-shuffle text-[14px]"></i> Randomize Combo
           </button>
-          <button id="btnOpenExportFromInspector" class="w-full py-2.5 rounded-xl bg-[var(--accent)] text-[#0A0A0C] text-[12.5px] font-semibold flex items-center justify-center gap-2 hover:brightness-95 transition">
+          <button id="btnOpenExportFromInspector" class="w-full py-2.5 rounded-xl bg-[var(--accent)] text-[#09090B] text-[12.5px] font-semibold flex items-center justify-center gap-2 hover:brightness-95 transition">
             <i class="ph ph-download-simple text-[15px]"></i> Export Animation
           </button>
         </div>
@@ -646,7 +655,7 @@
     </div>
   </div>
 
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--text-primary)] text-[#0A0A0C] text-[12px] font-semibold shadow-xl opacity-0 translate-y-2 transition-all duration-200">
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--text-primary)] text-[#09090B] text-[12px] font-semibold shadow-xl opacity-0 translate-y-2 transition-all duration-200">
     Saved
   </div>
 
@@ -693,118 +702,220 @@
 
     const PRESETS = {
       in: [
-        { id: 'apple_reveal', name: 'Apple Reveal', tag: 'Minimal', icon: 'ph-sparkle' },
-        { id: 'optical_focus_pull', name: 'Optical Focus Pull', tag: 'Optical', icon: 'ph-aperture' },
-        { id: 'stroke_draw_seq', name: 'Stroke Draw Sequence', tag: 'Vector SVG', icon: 'ph-pen-nib' },
-        { id: 'staggered_path', name: 'Staggered Path Assembly', tag: 'Vector SVG', icon: 'ph-squares-four' },
-        { id: 'precision_scale_up', name: 'Precision Scale Up', tag: 'Minimal', icon: 'ph-magnifying-glass-plus' },
-        { id: 'horizon_wipe_up', name: 'Horizon Wipe Up', tag: 'Geometric', icon: 'ph-arrow-up' },
-        { id: 'curtain_wipe_right', name: 'Curtain Wipe Right', tag: 'Geometric', icon: 'ph-columns' },
-        { id: 'iris_aperture_open', name: 'Iris Aperture Open', tag: 'Optical', icon: 'ph-circle-dashed' },
-        { id: 'diagonal_slice_in', name: 'Diagonal Slice In', tag: 'Geometric', icon: 'ph-scissors' },
-        { id: 'glass_rise', name: 'Glass Rise', tag: 'Optical', icon: 'ph-sun' },
-        { id: 'magnetic_snap_in', name: 'Magnetic Snap In', tag: 'Kinetic', icon: 'ph-magnet' },
-        { id: 'spring_pop', name: 'Spring Pop', tag: 'Kinetic', icon: 'ph-waves' },
-        { id: 'flip_y_in', name: '3D Flip Y', tag: '3D & Depth', icon: 'ph-cube' },
-        { id: 'tilt_x_in', name: '3D Tilt X', tag: '3D & Depth', icon: 'ph-stack' },
-        { id: 'origami_unfold', name: 'Origami Unfold', tag: '3D & Depth', icon: 'ph-polygon' },
-        { id: 'blueprint_draft', name: 'Blueprint Draft', tag: 'Vector SVG', icon: 'ph-blueprint' },
-        { id: 'radial_burst_assemble', name: 'Radial Burst Assemble', tag: 'Vector SVG', icon: 'ph-compass' },
-        { id: 'soft_blur_dissolve', name: 'Soft Blur Dissolve', tag: 'Optical', icon: 'ph-drop' },
-        { id: 'tracking_expand', name: 'Tracking Expand', tag: 'Minimal', icon: 'ph-arrows-out-line-horizontal' },
-        { id: 'micro_bounce', name: 'Micro Bounce', tag: 'Kinetic', icon: 'ph-basketball' },
-        { id: 'elastic_drop', name: 'Elastic Drop', tag: 'Kinetic', icon: 'ph-arrow-line-down' },
-        { id: 'shear_slide_left', name: 'Shear Slide Left', tag: 'Kinetic', icon: 'ph-fast-forward' },
-        { id: 'shear_slide_right', name: 'Shear Slide Right', tag: 'Kinetic', icon: 'ph-rewind' },
-        { id: 'split_gate_open', name: 'Split Gate Open', tag: 'Geometric', icon: 'ph-rows' },
-        { id: 'corner_reveal_tl', name: 'Corner Reveal TL', tag: 'Geometric', icon: 'ph-arrow-down-right' },
-        { id: 'corner_reveal_br', name: 'Corner Reveal BR', tag: 'Geometric', icon: 'ph-arrow-up-left' },
-        { id: 'perspective_zoom_in', name: 'Perspective Zoom In', tag: '3D & Depth', icon: 'ph-cube-transparent' },
-        { id: 'roll_in_ccw', name: 'Roll In CCW', tag: 'Kinetic', icon: 'ph-arrow-counter-clockwise' },
-        { id: 'roll_in_cw', name: 'Roll In CW', tag: 'Kinetic', icon: 'ph-arrow-clockwise' },
-        { id: 'pendulum_settle', name: 'Pendulum Settle', tag: 'Kinetic', icon: 'ph-metronome' },
-        { id: 'pulse_ignition', name: 'Pulse Ignition', tag: 'Optical', icon: 'ph-lightning' },
-        { id: 'ink_bleed_in', name: 'Ink Bleed In', tag: 'Optical', icon: 'ph-paint-brush' },
-        { id: 'shutter_bands', name: 'Shutter Bands', tag: 'Geometric', icon: 'ph-list' },
-        { id: 'frame_lock', name: 'Frame Lock', tag: 'Minimal', icon: 'ph-corners-in' },
-        { id: 'ghost_echo_in', name: 'Ghost Echo In', tag: 'Optical', icon: 'ph-copy' },
-        { id: 'cinema_fade_up', name: 'Cinema Fade Up', tag: 'Minimal', icon: 'ph-film-slate' }
+        { id: 'in_seq_path_draw', name: 'Sequential Path Draw', tag: 'Vector SVG', icon: 'ph-pen-nib', svg: true },
+        { id: 'in_simul_outline', name: 'Simultaneous Outline', tag: 'Vector SVG', icon: 'ph-scribble-loop', svg: true },
+        { id: 'in_center_out_draw', name: 'Center-Out Symmetry Draw', tag: 'Vector SVG', icon: 'ph-arrows-out-line-horizontal', svg: true },
+        { id: 'in_reverse_perim_draw', name: 'Reverse Perimeter Draw', tag: 'Vector SVG', icon: 'ph-arrow-counter-clockwise', svg: true },
+        { id: 'in_double_ink_fill', name: 'Double-Pass Ink & Fill', tag: 'Vector SVG', icon: 'ph-paint-bucket', svg: true },
+        { id: 'in_dashed_blueprint', name: 'Dashed Blueprint Trace', tag: 'Vector SVG', icon: 'ph-blueprint', svg: true },
+        { id: 'in_alt_even_odd', name: 'Alternating Even/Odd Stroke', tag: 'Vector SVG', icon: 'ph-git-diff', svg: true },
+        { id: 'in_spiral_len_draw', name: 'Spiral Length-Sorted Draw', tag: 'Vector SVG', icon: 'ph-spiral', svg: true },
+        { id: 'in_micro_dash_march', name: 'Micro-Dash Marching Reveal', tag: 'Vector SVG', icon: 'ph-dots-three', svg: true },
+        { id: 'in_calligraphic_taper', name: 'Calligraphic Taper Draw', tag: 'Vector SVG', icon: 'ph-feather', svg: true },
+        { id: 'in_cad_construction', name: 'CAD Construction Lines', tag: 'Vector SVG', icon: 'ph-ruler', svg: true },
+        { id: 'in_split_dash_converge', name: 'Split-Segment Dash Converge', tag: 'Vector SVG', icon: 'ph-arrows-in-line-horizontal', svg: true },
+        { id: 'in_wipe_fill_after', name: 'Wipe Fill After Stroke', tag: 'Vector SVG', icon: 'ph-gradient', svg: true },
+        { id: 'in_stagger_opac_shim', name: 'Staggered Opacity Shimmer', tag: 'Vector SVG', icon: 'ph-sparkle', svg: true },
+        { id: 'in_color_sweep_wave', name: 'Color Sweep Wave', tag: 'Vector SVG', icon: 'ph-rainbow', svg: true },
+        { id: 'in_hollow_to_solid', name: 'Hollow-to-Solid Pulse', tag: 'Vector SVG', icon: 'ph-circle-half', svg: true },
+        { id: 'in_outline_detach', name: 'Outline Detach & Snap', tag: 'Vector SVG', icon: 'ph-selection', svg: true },
+        { id: 'in_hue_vector_ripple', name: 'Hue-Shift Vector Ripple', tag: 'Vector SVG', icon: 'ph-wave-sine', svg: true },
+        { id: 'in_ink_bleed_exp', name: 'Ink Bleed Expansion', tag: 'Vector SVG', icon: 'ph-drop', svg: true },
+        { id: 'in_layer_z_stack', name: 'Layer-Z Elevation Stack', tag: 'Vector SVG', icon: 'ph-stack', svg: true },
+        { id: 'in_radial_explode_fit', name: 'Radial Explode-to-Fit', tag: 'Assembly', icon: 'ph-compass', svg: true },
+        { id: 'in_gravity_drop_stack', name: 'Gravity Drop Stack', tag: 'Assembly', icon: 'ph-arrow-line-down', svg: true },
+        { id: 'in_magnetic_corner_snap', name: 'Magnetic Corner Snap', tag: 'Assembly', icon: 'ph-magnet', svg: true },
+        { id: 'in_spiral_vortex_asm', name: 'Spiral Vortex Assemble', tag: 'Assembly', icon: 'ph-hurricane', svg: true },
+        { id: 'in_domino_cascade', name: 'Domino Cascade Fall', tag: 'Assembly', icon: 'ph-rows', svg: true },
+        { id: 'in_diag_sheet_slide', name: 'Diagonal Sheet Slide', tag: 'Assembly', icon: 'ph-arrow-down-right', svg: true },
+        { id: 'in_checker_parity_flip', name: 'Checkerboard Parity Flip', tag: 'Assembly', icon: 'ph-checkerboard', svg: true },
+        { id: 'in_random_seed_scatter', name: 'Random Seed Scatter-In', tag: 'Assembly', icon: 'ph-dice-five', svg: true },
+        { id: 'in_mirror_fold_unfurl', name: 'Mirror Fold Unfurl', tag: 'Assembly', icon: 'ph-arrows-split', svg: true },
+        { id: 'in_concentric_ring_lock', name: 'Concentric Ring Lock', tag: 'Assembly', icon: 'ph-circles-three', svg: true },
+        { id: 'in_horiz_ribbon_weave', name: 'Horizontal Ribbon Weave', tag: 'Assembly', icon: 'ph-list', svg: true },
+        { id: 'in_vert_venetian_slats', name: 'Vertical Venetian Slats', tag: 'Assembly', icon: 'ph-columns', svg: true },
+        { id: 'in_origami_corner_hinge', name: 'Origami Corner Hinge', tag: 'Assembly', icon: 'ph-polygon', svg: true },
+        { id: 'in_grid_quant_snap', name: 'Grid-Quantized Snap-In', tag: 'Assembly', icon: 'ph-grid-four', svg: true },
+        { id: 'in_elastic_detent_pop', name: 'Elastic Detent Pop', tag: 'Assembly', icon: 'ph-lightning', svg: true },
+        { id: 'in_orbital_dock_in', name: 'Orbital Dock-In', tag: 'Assembly', icon: 'ph-planet', svg: true },
+        { id: 'in_pinwheel_swing_lock', name: 'Pinwheel Swing-Lock', tag: 'Assembly', icon: 'ph-fan', svg: true },
+        { id: 'in_crosshair_converge', name: 'Crosshair Converge', tag: 'Assembly', icon: 'ph-crosshair', svg: true },
+        { id: 'in_zipper_mesh_in', name: 'Zipper Mesh Interlock', tag: 'Assembly', icon: 'ph-intersect', svg: true },
+        { id: 'in_shatter_magnet_in', name: 'Shatter Magnet In', tag: 'Assembly', icon: 'ph-diamonds-four', svg: true },
+        { id: 'in_circular_iris_open', name: 'Circular Iris Open', tag: 'Mask & Reveal', icon: 'ph-circle-dashed', svg: false },
+        { id: 'in_diamond_aperture', name: 'Diamond Aperture', tag: 'Mask & Reveal', icon: 'ph-diamond', svg: false },
+        { id: 'in_diag_slash_wipe', name: 'Diagonal Slash Wipe', tag: 'Mask & Reveal', icon: 'ph-scissors', svg: false },
+        { id: 'in_split_curtain_reveal', name: 'Split Curtain Reveal', tag: 'Mask & Reveal', icon: 'ph-sidebar', svg: false },
+        { id: 'in_horiz_band_slice', name: 'Horizontal Band Slice', tag: 'Mask & Reveal', icon: 'ph-text-align-justify', svg: false },
+        { id: 'in_camera_shutter_blades', name: 'Camera Shutter Blades', tag: 'Mask & Reveal', icon: 'ph-aperture', svg: false },
+        { id: 'in_vignette_spotlight', name: 'Vignette Spotlight Open', tag: 'Mask & Reveal', icon: 'ph-flashlight', svg: false },
+        { id: 'in_film_gate_unroll', name: 'Film Gate Unroll', tag: 'Mask & Reveal', icon: 'ph-film-strip', svg: false },
+        { id: 'in_radial_clock_wipe', name: 'Radial Clockwise Wipe', tag: 'Mask & Reveal', icon: 'ph-clock', svg: false },
+        { id: 'in_corner_quad_reveal', name: 'Corner Quadrant Reveal', tag: 'Mask & Reveal', icon: 'ph-corners-in', svg: false },
+        { id: 'in_optical_rack_focus', name: 'Optical Rack Focus', tag: 'Optical', icon: 'ph-camera', svg: false },
+        { id: 'in_specular_glass_sweep', name: 'Specular Glass Sweep', tag: 'Optical', icon: 'ph-sun', svg: false },
+        { id: 'in_chromatic_converge', name: 'Chromatic Convergence', tag: 'Optical', icon: 'ph-eye', svg: false },
+        { id: 'in_anamorphic_streak', name: 'Anamorphic Streak In', tag: 'Optical', icon: 'ph-ray', svg: false },
+        { id: 'in_light_leak_bloom', name: 'Light Leak Bloom', tag: 'Optical', icon: 'ph-sun-horizon', svg: false },
+        { id: 'in_prism_flare_resolve', name: 'Prism Flare Resolve', tag: 'Optical', icon: 'ph-magic-wand', svg: false },
+        { id: 'in_halation_glow_in', name: 'Halation Glow In', tag: 'Optical', icon: 'ph-glow', svg: false },
+        { id: 'in_exposure_burn_in', name: 'Exposure Burn In', tag: 'Optical', icon: 'ph-brightness-high', svg: false },
+        { id: 'in_persp_coin_flip', name: 'Perspective Coin Flip', tag: '3D & Depth', icon: 'ph-coin', svg: false },
+        { id: 'in_isometric_tilt_up', name: 'Isometric Tilt-Up', tag: '3D & Depth', icon: 'ph-cube', svg: false },
+        { id: 'in_origami_book_open', name: 'Origami Book Open', tag: '3D & Depth', icon: 'ph-book-open', svg: false },
+        { id: 'in_gyro_tumbling_dock', name: 'Gyroscope Tumbling Dock', tag: '3D & Depth', icon: 'ph-orbit', svg: false },
+        { id: 'in_z_dolly_zoom', name: 'Z-Axis Dolly Zoom', tag: '3D & Depth', icon: 'ph-magnifying-glass-plus', svg: false },
+        { id: 'in_floating_card_settle', name: 'Floating Card Settle', tag: '3D & Depth', icon: 'ph-cards', svg: false },
+        { id: 'in_cylindrical_roll_in', name: 'Cylindrical Roll-In', tag: '3D & Depth', icon: 'ph-cylinder', svg: false },
+        { id: 'in_trapezoid_shear', name: 'Trapezoid Shear Resolve', tag: '3D & Depth', icon: 'ph-parallelogram', svg: false },
+        { id: 'in_hydraulic_damp_drop', name: 'Hydraulic Dampen Drop', tag: 'Mechanical', icon: 'ph-arrows-down-up', svg: false },
+        { id: 'in_clockwork_ratchet', name: 'Clockwork Ratchet Tick', tag: 'Mechanical', icon: 'ph-gear', svg: false },
+        { id: 'in_typewriter_step', name: 'Typewriter Step Snap', tag: 'Mechanical', icon: 'ph-keyboard', svg: false },
+        { id: 'in_spring_detent_over', name: 'Spring Detent Overshoot', tag: 'Kinetic', icon: 'ph-waveform', svg: false },
+        { id: 'in_liquid_pendulum', name: 'Liquid Pendulum Swing', tag: 'Organic', icon: 'ph-metronome', svg: false },
+        { id: 'in_elastic_squash', name: 'Elastic Squash & Stretch', tag: 'Kinetic', icon: 'ph-basketball', svg: false },
+        { id: 'in_micro_vibe_lock', name: 'Micro-Vibration Lock', tag: 'Mechanical', icon: 'ph-vibrate', svg: false },
+        { id: 'in_magnetic_repel', name: 'Magnetic Repel-Settle', tag: 'Kinetic', icon: 'ph-arrow-elbow-right', svg: false },
+        { id: 'in_zero_g_drift_dock', name: 'Zero-G Drift Dock', tag: 'Organic', icon: 'ph-wind', svg: false },
+        { id: 'in_glitch_scanline', name: 'Glitch Scanline Shift', tag: 'Glitch & Cyber', icon: 'ph-terminal', svg: false },
+        { id: 'in_rgb_split_jitter', name: 'RGB Split Jitter', tag: 'Glitch & Cyber', icon: 'ph-television', svg: false },
+        { id: 'in_signal_lock_static', name: 'Signal Lock Static', tag: 'Glitch & Cyber', icon: 'ph-broadcast', svg: false },
+        { id: 'in_cyber_decode_snap', name: 'Cyber Decode Snap', tag: 'Glitch & Cyber', icon: 'ph-cpu', svg: true },
+        { id: 'in_breathing_rise', name: 'Organic Breathing Rise', tag: 'Organic', icon: 'ph-plant', svg: false }
       ],
       hold: [
-        { id: 'idle_none', name: 'Idle None', tag: 'Minimal', icon: 'ph-minus' },
-        { id: 'ambient_float', name: 'Ambient Float', tag: 'Minimal', icon: 'ph-feather' },
-        { id: 'subtle_breath', name: 'Subtle Breath', tag: 'Minimal', icon: 'ph-heartbeat' },
-        { id: 'optical_shimmer', name: 'Optical Shimmer', tag: 'Optical', icon: 'ph-sparkle' },
-        { id: 'specular_sweep', name: 'Specular Sweep', tag: 'Optical', icon: 'ph-sun' },
-        { id: 'micro_tilt_3d', name: 'Micro Tilt 3D', tag: '3D & Depth', icon: 'ph-cube' },
-        { id: 'gentle_pendulum', name: 'Gentle Pendulum', tag: 'Kinetic', icon: 'ph-metronome' },
-        { id: 'gyroscopic_sway', name: 'Gyroscopic Sway', tag: '3D & Depth', icon: 'ph-planet' },
-        { id: 'magnetic_drift', name: 'Magnetic Drift', tag: 'Kinetic', icon: 'ph-magnet' },
-        { id: 'heartbeat_pulse', name: 'Heartbeat Pulse', tag: 'Kinetic', icon: 'ph-pulse' },
-        { id: 'soft_glow_breathe', name: 'Soft Glow Breathe', tag: 'Optical', icon: 'ph-circle-notch' },
-        { id: 'slow_orbit', name: 'Slow Orbit', tag: 'Geometric', icon: 'ph-orbit' },
-        { id: 'focus_rack', name: 'Focus Rack', tag: 'Optical', icon: 'ph-aperture' },
-        { id: 'precision_tick', name: 'Precision Tick', tag: 'Kinetic', icon: 'ph-clock' },
-        { id: 'elastic_nudge', name: 'Elastic Nudge', tag: 'Kinetic', icon: 'ph-waves' },
-        { id: 'chromatic_shimmer', name: 'Chromatic Shimmer', tag: 'Optical', icon: 'ph-rainbow' },
-        { id: 'kinetic_jitter', name: 'Kinetic Jitter', tag: 'Kinetic', icon: 'ph-activity' },
-        { id: 'levitation_slow', name: 'Levitation Slow', tag: 'Minimal', icon: 'ph-arrow-up' },
-        { id: 'ribbon_wave', name: 'Ribbon Wave', tag: 'Vector SVG', icon: 'ph-wave-sine' },
-        { id: 'radar_ping', name: 'Radar Ping', tag: 'Geometric', icon: 'ph-broadcast' },
-        { id: 'compass_swing', name: 'Compass Swing', tag: 'Geometric', icon: 'ph-compass' },
-        { id: 'horizon_drift', name: 'Horizon Drift', tag: 'Minimal', icon: 'ph-arrows-left-right' },
-        { id: 'zoom_breathe', name: 'Zoom Breathe', tag: 'Optical', icon: 'ph-magnifying-glass' },
-        { id: 'pivot_lr', name: 'Pivot Left-Right', tag: '3D & Depth', icon: 'ph-arrows-horizontal' },
-        { id: 'figure_eight', name: 'Figure Eight', tag: 'Geometric', icon: 'ph-infinity' },
-        { id: 'strobe_accent', name: 'Strobe Accent', tag: 'Optical', icon: 'ph-lightning' },
-        { id: 'mirror_glint', name: 'Mirror Glint', tag: 'Optical', icon: 'ph-diamond' },
-        { id: 'depth_parallax', name: 'Depth Parallax', tag: '3D & Depth', icon: 'ph-stack' },
-        { id: 'harmonic_bob', name: 'Harmonic Bob', tag: 'Kinetic', icon: 'ph-waveform' },
-        { id: 'spring_recoil', name: 'Spring Recoil', tag: 'Kinetic', icon: 'ph-spiral' },
-        { id: 'flash_frame', name: 'Flash Frame', tag: 'Optical', icon: 'ph-camera' },
-        { id: 'torsion_twist', name: 'Torsion Twist', tag: '3D & Depth', icon: 'ph-arrows-clockwise' },
-        { id: 'gravity_dip', name: 'Gravity Dip', tag: 'Kinetic', icon: 'ph-arrow-down' },
-        { id: 'beacon_pulse', name: 'Beacon Pulse', tag: 'Minimal', icon: 'ph-radio-button' },
-        { id: 'velvet_pan', name: 'Velvet Pan', tag: 'Minimal', icon: 'ph-wind' },
-        { id: 'subtle_vibrato', name: 'Subtle Vibrato', tag: 'Vector SVG', icon: 'ph-equalizer' }
+        { id: 'hold_idle_none', name: 'Idle None', tag: 'Organic', icon: 'ph-minus', svg: false },
+        { id: 'hold_marching_ants', name: 'Path Marching Ants', tag: 'Vector SVG', icon: 'ph-dots-three', svg: true },
+        { id: 'hold_harmonic_wave', name: 'Harmonic Path Wave', tag: 'Vector SVG', icon: 'ph-wave-sine', svg: true },
+        { id: 'hold_breathing_stroke', name: 'Breathing Stroke Weight', tag: 'Vector SVG', icon: 'ph-pen-nib', svg: true },
+        { id: 'hold_seq_neon_trace', name: 'Sequential Neon Trace', tag: 'Vector SVG', icon: 'ph-sparkle', svg: true },
+        { id: 'hold_orbital_satellites', name: 'Orbital Satellite Drift', tag: 'Vector SVG', icon: 'ph-orbit', svg: true },
+        { id: 'hold_color_prism_sweep', name: 'Color Prism Path Sweep', tag: 'Vector SVG', icon: 'ph-rainbow', svg: true },
+        { id: 'hold_blueprint_flicker', name: 'Blueprint Draft Flicker', tag: 'Vector SVG', icon: 'ph-blueprint', svg: true },
+        { id: 'hold_equalizer_stagger', name: 'Equalizer Path Stagger', tag: 'Vector SVG', icon: 'ph-equalizer', svg: true },
+        { id: 'hold_path_shimmer_seq', name: 'Path Shimmer Sequence', tag: 'Vector SVG', icon: 'ph-diamonds-four', svg: true },
+        { id: 'hold_dash_pulse_ring', name: 'Dash Pulse Ring', tag: 'Vector SVG', icon: 'ph-circle-dashed', svg: true },
+        { id: 'hold_vector_scatter_breathe', name: 'Vector Scatter Breathe', tag: 'Vector SVG', icon: 'ph-squares-four', svg: true },
+        { id: 'hold_alt_path_blink', name: 'Alternating Path Blink', tag: 'Vector SVG', icon: 'ph-git-diff', svg: true },
+        { id: 'hold_path_tilt_wave', name: 'Path Tilt Cascade', tag: 'Vector SVG', icon: 'ph-stack', svg: true },
+        { id: 'hold_ink_opac_ripple', name: 'Ink Opacity Ripple', tag: 'Vector SVG', icon: 'ph-drop', svg: true },
+        { id: 'hold_radar_sweep_glow', name: 'Radar Sweep Glow', tag: 'Vector SVG', icon: 'ph-radar', svg: true },
+        { id: 'hold_node_scale_ripple', name: 'Node Scale Ripple', tag: 'Vector SVG', icon: 'ph-circles-three', svg: true },
+        { id: 'hold_svg_spiral_spin', name: 'Individual Spiral Spin', tag: 'Vector SVG', icon: 'ph-spiral', svg: true },
+        { id: 'hold_stroke_glow_trace', name: 'Stroke Glow Trace', tag: 'Vector SVG', icon: 'ph-lightning', svg: true },
+        { id: 'hold_layer_depth_bob', name: 'Layer Depth Bobbing', tag: 'Vector SVG', icon: 'ph-layers', svg: true },
+        { id: 'hold_cad_tick_pulse', name: 'CAD Tick Pulse', tag: 'Vector SVG', icon: 'ph-ruler', svg: true },
+        { id: 'hold_ambient_float', name: 'Levitation Float', tag: 'Organic', icon: 'ph-feather', svg: false },
+        { id: 'hold_breathing_sine', name: 'Breathing Sine Wave', tag: 'Organic', icon: 'ph-lungs', svg: false },
+        { id: 'hold_heartbeat_double', name: 'Heartbeat Double-Pulse', tag: 'Organic', icon: 'ph-heartbeat', svg: false },
+        { id: 'hold_pendulum_sway', name: 'Pendulum Sway', tag: 'Organic', icon: 'ph-metronome', svg: false },
+        { id: 'hold_figure_eight', name: 'Figure-Eight Drift', tag: 'Organic', icon: 'ph-infinity', svg: false },
+        { id: 'hold_zero_g_bob', name: 'Zero-G Buoyancy', tag: 'Organic', icon: 'ph-wind', svg: false },
+        { id: 'hold_horizon_glide', name: 'Horizon Glide', tag: 'Organic', icon: 'ph-arrows-left-right', svg: false },
+        { id: 'hold_specular_sweep', name: 'Specular Glass Sweep', tag: 'Optical', icon: 'ph-sun', svg: false },
+        { id: 'hold_mirror_glint', name: 'Mirror Glint Pass', tag: 'Optical', icon: 'ph-diamond', svg: false },
+        { id: 'hold_focus_rack', name: 'Optical Focus Rack', tag: 'Optical', icon: 'ph-aperture', svg: false },
+        { id: 'hold_soft_glow_breathe', name: 'Soft Halo Breathe', tag: 'Optical', icon: 'ph-circle-notch', svg: false },
+        { id: 'hold_chromatic_shimmer', name: 'Chromatic Shimmer', tag: 'Optical', icon: 'ph-eye', svg: false },
+        { id: 'hold_brightness_wave', name: 'Luminance Pulse', tag: 'Optical', icon: 'ph-brightness-high', svg: false },
+        { id: 'hold_flash_frame', name: 'Shutter Flash Accent', tag: 'Optical', icon: 'ph-camera', svg: false },
+        { id: 'hold_zoom_breathe', name: 'Optical Zoom Breathe', tag: 'Optical', icon: 'ph-magnifying-glass', svg: false },
+        { id: 'hold_micro_tilt_3d', name: 'Micro Tilt 3D', tag: '3D & Depth', icon: 'ph-cube', svg: false },
+        { id: 'hold_gyroscopic_sway', name: 'Gyroscopic Sway', tag: '3D & Depth', icon: 'ph-planet', svg: false },
+        { id: 'hold_pivot_lr', name: 'Perspective Pivot L/R', tag: '3D & Depth', icon: 'ph-arrows-horizontal', svg: false },
+        { id: 'hold_depth_parallax', name: 'Depth Parallax Float', tag: '3D & Depth', icon: 'ph-cards', svg: false },
+        { id: 'hold_torsion_twist', name: 'Torsion Twist', tag: '3D & Depth', icon: 'ph-arrows-clockwise', svg: false },
+        { id: 'hold_slow_orbit', name: 'Continuous Orbit', tag: '3D & Depth', icon: 'ph-globe', svg: false },
+        { id: 'hold_precision_tick', name: 'Precision Watch Tick', tag: 'Mechanical', icon: 'ph-clock', svg: false },
+        { id: 'hold_ratchet_pulse', name: 'Ratchet Step Pulse', tag: 'Mechanical', icon: 'ph-gear', svg: false },
+        { id: 'hold_metronome_click', name: 'Metronome Click', tag: 'Mechanical', icon: 'ph-timer', svg: false },
+        { id: 'hold_piston_bob', name: 'Piston Cycle Bob', tag: 'Mechanical', icon: 'ph-arrows-down-up', svg: false },
+        { id: 'hold_compass_swing', name: 'Compass Settle Swing', tag: 'Mechanical', icon: 'ph-compass', svg: false },
+        { id: 'hold_elastic_nudge', name: 'Elastic Nudge', tag: 'Kinetic', icon: 'ph-waves', svg: false },
+        { id: 'hold_spring_recoil', name: 'Spring Recoil Loop', tag: 'Kinetic', icon: 'ph-bounce', svg: false },
+        { id: 'hold_gravity_dip', name: 'Gravity Dip & Recover', tag: 'Kinetic', icon: 'ph-arrow-down', svg: false },
+        { id: 'hold_harmonic_bob', name: 'Harmonic Bounce', tag: 'Kinetic', icon: 'ph-waveform', svg: false },
+        { id: 'hold_magnetic_drift', name: 'Magnetic Field Drift', tag: 'Kinetic', icon: 'ph-magnet', svg: false },
+        { id: 'hold_kinetic_skew', name: 'Kinetic Shear Sway', tag: 'Kinetic', icon: 'ph-parallelogram', svg: false },
+        { id: 'hold_glitch_jitter', name: 'Glitch Micro-Jitter', tag: 'Glitch & Cyber', icon: 'ph-activity', svg: false },
+        { id: 'hold_strobe_accent', name: 'Strobe Signal Accent', tag: 'Glitch & Cyber', icon: 'ph-broadcast', svg: false },
+        { id: 'hold_scanline_flicker', name: 'CRT Scanline Flicker', tag: 'Glitch & Cyber', icon: 'ph-television', svg: false },
+        { id: 'hold_cyber_slice', name: 'Cyber Clip Flicker', tag: 'Glitch & Cyber', icon: 'ph-terminal', svg: false },
+        { id: 'hold_rgb_pulse', name: 'RGB Fringe Pulse', tag: 'Glitch & Cyber', icon: 'ph-sliders', svg: false },
+        { id: 'hold_static_buzz', name: 'Signal Static Buzz', tag: 'Glitch & Cyber', icon: 'ph-wifi-high', svg: false },
+        { id: 'hold_beacon_pulse', name: 'Beacon Opacity Pulse', tag: 'Optical', icon: 'ph-radio-button', svg: false }
       ],
       out: [
-        { id: 'cinema_fade_out', name: 'Cinema Fade Out', tag: 'Minimal', icon: 'ph-film-slate' },
-        { id: 'optical_blur_out', name: 'Optical Blur Out', tag: 'Optical', icon: 'ph-aperture' },
-        { id: 'reverse_stroke_draw', name: 'Reverse Stroke Draw', tag: 'Vector SVG', icon: 'ph-eraser' },
-        { id: 'staggered_scatter', name: 'Staggered Scatter', tag: 'Vector SVG', icon: 'ph-squares-four' },
-        { id: 'precision_scale_down', name: 'Precision Scale Down', tag: 'Minimal', icon: 'ph-magnifying-glass-minus' },
-        { id: 'horizon_wipe_down', name: 'Horizon Wipe Down', tag: 'Geometric', icon: 'ph-arrow-down' },
-        { id: 'curtain_wipe_left', name: 'Curtain Wipe Left', tag: 'Geometric', icon: 'ph-columns' },
-        { id: 'iris_aperture_close', name: 'Iris Aperture Close', tag: 'Optical', icon: 'ph-circle-dashed' },
-        { id: 'diagonal_slice_out', name: 'Diagonal Slice Out', tag: 'Geometric', icon: 'ph-scissors' },
-        { id: 'glass_sink', name: 'Glass Sink', tag: 'Optical', icon: 'ph-drop' },
-        { id: 'magnetic_pull_out', name: 'Magnetic Pull Out', tag: 'Kinetic', icon: 'ph-magnet' },
-        { id: 'elastic_collapse', name: 'Elastic Collapse', tag: 'Kinetic', icon: 'ph-arrows-in' },
-        { id: 'flip_y_out', name: '3D Flip Y Out', tag: '3D & Depth', icon: 'ph-cube' },
-        { id: 'tilt_x_out', name: '3D Tilt X Out', tag: '3D & Depth', icon: 'ph-stack' },
-        { id: 'origami_fold', name: 'Origami Fold', tag: '3D & Depth', icon: 'ph-polygon' },
-        { id: 'blueprint_fade', name: 'Blueprint Fade', tag: 'Vector SVG', icon: 'ph-blueprint' },
-        { id: 'radial_explode_out', name: 'Radial Explode Out', tag: 'Vector SVG', icon: 'ph-compass' },
-        { id: 'soft_dissolve', name: 'Soft Dissolve', tag: 'Minimal', icon: 'ph-drop-half' },
-        { id: 'compress_exit', name: 'Compress Exit', tag: 'Minimal', icon: 'ph-arrows-in-line-horizontal' },
-        { id: 'drop_out', name: 'Drop Out', tag: 'Kinetic', icon: 'ph-arrow-line-down' },
-        { id: 'pop_vanish', name: 'Pop Vanish', tag: 'Kinetic', icon: 'ph-sparkle' },
-        { id: 'shear_exit_left', name: 'Shear Exit Left', tag: 'Kinetic', icon: 'ph-rewind' },
-        { id: 'shear_exit_right', name: 'Shear Exit Right', tag: 'Kinetic', icon: 'ph-fast-forward' },
-        { id: 'split_gate_close', name: 'Split Gate Close', tag: 'Geometric', icon: 'ph-rows' },
-        { id: 'corner_close_br', name: 'Corner Close BR', tag: 'Geometric', icon: 'ph-arrow-down-right' },
-        { id: 'corner_close_tl', name: 'Corner Close TL', tag: 'Geometric', icon: 'ph-arrow-up-left' },
-        { id: 'perspective_zoom_out', name: 'Perspective Zoom Out', tag: '3D & Depth', icon: 'ph-cube-transparent' },
-        { id: 'roll_out_cw', name: 'Roll Out CW', tag: 'Kinetic', icon: 'ph-arrow-clockwise' },
-        { id: 'roll_out_ccw', name: 'Roll Out CCW', tag: 'Kinetic', icon: 'ph-arrow-counter-clockwise' },
-        { id: 'swing_away', name: 'Swing Away', tag: 'Kinetic', icon: 'ph-metronome' },
-        { id: 'dim_power_down', name: 'Dim Power Down', tag: 'Optical', icon: 'ph-power' },
-        { id: 'ink_evaporate', name: 'Ink Evaporate', tag: 'Optical', icon: 'ph-cloud' },
-        { id: 'shutter_close', name: 'Shutter Close', tag: 'Geometric', icon: 'ph-list' },
-        { id: 'frame_unlock', name: 'Frame Unlock', tag: 'Minimal', icon: 'ph-corners-out' },
-        { id: 'ghost_trail_out', name: 'Ghost Trail Out', tag: 'Optical', icon: 'ph-copy' },
-        { id: 'clean_lift_out', name: 'Clean Lift Out', tag: 'Minimal', icon: 'ph-arrow-up' }
+        { id: 'out_reverse_path_retract', name: 'Reverse Path Retract', tag: 'Vector SVG', icon: 'ph-eraser', svg: true },
+        { id: 'out_simul_dash_vanish', name: 'Simultaneous Dash Vanish', tag: 'Vector SVG', icon: 'ph-scribble-loop', svg: true },
+        { id: 'out_center_in_retract', name: 'Center-In Retract', tag: 'Vector SVG', icon: 'ph-arrows-in-line-horizontal', svg: true },
+        { id: 'out_blueprint_fade', name: 'Blueprint Draft Fade', tag: 'Vector SVG', icon: 'ph-blueprint', svg: true },
+        { id: 'out_spiral_unwind', name: 'Spiral Unwind Out', tag: 'Vector SVG', icon: 'ph-spiral', svg: true },
+        { id: 'out_alt_even_odd_exit', name: 'Alternating Path Exit', tag: 'Vector SVG', icon: 'ph-git-diff', svg: true },
+        { id: 'out_dash_dissolve', name: 'Micro-Dash Dissolve', tag: 'Vector SVG', icon: 'ph-dots-three', svg: true },
+        { id: 'out_fill_strip_stroke', name: 'Strip Fill Before Stroke', tag: 'Vector SVG', icon: 'ph-circle-half', svg: true },
+        { id: 'out_ink_evaporate', name: 'Ink Evaporate', tag: 'Vector SVG', icon: 'ph-cloud', svg: true },
+        { id: 'out_hue_fade_ripple', name: 'Hue-Fade Vector Ripple', tag: 'Vector SVG', icon: 'ph-rainbow', svg: true },
+        { id: 'out_cad_erase', name: 'CAD Line Erase', tag: 'Vector SVG', icon: 'ph-ruler', svg: true },
+        { id: 'out_layer_z_peel', name: 'Layer-Z Peel Away', tag: 'Vector SVG', icon: 'ph-stack', svg: true },
+        { id: 'out_stagger_opac_drop', name: 'Staggered Opacity Drop', tag: 'Vector SVG', icon: 'ph-sparkle', svg: true },
+        { id: 'out_node_shrink_seq', name: 'Node Shrink Sequence', tag: 'Vector SVG', icon: 'ph-circles-three', svg: true },
+        { id: 'out_outline_ghost_out', name: 'Outline Ghost Out', tag: 'Vector SVG', icon: 'ph-selection', svg: true },
+        { id: 'out_gravity_shatter', name: 'Gravitational Shatter', tag: 'Assembly', icon: 'ph-arrow-line-down', svg: true },
+        { id: 'out_radial_explode', name: 'Radial Explode Out', tag: 'Assembly', icon: 'ph-compass', svg: true },
+        { id: 'out_vortex_pull', name: 'Vortex Pull Inward', tag: 'Assembly', icon: 'ph-hurricane', svg: true },
+        { id: 'out_random_scatter_out', name: 'Random Seed Scatter-Out', tag: 'Assembly', icon: 'ph-dice-five', svg: true },
+        { id: 'out_domino_collapse', name: 'Domino Collapse', tag: 'Assembly', icon: 'ph-rows', svg: true },
+        { id: 'out_checker_flip_out', name: 'Checkerboard Flip Out', tag: 'Assembly', icon: 'ph-checkerboard', svg: true },
+        { id: 'out_diag_eject', name: 'Diagonal Sheet Eject', tag: 'Assembly', icon: 'ph-arrow-up-right', svg: true },
+        { id: 'out_mirror_fold_close', name: 'Mirror Fold Close', tag: 'Assembly', icon: 'ph-arrows-merge', svg: true },
+        { id: 'out_ring_peel_out', name: 'Concentric Ring Peel', tag: 'Assembly', icon: 'ph-circle-dashed', svg: true },
+        { id: 'out_ribbon_unweave', name: 'Horizontal Ribbon Exit', tag: 'Assembly', icon: 'ph-list', svg: true },
+        { id: 'out_venetian_exit', name: 'Vertical Venetian Exit', tag: 'Assembly', icon: 'ph-columns', svg: true },
+        { id: 'out_origami_hinge_out', name: 'Origami Hinge Out', tag: 'Assembly', icon: 'ph-polygon', svg: true },
+        { id: 'out_orbital_eject', name: 'Orbital Eject', tag: 'Assembly', icon: 'ph-planet', svg: true },
+        { id: 'out_pinwheel_scatter', name: 'Pinwheel Scatter', tag: 'Assembly', icon: 'ph-fan', svg: true },
+        { id: 'out_zipper_unzip', name: 'Zipper Unzip Out', tag: 'Assembly', icon: 'ph-intersect', svg: true },
+        { id: 'out_magnetic_pull_out', name: 'Magnetic Pull Out', tag: 'Assembly', icon: 'ph-magnet', svg: true },
+        { id: 'out_grid_drift_away', name: 'Grid Drift Away', tag: 'Assembly', icon: 'ph-grid-four', svg: true },
+        { id: 'out_iris_shrink', name: 'Iris Shrink Close', tag: 'Mask & Reveal', icon: 'ph-circle-dashed', svg: false },
+        { id: 'out_diamond_close', name: 'Diamond Aperture Close', tag: 'Mask & Reveal', icon: 'ph-diamond', svg: false },
+        { id: 'out_diag_slice_eject', name: 'Diagonal Slice Eject', tag: 'Mask & Reveal', icon: 'ph-scissors', svg: false },
+        { id: 'out_split_curtain_close', name: 'Split Curtain Close', tag: 'Mask & Reveal', icon: 'ph-sidebar', svg: false },
+        { id: 'out_shutter_close', name: 'Camera Shutter Close', tag: 'Mask & Reveal', icon: 'ph-aperture', svg: false },
+        { id: 'out_horiz_band_close', name: 'Horizontal Band Close', tag: 'Mask & Reveal', icon: 'ph-text-align-justify', svg: false },
+        { id: 'out_film_gate_roll', name: 'Film Gate Roll Up', tag: 'Mask & Reveal', icon: 'ph-film-strip', svg: false },
+        { id: 'out_corner_close_br', name: 'Corner Close BR', tag: 'Mask & Reveal', icon: 'ph-corners-out', svg: false },
+        { id: 'out_vignette_fade_close', name: 'Vignette Close', tag: 'Mask & Reveal', icon: 'ph-flashlight', svg: false },
+        { id: 'out_optical_blur_out', name: 'Optical Blur Out', tag: 'Optical', icon: 'ph-camera', svg: false },
+        { id: 'out_glass_sink', name: 'Glass Sink Fade', tag: 'Optical', icon: 'ph-drop-half', svg: false },
+        { id: 'out_cinema_fade_out', name: 'Cinema Fade Out', tag: 'Optical', icon: 'ph-film-slate', svg: false },
+        { id: 'out_dim_power_down', name: 'Dim Power Down', tag: 'Optical', icon: 'ph-power', svg: false },
+        { id: 'out_exposure_blowout', name: 'Exposure Blowout', tag: 'Optical', icon: 'ph-sun', svg: false },
+        { id: 'out_chromatic_split_out', name: 'Chromatic Split Out', tag: 'Optical', icon: 'ph-eye', svg: false },
+        { id: 'out_soft_dissolve', name: 'Soft Vapor Dissolve', tag: 'Optical', icon: 'ph-cloud-fog', svg: false },
+        { id: 'out_ghost_trail_out', name: 'Ghost Trail Exit', tag: 'Optical', icon: 'ph-copy', svg: false },
+        { id: 'out_persp_fold_away', name: 'Perspective Fold Away', tag: '3D & Depth', icon: 'ph-book', svg: false },
+        { id: 'out_flip_y_out', name: '3D Coin Flip Out', tag: '3D & Depth', icon: 'ph-coin', svg: false },
+        { id: 'out_tilt_x_out', name: 'Isometric Tilt Away', tag: '3D & Depth', icon: 'ph-cube', svg: false },
+        { id: 'out_z_dolly_back', name: 'Z-Axis Dolly Back', tag: '3D & Depth', icon: 'ph-magnifying-glass-minus', svg: false },
+        { id: 'out_cylindrical_roll', name: 'Cylindrical Roll Away', tag: '3D & Depth', icon: 'ph-cylinder', svg: false },
+        { id: 'out_gyro_exit', name: 'Gyroscope Tumble Exit', tag: '3D & Depth', icon: 'ph-orbit', svg: false },
+        { id: 'out_card_toss_out', name: 'Card Toss Away', tag: '3D & Depth', icon: 'ph-cards', svg: false },
+        { id: 'out_elastic_collapse', name: 'Elastic Collapse', tag: 'Kinetic', icon: 'ph-arrows-in', svg: false },
+        { id: 'out_pop_vanish', name: 'Pop & Vanish', tag: 'Kinetic', icon: 'ph-lightning', svg: false },
+        { id: 'out_shear_exit_left', name: 'Shear Exit Left', tag: 'Kinetic', icon: 'ph-rewind', svg: false },
+        { id: 'out_shear_exit_right', name: 'Shear Exit Right', tag: 'Kinetic', icon: 'ph-fast-forward', svg: false },
+        { id: 'out_roll_out_cw', name: 'Roll Out Clockwise', tag: 'Kinetic', icon: 'ph-arrow-clockwise', svg: false },
+        { id: 'out_roll_out_ccw', name: 'Roll Out Counter-CW', tag: 'Kinetic', icon: 'ph-arrow-counter-clockwise', svg: false },
+        { id: 'out_swing_away', name: 'Pendulum Swing Away', tag: 'Organic', icon: 'ph-metronome', svg: false },
+        { id: 'out_clean_lift_out', name: 'Zero-G Lift Away', tag: 'Organic', icon: 'ph-wind', svg: false },
+        { id: 'out_drop_out', name: 'Gravity Drop Out', tag: 'Mechanical', icon: 'ph-arrow-down', svg: false },
+        { id: 'out_ratchet_exit', name: 'Ratchet Step Exit', tag: 'Mechanical', icon: 'ph-gear', svg: false },
+        { id: 'out_compress_exit', name: 'Hydraulic Press Exit', tag: 'Mechanical', icon: 'ph-arrows-in-line-vertical', svg: false },
+        { id: 'out_glitch_out', name: 'Glitch Scanline Exit', tag: 'Glitch & Cyber', icon: 'ph-terminal', svg: false },
+        { id: 'out_rgb_shatter', name: 'RGB Shatter Exit', tag: 'Glitch & Cyber', icon: 'ph-television', svg: false },
+        { id: 'out_signal_loss', name: 'Signal Loss Static', tag: 'Glitch & Cyber', icon: 'ph-wifi-slash', svg: false }
       ]
     };
 
@@ -823,7 +934,7 @@
       tintColor: null,
       bgMode: 'solid',
       bgColor: '#0A0A0C',
-      chromaColor: '#00FF00',
+      chromaColor: '#00B140',
       checkerOverride: false,
       safeArea: false,
       enableIn: true,
@@ -837,9 +948,9 @@
       speed: 1,
       loop: true,
       isPlaying: true,
-      selectedIn: 'stroke_draw_seq',
-      selectedHold: 'ambient_float',
-      selectedOut: 'optical_blur_out',
+      selectedIn: 'in_seq_path_draw',
+      selectedHold: 'hold_harmonic_wave',
+      selectedOut: 'out_reverse_path_retract',
       activeCat: 'in',
       activeTag: 'All',
       searchQuery: '',
@@ -895,12 +1006,17 @@
     }
 
     function prepareVectorStrokes(paths) {
-      paths.forEach(el => {
+      paths.forEach((el, idx) => {
         try {
           if (typeof el.getTotalLength === 'function') {
             const len = el.getTotalLength();
             if (len && len > 0) el.dataset.pathLen = String(len);
           }
+          el.dataset.origStroke = el.getAttribute('stroke') || '';
+          el.dataset.origFill = el.getAttribute('fill') || '';
+          el.dataset.origStrokeWidth = el.getAttribute('stroke-width') || '4';
+          el.dataset.origDash = el.getAttribute('stroke-dasharray') || '';
+          el.dataset.idx = String(idx);
         } catch (err) {}
       });
     }
@@ -915,9 +1031,12 @@
       gsap.set(sheenLayer, { opacity: 0, xPercent: -130 });
       getSvgPaths().forEach(el => {
         gsap.set(el, {
-          clearProps: 'transform,opacity,strokeDasharray,strokeDashoffset,filter',
-          opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, transformOrigin: 'center center'
+          clearProps: 'transform,opacity,strokeDasharray,strokeDashoffset,strokeWidth,filter,fillOpacity,strokeOpacity',
+          opacity: 1, scale: 1, scaleX: 1, scaleY: 1, skewX: 0, skewY: 0, x: 0, y: 0,
+          rotation: 0, rotationX: 0, rotationY: 0, transformOrigin: 'center center'
         });
+        if (el.dataset.origDash) el.setAttribute('stroke-dasharray', el.dataset.origDash);
+        else el.removeAttribute('stroke-dasharray');
       });
     }
 
@@ -1005,172 +1124,193 @@
       buildMasterTimeline(true);
     }
 
+    function seeded(i) {
+      const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
     function addInPhase(tl, id, startAt, dur, ease) {
       const t = logoStageInner;
       const paths = getSvgPaths();
       const hasPaths = paths.length > 0;
-
-      if (id === 'stroke_draw_seq' && hasPaths) {
-        paths.forEach(el => {
+      const setStrokeHidden = (els, mult = 1) => {
+        els.forEach(el => {
           const len = parseFloat(el.dataset.pathLen || '0');
-          if (len > 0) gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+          if (len > 0) gsap.set(el, { strokeDasharray: len, strokeDashoffset: len * mult, opacity: 1 });
           else gsap.set(el, { opacity: 0, scale: 0.7 });
         });
-        tl.to(paths, { strokeDashoffset: 0, opacity: 1, scale: 1, duration: dur * 0.85, stagger: { amount: dur * 0.35, from: 'start' }, ease }, startAt);
-        return;
-      }
-      if (id === 'staggered_path' && hasPaths) {
-        tl.fromTo(paths, { opacity: 0, scale: 0.15, y: 24, rotation: -14 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: dur * 0.78, stagger: { amount: dur * 0.4, from: 'center' }, ease }, startAt);
-        return;
-      }
-      if (id === 'blueprint_draft' && hasPaths) {
-        paths.forEach(el => {
-          const len = parseFloat(el.dataset.pathLen || '0');
-          if (len > 0) gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 0.35 });
-        });
-        tl.to(paths, { strokeDashoffset: 0, opacity: 1, duration: dur * 0.9, stagger: { amount: dur * 0.25, from: 'random' }, ease: 'power2.inOut' }, startAt);
-        return;
-      }
-      if (id === 'radial_burst_assemble' && hasPaths) {
-        tl.fromTo(paths, { opacity: 0, scale: 0, rotation: 60 }, { opacity: 1, scale: 1, rotation: 0, duration: dur * 0.78, stagger: { amount: dur * 0.4, from: 'edges' }, ease }, startAt);
-        return;
+      };
+
+      if (hasPaths) {
+        if (id === 'in_seq_path_draw') { setStrokeHidden(paths, 1); tl.to(paths, { strokeDashoffset: 0, opacity: 1, scale: 1, duration: dur * 0.78, stagger: { amount: dur * 0.36, from: 'start' }, ease }, startAt); return; }
+        if (id === 'in_simul_outline') { setStrokeHidden(paths, 1); tl.to(paths, { strokeDashoffset: 0, opacity: 1, scale: 1, duration: dur, ease }, startAt); return; }
+        if (id === 'in_center_out_draw') { setStrokeHidden(paths, 1); tl.to(paths, { strokeDashoffset: 0, opacity: 1, duration: dur * 0.75, stagger: { amount: dur * 0.38, from: 'center' }, ease }, startAt); return; }
+        if (id === 'in_reverse_perim_draw') { setStrokeHidden(paths, -1); tl.to(paths, { strokeDashoffset: 0, opacity: 1, duration: dur * 0.8, stagger: { amount: dur * 0.3, from: 'end' }, ease }, startAt); return; }
+        if (id === 'in_double_ink_fill') { setStrokeHidden(paths, 1); gsap.set(paths, { fillOpacity: 0 }); tl.to(paths, { strokeDashoffset: 0, duration: dur * 0.62, stagger: { amount: dur * 0.25 }, ease }, startAt).to(paths, { fillOpacity: 1, duration: dur * 0.35, ease: 'power2.out' }, startAt + dur * 0.65); return; }
+        if (id === 'in_dashed_blueprint') { paths.forEach(el => { gsap.set(el, { strokeDasharray: '6 8', strokeDashoffset: 120, opacity: 0.25 }); }); tl.to(paths, { strokeDashoffset: 0, opacity: 1, duration: dur, stagger: { amount: dur * 0.25, from: 'random' }, ease: 'power2.inOut' }, startAt); return; }
+        if (id === 'in_alt_even_odd') { setStrokeHidden(paths, 1); paths.forEach((el, i) => { if (i % 2 === 1) gsap.set(el, { strokeDashoffset: -(parseFloat(el.dataset.pathLen || '100')) }); }); tl.to(paths, { strokeDashoffset: 0, opacity: 1, duration: dur * 0.82, stagger: 0.04, ease }, startAt); return; }
+        if (id === 'in_spiral_len_draw') { const sorted = [...paths].sort((a, b) => parseFloat(b.dataset.pathLen || '0') - parseFloat(a.dataset.pathLen || '0')); setStrokeHidden(sorted, 1); tl.to(sorted, { strokeDashoffset: 0, opacity: 1, duration: dur * 0.72, stagger: { amount: dur * 0.42 }, ease }, startAt); return; }
+        if (id === 'in_micro_dash_march') { paths.forEach(el => gsap.set(el, { strokeDasharray: '3 10', strokeDashoffset: 60, opacity: 0 })); tl.to(paths, { strokeDashoffset: 0, opacity: 1, duration: dur * 0.8, stagger: 0.03, ease: 'none' }, startAt); return; }
+        if (id === 'in_calligraphic_taper') { setStrokeHidden(paths, 1); paths.forEach(el => gsap.set(el, { strokeWidth: 1 })); tl.to(paths, { strokeDashoffset: 0, strokeWidth: (_, el) => el.dataset.origStrokeWidth || 5, duration: dur * 0.88, stagger: 0.05, ease: 'power3.inOut' }, startAt); return; }
+        if (id === 'in_cad_construction') { setStrokeHidden(paths, 1); tl.fromTo(paths, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, strokeDashoffset: 0, duration: dur * 0.75, stagger: { amount: dur * 0.35, from: 'edges' }, ease: 'steps(8)' }, startAt); return; }
+        if (id === 'in_split_dash_converge') { paths.forEach(el => { const l = parseFloat(el.dataset.pathLen || '120'); gsap.set(el, { strokeDasharray: `${l * 0.5} ${l}`, strokeDashoffset: l * 0.8, opacity: 0 }); }); tl.to(paths, { strokeDashoffset: 0, opacity: 1, duration: dur * 0.85, ease }, startAt); return; }
+        if (id === 'in_wipe_fill_after') { tl.fromTo(paths, { opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }, { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: dur * 0.75, stagger: 0.05, ease }, startAt); return; }
+        if (id === 'in_stagger_opac_shim') { tl.fromTo(paths, { opacity: 0 }, { opacity: 1, duration: dur * 0.45, stagger: { amount: dur * 0.55, from: 'random' }, ease: 'sine.inOut' }, startAt); return; }
+        if (id === 'in_color_sweep_wave') { tl.fromTo(paths, { opacity: 0.1, filter: 'hue-rotate(160deg) brightness(2)' }, { opacity: 1, filter: 'hue-rotate(0deg) brightness(1)', duration: dur * 0.75, stagger: { amount: dur * 0.4 }, ease }, startAt); return; }
+        if (id === 'in_hollow_to_solid') { tl.fromTo(paths, { opacity: 0, scale: 0.8, fillOpacity: 0 }, { opacity: 1, scale: 1, fillOpacity: 1, duration: dur * 0.85, stagger: 0.04, ease }, startAt); return; }
+        if (id === 'in_outline_detach') { tl.fromTo(paths, { opacity: 0, x: (i) => (i % 2 === 0 ? -18 : 18), y: (i) => (i % 3 - 1) * 12 }, { opacity: 1, x: 0, y: 0, duration: dur * 0.8, stagger: 0.03, ease }, startAt); return; }
+        if (id === 'in_hue_vector_ripple') { tl.fromTo(paths, { opacity: 0, scale: 0.5, filter: 'hue-rotate(90deg)' }, { opacity: 1, scale: 1, filter: 'hue-rotate(0deg)', duration: dur * 0.78, stagger: { amount: dur * 0.35, from: 'center' }, ease }, startAt); return; }
+        if (id === 'in_ink_bleed_exp') { tl.fromTo(paths, { opacity: 0, scale: 0.3, filter: 'blur(8px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: dur * 0.85, stagger: { amount: dur * 0.25 }, ease }, startAt); return; }
+        if (id === 'in_layer_z_stack') { tl.fromTo(paths, { opacity: 0, scale: 1.55, y: -14 }, { opacity: 1, scale: 1, y: 0, duration: dur * 0.75, stagger: { amount: dur * 0.35, from: 'start' }, ease }, startAt); return; }
+        if (id === 'in_radial_explode_fit') { tl.fromTo(paths, { opacity: 0, x: (i) => Math.cos(i * 1.4) * 90, y: (i) => Math.sin(i * 1.4) * 90, rotation: (i) => (i % 2 ? 45 : -45), scale: 0.2 }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: dur, ease }, startAt); return; }
+        if (id === 'in_gravity_drop_stack') { tl.fromTo(paths, { opacity: 0, y: -110 }, { opacity: 1, y: 0, duration: dur * 0.8, stagger: { amount: dur * 0.35, from: 'start' }, ease: 'bounce.out' }, startAt); return; }
+        if (id === 'in_magnetic_corner_snap') { tl.fromTo(paths, { opacity: 0, x: (i) => (i % 2 === 0 ? -85 : 85), y: (i) => (i % 4 < 2 ? -65 : 65) }, { opacity: 1, x: 0, y: 0, duration: dur * 0.85, stagger: 0.03, ease: 'back.out(1.4)' }, startAt); return; }
+        if (id === 'in_spiral_vortex_asm') { tl.fromTo(paths, { opacity: 0, rotation: 220, scale: 0.1, x: (i) => Math.cos(i) * 60, y: (i) => Math.sin(i) * 60 }, { opacity: 1, rotation: 0, scale: 1, x: 0, y: 0, duration: dur, stagger: 0.03, ease }, startAt); return; }
+        if (id === 'in_domino_cascade') { tl.fromTo(paths, { opacity: 0, rotationX: -85, y: -24 }, { opacity: 1, rotationX: 0, y: 0, duration: dur * 0.72, stagger: { amount: dur * 0.4 }, ease: 'back.out(1.5)' }, startAt); return; }
+        if (id === 'in_diag_sheet_slide') { tl.fromTo(paths, { opacity: 0, x: -70, y: 70 }, { opacity: 1, x: 0, y: 0, duration: dur * 0.78, stagger: 0.04, ease }, startAt); return; }
+        if (id === 'in_checker_parity_flip') { tl.fromTo(paths, { opacity: 0, rotationY: (i) => (i % 2 === 0 ? 110 : -110) }, { opacity: 1, rotationY: 0, duration: dur * 0.82, stagger: 0.04, ease }, startAt); return; }
+        if (id === 'in_random_seed_scatter') { tl.fromTo(paths, { opacity: 0, x: (i) => (seeded(i) - 0.5) * 160, y: (i) => (seeded(i + 9) - 0.5) * 160, rotation: (i) => (seeded(i + 3) - 0.5) * 180, scale: 0.15 }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: dur, stagger: { amount: dur * 0.2, from: 'random' }, ease }, startAt); return; }
+        if (id === 'in_mirror_fold_unfurl') { tl.fromTo(paths, { opacity: 0, scaleX: 0, rotationY: 85 }, { opacity: 1, scaleX: 1, rotationY: 0, duration: dur * 0.82, stagger: { amount: dur * 0.25, from: 'center' }, ease }, startAt); return; }
+        if (id === 'in_concentric_ring_lock') { tl.fromTo(paths, { opacity: 0, scale: 0.05, rotation: -60 }, { opacity: 1, scale: 1, rotation: 0, duration: dur * 0.75, stagger: { amount: dur * 0.35, from: 'center' }, ease: 'back.out(1.5)' }, startAt); return; }
+        if (id === 'in_horiz_ribbon_weave') { tl.fromTo(paths, { opacity: 0, x: (i) => (i % 2 === 0 ? -90 : 90) }, { opacity: 1, x: 0, duration: dur * 0.78, stagger: 0.04, ease }, startAt); return; }
+        if (id === 'in_vert_venetian_slats') { tl.fromTo(paths, { opacity: 0, y: (i) => (i % 2 === 0 ? -85 : 85) }, { opacity: 1, y: 0, duration: dur * 0.78, stagger: 0.04, ease }, startAt); return; }
+        if (id === 'in_origami_corner_hinge') { tl.fromTo(paths, { opacity: 0, rotation: -90, scale: 0.4, transformOrigin: '0% 100%' }, { opacity: 1, rotation: 0, scale: 1, duration: dur * 0.85, stagger: 0.04, ease }, startAt); return; }
+        if (id === 'in_grid_quant_snap') { tl.fromTo(paths, { opacity: 0, x: (i) => ((i % 3) - 1) * 40, y: (i) => (Math.floor(i / 3) - 1) * 40 }, { opacity: 1, x: 0, y: 0, duration: dur * 0.8, stagger: 0.03, ease: 'steps(6)' }, startAt); return; }
+        if (id === 'in_elastic_detent_pop') { tl.fromTo(paths, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: dur * 0.82, stagger: { amount: dur * 0.35, from: 'random' }, ease: 'elastic.out(1.1, 0.45)' }, startAt); return; }
+        if (id === 'in_orbital_dock_in') { tl.fromTo(paths, { opacity: 0, rotation: -120, transformOrigin: '50% 150%' }, { opacity: 1, rotation: 0, duration: dur * 0.9, stagger: 0.04, ease }, startAt); return; }
+        if (id === 'in_pinwheel_swing_lock') { tl.fromTo(paths, { opacity: 0, rotation: 180, scale: 0.25 }, { opacity: 1, rotation: 0, scale: 1, duration: dur * 0.85, stagger: 0.035, ease }, startAt); return; }
+        if (id === 'in_crosshair_converge') { tl.fromTo(paths, { opacity: 0, x: (i) => (i % 4 === 0 ? -70 : i % 4 === 1 ? 70 : 0), y: (i) => (i % 4 === 2 ? -70 : i % 4 === 3 ? 70 : 0) }, { opacity: 1, x: 0, y: 0, duration: dur * 0.85, stagger: 0.03, ease }, startAt); return; }
+        if (id === 'in_zipper_mesh_in') { tl.fromTo(paths, { opacity: 0, y: (i) => (i % 2 ? 50 : -50), scaleX: 0.6 }, { opacity: 1, y: 0, scaleX: 1, duration: dur * 0.8, stagger: 0.05, ease }, startAt); return; }
+        if (id === 'in_shatter_magnet_in') { tl.fromTo(paths, { opacity: 0, scale: 2.2, rotation: (i) => (i % 2 ? 35 : -35) }, { opacity: 1, scale: 1, rotation: 0, duration: dur * 0.85, stagger: { amount: dur * 0.25, from: 'edges' }, ease }, startAt); return; }
+        if (id === 'in_cyber_decode_snap') { tl.fromTo(paths, { opacity: 0, x: (i) => (i % 2 ? 22 : -22), filter: 'brightness(2.2)' }, { opacity: 1, x: 0, filter: 'brightness(1)', duration: dur * 0.72, stagger: { amount: dur * 0.35, from: 'random' }, ease: 'steps(4)' }, startAt); return; }
       }
 
       const map = {
-        apple_reveal: [{ opacity: 0, scale: 0.92, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)' }],
-        optical_focus_pull: [{ opacity: 0, scale: 1.24, filter: 'blur(28px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)' }],
-        precision_scale_up: [{ opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1 }],
-        horizon_wipe_up: [{ clipPath: 'inset(100% 0% 0% 0%)', y: 34, opacity: 0.3 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1 }],
-        curtain_wipe_right: [{ clipPath: 'inset(0% 100% 0% 0%)', x: -20 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0 }],
-        iris_aperture_open: [{ clipPath: 'circle(0% at 50% 50%)', scale: 0.9, opacity: 0.5 }, { clipPath: 'circle(78% at 50% 50%)', scale: 1, opacity: 1 }],
-        diagonal_slice_in: [{ clipPath: 'polygon(0 0, 0 0, 0 0)', opacity: 0.3 }, { clipPath: 'polygon(0 0, 200% 0, 0 200%)', opacity: 1 }],
-        glass_rise: [{ opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)' }],
-        magnetic_snap_in: [{ opacity: 0, scale: 1.42 }, { opacity: 1, scale: 1 }],
-        spring_pop: [{ opacity: 0, scale: 0.45 }, { opacity: 1, scale: 1 }],
-        flip_y_in: [{ opacity: 0, rotationY: 90, scale: 0.85 }, { opacity: 1, rotationY: 0, scale: 1 }],
-        tilt_x_in: [{ opacity: 0, rotationX: -85, y: 24 }, { opacity: 1, rotationX: 0, y: 0 }],
-        origami_unfold: [{ opacity: 0, rotationX: 65, rotationY: -35, scale: 0.78 }, { opacity: 1, rotationX: 0, rotationY: 0, scale: 1 }],
-        soft_blur_dissolve: [{ opacity: 0, filter: 'blur(22px)' }, { opacity: 1, filter: 'blur(0px)' }],
-        tracking_expand: [{ opacity: 0, scaleX: 0.55, scaleY: 0.92 }, { opacity: 1, scaleX: 1, scaleY: 1 }],
-        micro_bounce: [{ opacity: 0, y: -28, scale: 0.9 }, { opacity: 1, y: 0, scale: 1 }],
-        elastic_drop: [{ opacity: 0, y: -90 }, { opacity: 1, y: 0 }],
-        shear_slide_left: [{ opacity: 0, x: 70, skewX: -18 }, { opacity: 1, x: 0, skewX: 0 }],
-        shear_slide_right: [{ opacity: 0, x: -70, skewX: 18 }, { opacity: 1, x: 0, skewX: 0 }],
-        split_gate_open: [{ clipPath: 'inset(0% 50% 0% 50%)', scale: 1.05 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }],
-        corner_reveal_tl: [{ clipPath: 'inset(0% 100% 100% 0%)', x: -16, y: -16 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, y: 0 }],
-        corner_reveal_br: [{ clipPath: 'inset(100% 0% 0% 100%)', x: 16, y: 16 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, y: 0 }],
-        perspective_zoom_in: [{ opacity: 0, scale: 0.25, rotationX: 25, filter: 'blur(12px)' }, { opacity: 1, scale: 1, rotationX: 0, filter: 'blur(0px)' }],
-        roll_in_ccw: [{ opacity: 0, rotation: -180, scale: 0.6 }, { opacity: 1, rotation: 0, scale: 1 }],
-        roll_in_cw: [{ opacity: 0, rotation: 180, scale: 0.6 }, { opacity: 1, rotation: 0, scale: 1 }],
-        pendulum_settle: [{ opacity: 0, rotation: -28, transformOrigin: '50% 0%' }, { opacity: 1, rotation: 0, transformOrigin: '50% 0%' }],
-        pulse_ignition: [{ opacity: 0, scale: 0.85, filter: 'brightness(2.5) blur(8px)' }, { opacity: 1, scale: 1, filter: 'brightness(1) blur(0px)' }],
-        ink_bleed_in: [{ opacity: 0, scale: 0.72, filter: 'blur(18px) contrast(1.8)' }, { opacity: 1, scale: 1, filter: 'blur(0px) contrast(1)' }],
-        shutter_bands: [{ clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }],
-        frame_lock: [{ opacity: 0, scale: 1.16, filter: 'blur(4px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)' }],
-        ghost_echo_in: [{ opacity: 0, x: -30, filter: 'drop-shadow(18px 0 0 rgba(250,204,21,0.45))' }, { opacity: 1, x: 0, filter: 'drop-shadow(0px 0 0 rgba(250,204,21,0))' }],
-        cinema_fade_up: [{ opacity: 0, y: 26 }, { opacity: 1, y: 0 }]
+        in_circular_iris_open: [{ clipPath: 'circle(0% at 50% 50%)', scale: 0.88, opacity: 0.4 }, { clipPath: 'circle(78% at 50% 50%)', scale: 1, opacity: 1 }],
+        in_diamond_aperture: [{ clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)', opacity: 0.3 }, { clipPath: 'polygon(50% -30%, 130% 50%, 50% 130%, -30% 50%)', opacity: 1 }],
+        in_diag_slash_wipe: [{ clipPath: 'polygon(0 0, 0 0, 0 0)', opacity: 0.25 }, { clipPath: 'polygon(0 0, 200% 0, 0 200%)', opacity: 1 }],
+        in_split_curtain_reveal: [{ clipPath: 'inset(0% 50% 0% 50%)', scale: 1.04 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }],
+        in_horiz_band_slice: [{ clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }],
+        in_camera_shutter_blades: [{ clipPath: 'circle(0% at 50% 50%)', rotation: -35, opacity: 0.2 }, { clipPath: 'circle(82% at 50% 50%)', rotation: 0, opacity: 1 }],
+        in_vignette_spotlight: [{ clipPath: 'circle(10% at 50% 50%)', opacity: 0, filter: 'brightness(1.8)' }, { clipPath: 'circle(85% at 50% 50%)', opacity: 1, filter: 'brightness(1)' }],
+        in_film_gate_unroll: [{ clipPath: 'inset(100% 0% 0% 0%)', y: 36 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0 }],
+        in_radial_clock_wipe: [{ clipPath: 'polygon(50% 50%, 50% 0%, 50% 0%, 50% 0%)', opacity: 0.4 }, { clipPath: 'polygon(50% 50%, 50% -40%, 160% 160%, -60% 160%)', opacity: 1 }],
+        in_corner_quad_reveal: [{ clipPath: 'inset(0% 100% 100% 0%)', x: -16, y: -16 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, y: 0 }],
+        in_optical_rack_focus: [{ opacity: 0, scale: 1.24, filter: 'blur(26px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)' }],
+        in_specular_glass_sweep: [{ opacity: 0, y: 34, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)' }],
+        in_chromatic_converge: [{ opacity: 0, filter: 'drop-shadow(-14px 0 0 rgba(56,189,248,0.65)) drop-shadow(14px 0 0 rgba(250,204,21,0.65)) blur(6px)' }, { opacity: 1, filter: 'drop-shadow(0px 0 0 transparent) blur(0px)' }],
+        in_anamorphic_streak: [{ opacity: 0, scaleX: 1.85, scaleY: 0.35, filter: 'blur(12px)' }, { opacity: 1, scaleX: 1, scaleY: 1, filter: 'blur(0px)' }],
+        in_light_leak_bloom: [{ opacity: 0, filter: 'brightness(2.8) blur(18px)' }, { opacity: 1, filter: 'brightness(1) blur(0px)' }],
+        in_prism_flare_resolve: [{ opacity: 0, scale: 0.86, filter: 'hue-rotate(120deg) brightness(2)' }, { opacity: 1, scale: 1, filter: 'hue-rotate(0deg) brightness(1)' }],
+        in_halation_glow_in: [{ opacity: 0, filter: 'drop-shadow(0 0 28px rgba(250,204,21,0.9)) blur(10px)' }, { opacity: 1, filter: 'drop-shadow(0 0 0px transparent) blur(0px)' }],
+        in_exposure_burn_in: [{ opacity: 0, filter: 'contrast(2.6) brightness(2.2)' }, { opacity: 1, filter: 'contrast(1) brightness(1)' }],
+        in_persp_coin_flip: [{ opacity: 0, rotationY: 180, scale: 0.72 }, { opacity: 1, rotationY: 0, scale: 1 }],
+        in_isometric_tilt_up: [{ opacity: 0, rotationX: -75, y: 30 }, { opacity: 1, rotationX: 0, y: 0 }],
+        in_origami_book_open: [{ opacity: 0, rotationY: -95, transformOrigin: '0% 50%' }, { opacity: 1, rotationY: 0, transformOrigin: '0% 50%' }],
+        in_gyro_tumbling_dock: [{ opacity: 0, rotationX: 120, rotationY: -90, scale: 0.4 }, { opacity: 1, rotationX: 0, rotationY: 0, scale: 1 }],
+        in_z_dolly_zoom: [{ opacity: 0, scale: 0.18, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)' }],
+        in_floating_card_settle: [{ opacity: 0, rotationX: 25, rotationY: 18, y: -36 }, { opacity: 1, rotationX: 0, rotationY: 0, y: 0 }],
+        in_cylindrical_roll_in: [{ opacity: 0, rotationX: 90, scaleY: 0.35 }, { opacity: 1, rotationX: 0, scaleY: 1 }],
+        in_trapezoid_shear: [{ opacity: 0, skewX: -28, x: 55 }, { opacity: 1, skewX: 0, x: 0 }],
+        in_hydraulic_damp_drop: [{ opacity: 0, y: -85, scaleY: 1.12 }, { opacity: 1, y: 0, scaleY: 1 }],
+        in_clockwork_ratchet: [{ opacity: 0, rotation: -90 }, { opacity: 1, rotation: 0 }],
+        in_typewriter_step: [{ clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }],
+        in_spring_detent_over: [{ opacity: 0, scale: 0.45 }, { opacity: 1, scale: 1 }],
+        in_liquid_pendulum: [{ opacity: 0, rotation: -32, transformOrigin: '50% 0%' }, { opacity: 1, rotation: 0, transformOrigin: '50% 0%' }],
+        in_elastic_squash: [{ opacity: 0, scaleX: 1.45, scaleY: 0.55 }, { opacity: 1, scaleX: 1, scaleY: 1 }],
+        in_micro_vibe_lock: [{ opacity: 0, x: -12, y: 6 }, { opacity: 1, x: 0, y: 0 }],
+        in_magnetic_repel: [{ opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1 }],
+        in_zero_g_drift_dock: [{ opacity: 0, y: 42, rotation: -8 }, { opacity: 1, y: 0, rotation: 0 }],
+        in_glitch_scanline: [{ opacity: 0, x: -24, skewX: 18, filter: 'contrast(1.8)' }, { opacity: 1, x: 0, skewX: 0, filter: 'contrast(1)' }],
+        in_rgb_split_jitter: [{ opacity: 0, filter: 'drop-shadow(-12px 0 0 #00FFFF) drop-shadow(12px 0 0 #FACC15)' }, { opacity: 1, filter: 'drop-shadow(0 0 0 transparent)' }],
+        in_signal_lock_static: [{ opacity: 0, scaleY: 0.08, scaleX: 1.4, filter: 'brightness(2.5)' }, { opacity: 1, scaleY: 1, scaleX: 1, filter: 'brightness(1)' }],
+        in_breathing_rise: [{ opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1 }]
       };
 
-      const pair = map[id] || map.apple_reveal;
-      const customEase = (id === 'spring_pop' || id === 'elastic_drop' || id === 'micro_bounce') ? 'back.out(1.7)' :
-                         (id === 'pendulum_settle') ? 'elastic.out(1, 0.5)' : ease;
+      const pair = map[id] || [{ opacity: 0, scale: 0.9, filter: 'blur(12px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)' }];
+      const customEase = id === 'in_clockwork_ratchet' ? 'steps(6)' :
+                         id === 'in_typewriter_step' ? 'steps(10)' :
+                         id === 'in_spring_detent_over' || id === 'in_elastic_squash' ? 'back.out(1.7)' :
+                         id === 'in_liquid_pendulum' ? 'elastic.out(1, 0.45)' :
+                         id === 'in_hydraulic_damp_drop' ? 'bounce.out' : ease;
       tl.fromTo(t, pair[0], { ...pair[1], duration: dur, ease: customEase }, startAt);
-
-      if (id === 'glass_rise' || id === 'apple_reveal') {
-        tl.fromTo(sheenLayer, { opacity: 0.75, xPercent: -130 }, { opacity: 0, xPercent: 140, duration: dur * 0.9, ease: 'power2.inOut' }, startAt + dur * 0.1);
+      if (id === 'in_specular_glass_sweep') {
+        tl.fromTo(sheenLayer, { opacity: 0.9, xPercent: -130 }, { opacity: 0, xPercent: 145, duration: dur * 0.9, ease: 'power2.inOut' }, startAt + dur * 0.1);
       }
     }
 
     function addHoldPhase(tl, id, startAt, dur) {
       const t = logoStageInner;
       const paths = getSvgPaths();
+      const hasPaths = paths.length > 0;
       const h = dur / 2;
       const q = dur / 4;
 
+      if (hasPaths) {
+        if (id === 'hold_marching_ants') { paths.forEach(el => el.setAttribute('stroke-dasharray', '10 6')); tl.to(paths, { strokeDashoffset: -64, duration: dur, ease: 'none' }, startAt); return; }
+        if (id === 'hold_harmonic_wave') { tl.to(paths, { y: -9, duration: h * 0.65, stagger: { amount: dur * 0.3, yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt); return; }
+        if (id === 'hold_breathing_stroke') { tl.to(paths, { strokeWidth: 9, duration: h, ease: 'sine.inOut' }, startAt).to(paths, { strokeWidth: (_, el) => el.dataset.origStrokeWidth || 5, duration: h, ease: 'sine.inOut' }, startAt + h); return; }
+        if (id === 'hold_seq_neon_trace') { tl.to(paths, { filter: 'drop-shadow(0 0 12px rgba(250,204,21,0.85)) brightness(1.4)', duration: dur * 0.25, stagger: { amount: dur * 0.5, yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt); return; }
+        if (id === 'hold_orbital_satellites') { tl.to(paths, { rotation: 360, duration: dur, stagger: 0.04, ease: 'none' }, startAt); return; }
+        if (id === 'hold_color_prism_sweep') { tl.to(paths, { filter: 'hue-rotate(180deg)', duration: h, stagger: { amount: dur * 0.3, yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt); return; }
+        if (id === 'hold_blueprint_flicker') { tl.to(paths, { opacity: 0.35, duration: 0.12, stagger: { amount: dur * 0.6, from: 'random', yoyo: true, repeat: 1 } }, startAt); return; }
+        if (id === 'hold_equalizer_stagger') { tl.to(paths, { scaleY: 1.28, duration: dur * 0.2, stagger: { amount: dur * 0.4, yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt); return; }
+        if (id === 'hold_path_shimmer_seq') { tl.to(paths, { opacity: 0.45, duration: dur * 0.18, stagger: { amount: dur * 0.55, from: 'start', yoyo: true, repeat: 1 } }, startAt); return; }
+        if (id === 'hold_dash_pulse_ring') { paths.forEach(el => el.setAttribute('stroke-dasharray', '18 10')); tl.to(paths, { strokeDashoffset: 56, scale: 1.04, duration: h, ease: 'sine.inOut' }, startAt).to(paths, { strokeDashoffset: 0, scale: 1, duration: h, ease: 'sine.inOut' }, startAt + h); return; }
+        if (id === 'hold_vector_scatter_breathe') { tl.to(paths, { x: (i) => Math.cos(i) * 8, y: (i) => Math.sin(i) * 8, duration: h, ease: 'sine.inOut' }, startAt).to(paths, { x: 0, y: 0, duration: h, ease: 'sine.inOut' }, startAt + h); return; }
+        if (id === 'hold_alt_path_blink') { tl.to(paths, { opacity: (i) => (i % 2 ? 0.35 : 1), duration: h * 0.5, yoyo: true, repeat: 1 }, startAt).to(paths, { opacity: (i) => (i % 2 ? 1 : 0.35), duration: h * 0.5, yoyo: true, repeat: 1 }, startAt + h); return; }
+        if (id === 'hold_path_tilt_wave') { tl.to(paths, { rotationY: 28, duration: dur * 0.3, stagger: { amount: dur * 0.3, yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt); return; }
+        if (id === 'hold_ink_opac_ripple') { tl.to(paths, { opacity: 0.3, duration: dur * 0.22, stagger: { amount: dur * 0.45, from: 'center', yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt); return; }
+        if (id === 'hold_radar_sweep_glow') { tl.to(paths, { filter: 'brightness(2)', scale: 1.06, duration: dur * 0.16, stagger: { amount: dur * 0.6, yoyo: true, repeat: 1 } }, startAt); return; }
+        if (id === 'hold_node_scale_ripple') { tl.to(paths, { scale: 1.18, duration: dur * 0.24, stagger: { amount: dur * 0.4, from: 'edges', yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt); return; }
+        if (id === 'hold_svg_spiral_spin') { tl.to(paths, { rotation: (i) => (i % 2 ? 180 : -180), duration: h, ease: 'power2.inOut' }, startAt).to(paths, { rotation: 0, duration: h, ease: 'power2.inOut' }, startAt + h); return; }
+        if (id === 'hold_stroke_glow_trace') { paths.forEach(el => el.setAttribute('stroke-dasharray', '24 14')); tl.to(paths, { strokeDashoffset: -76, filter: 'drop-shadow(0 0 8px rgba(250,204,21,0.65))', duration: dur, ease: 'none' }, startAt); return; }
+        if (id === 'hold_layer_depth_bob') { tl.to(paths, { y: (i) => (i % 2 ? -6 : 6), scale: (i) => (i % 2 ? 1.04 : 0.96), duration: h, ease: 'sine.inOut' }, startAt).to(paths, { y: 0, scale: 1, duration: h, ease: 'sine.inOut' }, startAt + h); return; }
+        if (id === 'hold_cad_tick_pulse') { tl.to(paths, { scale: 1.05, duration: 0.12, stagger: 0.05, yoyo: true, repeat: 1, ease: 'steps(2)' }, startAt + dur * 0.2); return; }
+      }
+
       switch (id) {
-        case 'idle_none': tl.to({}, { duration: dur }, startAt); break;
-        case 'ambient_float':
-          tl.to(t, { y: -11, duration: h, ease: 'sine.inOut' }, startAt).to(t, { y: 0, duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'subtle_breath':
-          tl.to(t, { scale: 1.05, duration: h, ease: 'sine.inOut' }, startAt).to(t, { scale: 1, duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'optical_shimmer':
-          tl.to(t, { filter: 'brightness(1.35)', duration: h, ease: 'sine.inOut' }, startAt).to(t, { filter: 'brightness(1)', duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'specular_sweep':
-          tl.fromTo(sheenLayer, { opacity: 0.9, xPercent: -130 }, { opacity: 0, xPercent: 145, duration: dur * 0.85, ease: 'power2.inOut' }, startAt + dur * 0.08); break;
-        case 'micro_tilt_3d':
-          tl.to(t, { rotationX: 14, rotationY: -12, duration: h, ease: 'sine.inOut' }, startAt).to(t, { rotationX: 0, rotationY: 0, duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'gentle_pendulum':
-          tl.to(t, { rotation: 6, duration: q, ease: 'sine.inOut' }, startAt).to(t, { rotation: -6, duration: h, ease: 'sine.inOut' }, startAt + q).to(t, { rotation: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
-        case 'gyroscopic_sway':
-          tl.to(t, { rotationY: 18, x: 8, duration: q, ease: 'sine.inOut' }, startAt).to(t, { rotationY: -18, x: -8, duration: h, ease: 'sine.inOut' }, startAt + q).to(t, { rotationY: 0, x: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
-        case 'magnetic_drift':
-          tl.to(t, { x: 10, y: -8, duration: dur * 0.33, ease: 'sine.inOut' }, startAt).to(t, { x: -10, y: 6, duration: dur * 0.34, ease: 'sine.inOut' }, startAt + dur * 0.33).to(t, { x: 0, y: 0, duration: dur * 0.33, ease: 'sine.inOut' }, startAt + dur * 0.67); break;
-        case 'heartbeat_pulse':
-          tl.to(t, { scale: 1.075, duration: dur * 0.14, ease: 'power2.out' }, startAt + dur * 0.12).to(t, { scale: 1, duration: dur * 0.18, ease: 'power2.in' }, startAt + dur * 0.26).to(t, { scale: 1.055, duration: dur * 0.14, ease: 'power2.out' }, startAt + dur * 0.5).to(t, { scale: 1, duration: dur * 0.18, ease: 'power2.in' }, startAt + dur * 0.64); break;
-        case 'soft_glow_breathe':
-          tl.to(t, { filter: 'drop-shadow(0 0 22px rgba(250,204,21,0.55))', duration: h, ease: 'sine.inOut' }, startAt).to(t, { filter: 'drop-shadow(0 0 0px rgba(250,204,21,0))', duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'slow_orbit':
-          tl.to(t, { rotation: 360, duration: dur, ease: 'none' }, startAt); break;
-        case 'focus_rack':
-          tl.to(t, { filter: 'blur(6px)', scale: 1.04, duration: dur * 0.3, ease: 'sine.inOut' }, startAt + dur * 0.2).to(t, { filter: 'blur(0px)', scale: 1, duration: dur * 0.3, ease: 'sine.inOut' }, startAt + dur * 0.5); break;
-        case 'precision_tick':
-          tl.to(t, { rotation: 4, duration: dur * 0.1, ease: 'back.out(2)' }, startAt + dur * 0.2).to(t, { rotation: 0, duration: dur * 0.1, ease: 'back.out(2)' }, startAt + dur * 0.55); break;
-        case 'elastic_nudge':
-          tl.to(t, { scaleX: 1.08, scaleY: 0.93, duration: dur * 0.18, ease: 'power2.out' }, startAt + dur * 0.2).to(t, { scaleX: 1, scaleY: 1, duration: dur * 0.35, ease: 'elastic.out(1, 0.4)' }, startAt + dur * 0.38); break;
-        case 'chromatic_shimmer':
-          tl.to(t, { filter: 'drop-shadow(-4px 0 0 rgba(56,189,248,0.6)) drop-shadow(4px 0 0 rgba(250,204,21,0.6))', duration: h, ease: 'sine.inOut' }, startAt).to(t, { filter: 'drop-shadow(0 0 0 transparent)', duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'kinetic_jitter':
-          tl.to(t, { x: 3, y: -2, duration: 0.08, repeat: 5, yoyo: true, ease: 'none' }, startAt + dur * 0.25).to(t, { x: 0, y: 0, duration: 0.1 }, startAt + dur * 0.7); break;
-        case 'levitation_slow':
-          tl.to(t, { y: -16, scale: 1.02, duration: h, ease: 'power1.inOut' }, startAt).to(t, { y: 0, scale: 1, duration: h, ease: 'power1.inOut' }, startAt + h); break;
-        case 'ribbon_wave':
-          if (paths.length) {
-            tl.to(paths, { y: -6, duration: dur * 0.3, stagger: { amount: dur * 0.2, yoyo: true, repeat: 1 }, ease: 'sine.inOut' }, startAt);
-          } else {
-            tl.to(t, { skewY: 4, duration: h, ease: 'sine.inOut' }, startAt).to(t, { skewY: 0, duration: h, ease: 'sine.inOut' }, startAt + h);
-          }
-          break;
-        case 'radar_ping':
-          tl.to(t, { scale: 1.1, opacity: 0.85, duration: dur * 0.25, ease: 'power2.out' }, startAt + dur * 0.2).to(t, { scale: 1, opacity: 1, duration: dur * 0.45, ease: 'power2.inOut' }, startAt + dur * 0.45); break;
-        case 'compass_swing':
-          tl.to(t, { rotation: 18, duration: q, ease: 'power2.out' }, startAt).to(t, { rotation: -12, duration: q, ease: 'power2.inOut' }, startAt + q).to(t, { rotation: 0, duration: h, ease: 'elastic.out(1, 0.5)' }, startAt + h); break;
-        case 'horizon_drift':
-          tl.to(t, { x: 16, duration: h, ease: 'sine.inOut' }, startAt).to(t, { x: 0, duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'zoom_breathe':
-          tl.to(t, { scale: 1.11, duration: h, ease: 'sine.inOut' }, startAt).to(t, { scale: 1, duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'pivot_lr':
-          tl.to(t, { rotationY: 22, duration: q, ease: 'sine.inOut' }, startAt).to(t, { rotationY: -22, duration: h, ease: 'sine.inOut' }, startAt + q).to(t, { rotationY: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
-        case 'figure_eight':
-          tl.to(t, { x: 12, y: -8, duration: q, ease: 'sine.inOut' }, startAt).to(t, { x: 0, y: 0, duration: q, ease: 'sine.inOut' }, startAt + q).to(t, { x: -12, y: 8, duration: q, ease: 'sine.inOut' }, startAt + h).to(t, { x: 0, y: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
-        case 'strobe_accent':
-          tl.to(t, { opacity: 0.45, duration: 0.08, yoyo: true, repeat: 3 }, startAt + dur * 0.35); break;
-        case 'mirror_glint':
-          tl.fromTo(sheenLayer, { opacity: 0.95, xPercent: 145 }, { opacity: 0, xPercent: -130, duration: dur * 0.8, ease: 'power2.inOut' }, startAt + dur * 0.1); break;
-        case 'depth_parallax':
-          tl.to(t, { scale: 1.07, y: -6, rotationX: 10, duration: h, ease: 'sine.inOut' }, startAt).to(t, { scale: 1, y: 0, rotationX: 0, duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'harmonic_bob':
-          tl.to(t, { y: -8, duration: q, yoyo: true, repeat: 3, ease: 'sine.inOut' }, startAt); break;
-        case 'spring_recoil':
-          tl.to(t, { scale: 0.9, duration: dur * 0.15, ease: 'power2.in' }, startAt + dur * 0.2).to(t, { scale: 1, duration: dur * 0.5, ease: 'elastic.out(1.2, 0.35)' }, startAt + dur * 0.35); break;
-        case 'flash_frame':
-          tl.to(t, { filter: 'brightness(2.4)', duration: 0.1, yoyo: true, repeat: 1 }, startAt + dur * 0.4); break;
-        case 'torsion_twist':
-          tl.to(t, { skewX: 8, rotation: 4, duration: q, ease: 'sine.inOut' }, startAt).to(t, { skewX: -8, rotation: -4, duration: h, ease: 'sine.inOut' }, startAt + q).to(t, { skewX: 0, rotation: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
-        case 'gravity_dip':
-          tl.to(t, { y: 14, duration: dur * 0.25, ease: 'power2.in' }, startAt + dur * 0.2).to(t, { y: 0, duration: dur * 0.4, ease: 'bounce.out' }, startAt + dur * 0.45); break;
-        case 'beacon_pulse':
-          tl.to(t, { opacity: 0.72, scale: 0.98, duration: h, ease: 'sine.inOut' }, startAt).to(t, { opacity: 1, scale: 1, duration: h, ease: 'sine.inOut' }, startAt + h); break;
-        case 'velvet_pan':
-          tl.to(t, { x: -12, duration: h, ease: 'power1.inOut' }, startAt).to(t, { x: 0, duration: h, ease: 'power1.inOut' }, startAt + h); break;
-        case 'subtle_vibrato':
-          if (paths.length) {
-            tl.to(paths, { opacity: 0.55, duration: dur * 0.2, stagger: { amount: dur * 0.3, from: 'random', yoyo: true, repeat: 1 } }, startAt);
-          } else {
-            tl.to(t, { opacity: 0.8, duration: q, yoyo: true, repeat: 1 }, startAt + q);
-          }
-          break;
-        default:
-          tl.to({}, { duration: dur }, startAt);
+        case 'hold_idle_none': tl.to({}, { duration: dur }, startAt); break;
+        case 'hold_ambient_float': tl.to(t, { y: -12, duration: h, ease: 'sine.inOut' }, startAt).to(t, { y: 0, duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_breathing_sine': tl.to(t, { scale: 1.06, duration: h, ease: 'sine.inOut' }, startAt).to(t, { scale: 1, duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_heartbeat_double': tl.to(t, { scale: 1.08, duration: dur * 0.14 }, startAt + dur * 0.1).to(t, { scale: 1, duration: dur * 0.16 }, startAt + dur * 0.24).to(t, { scale: 1.06, duration: dur * 0.14 }, startAt + dur * 0.48).to(t, { scale: 1, duration: dur * 0.18 }, startAt + dur * 0.62); break;
+        case 'hold_pendulum_sway': tl.to(t, { rotation: 7, duration: q, ease: 'sine.inOut' }, startAt).to(t, { rotation: -7, duration: h, ease: 'sine.inOut' }, startAt + q).to(t, { rotation: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
+        case 'hold_figure_eight': tl.to(t, { x: 14, y: -8, duration: q, ease: 'sine.inOut' }, startAt).to(t, { x: 0, y: 0, duration: q, ease: 'sine.inOut' }, startAt + q).to(t, { x: -14, y: 8, duration: q, ease: 'sine.inOut' }, startAt + h).to(t, { x: 0, y: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
+        case 'hold_zero_g_bob': tl.to(t, { y: -15, rotation: 2.5, duration: h, ease: 'power1.inOut' }, startAt).to(t, { y: 0, rotation: 0, duration: h, ease: 'power1.inOut' }, startAt + h); break;
+        case 'hold_horizon_glide': tl.to(t, { x: 16, duration: h, ease: 'sine.inOut' }, startAt).to(t, { x: 0, duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_specular_sweep': tl.fromTo(sheenLayer, { opacity: 0.9, xPercent: -130 }, { opacity: 0, xPercent: 145, duration: dur * 0.85, ease: 'power2.inOut' }, startAt + dur * 0.08); break;
+        case 'hold_mirror_glint': tl.fromTo(sheenLayer, { opacity: 0.95, xPercent: 145 }, { opacity: 0, xPercent: -130, duration: dur * 0.8, ease: 'power2.inOut' }, startAt + dur * 0.1); break;
+        case 'hold_focus_rack': tl.to(t, { filter: 'blur(6px)', scale: 1.04, duration: dur * 0.3, ease: 'sine.inOut' }, startAt + dur * 0.2).to(t, { filter: 'blur(0px)', scale: 1, duration: dur * 0.3, ease: 'sine.inOut' }, startAt + dur * 0.5); break;
+        case 'hold_soft_glow_breathe': tl.to(t, { filter: 'drop-shadow(0 0 22px rgba(250,204,21,0.58))', duration: h, ease: 'sine.inOut' }, startAt).to(t, { filter: 'drop-shadow(0 0 0px transparent)', duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_chromatic_shimmer': tl.to(t, { filter: 'drop-shadow(-5px 0 0 rgba(56,189,248,0.65)) drop-shadow(5px 0 0 rgba(250,204,21,0.65))', duration: h, ease: 'sine.inOut' }, startAt).to(t, { filter: 'drop-shadow(0 0 0 transparent)', duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_brightness_wave': tl.to(t, { filter: 'brightness(1.55)', duration: h, ease: 'sine.inOut' }, startAt).to(t, { filter: 'brightness(1)', duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_flash_frame': tl.to(t, { filter: 'brightness(2.6)', duration: 0.09, yoyo: true, repeat: 1 }, startAt + dur * 0.4); break;
+        case 'hold_zoom_breathe': tl.to(t, { scale: 1.12, duration: h, ease: 'sine.inOut' }, startAt).to(t, { scale: 1, duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_micro_tilt_3d': tl.to(t, { rotationX: 16, rotationY: -14, duration: h, ease: 'sine.inOut' }, startAt).to(t, { rotationX: 0, rotationY: 0, duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_gyroscopic_sway': tl.to(t, { rotationY: 20, x: 8, duration: q, ease: 'sine.inOut' }, startAt).to(t, { rotationY: -20, x: -8, duration: h, ease: 'sine.inOut' }, startAt + q).to(t, { rotationY: 0, x: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
+        case 'hold_pivot_lr': tl.to(t, { rotationY: 24, duration: q, ease: 'sine.inOut' }, startAt).to(t, { rotationY: -24, duration: h, ease: 'sine.inOut' }, startAt + q).to(t, { rotationY: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
+        case 'hold_depth_parallax': tl.to(t, { scale: 1.08, y: -7, rotationX: 12, duration: h, ease: 'sine.inOut' }, startAt).to(t, { scale: 1, y: 0, rotationX: 0, duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        case 'hold_torsion_twist': tl.to(t, { skewX: 9, rotation: 4, duration: q, ease: 'sine.inOut' }, startAt).to(t, { skewX: -9, rotation: -4, duration: h, ease: 'sine.inOut' }, startAt + q).to(t, { skewX: 0, rotation: 0, duration: q, ease: 'sine.inOut' }, startAt + q * 3); break;
+        case 'hold_slow_orbit': tl.to(t, { rotation: 360, duration: dur, ease: 'none' }, startAt); break;
+        case 'hold_precision_tick': tl.to(t, { rotation: 5, duration: dur * 0.1, ease: 'back.out(2)' }, startAt + dur * 0.2).to(t, { rotation: 0, duration: dur * 0.1, ease: 'back.out(2)' }, startAt + dur * 0.55); break;
+        case 'hold_ratchet_pulse': tl.to(t, { rotation: 15, duration: dur * 0.15, ease: 'steps(3)' }, startAt + dur * 0.2).to(t, { rotation: 0, duration: dur * 0.15, ease: 'steps(3)' }, startAt + dur * 0.6); break;
+        case 'hold_metronome_click': tl.to(t, { rotation: 10, duration: q, ease: 'power3.out' }, startAt).to(t, { rotation: -10, duration: h, ease: 'power3.out' }, startAt + q).to(t, { rotation: 0, duration: q, ease: 'power3.out' }, startAt + q * 3); break;
+        case 'hold_piston_bob': tl.to(t, { y: 12, scaleY: 0.92, duration: q, ease: 'power2.in' }, startAt + q * 0.5).to(t, { y: 0, scaleY: 1, duration: q, ease: 'back.out(2)' }, startAt + q * 1.5); break;
+        case 'hold_compass_swing': tl.to(t, { rotation: 20, duration: q, ease: 'power2.out' }, startAt).to(t, { rotation: -14, duration: q, ease: 'power2.inOut' }, startAt + q).to(t, { rotation: 0, duration: h, ease: 'elastic.out(1, 0.5)' }, startAt + h); break;
+        case 'hold_elastic_nudge': tl.to(t, { scaleX: 1.09, scaleY: 0.92, duration: dur * 0.16 }, startAt + dur * 0.2).to(t, { scaleX: 1, scaleY: 1, duration: dur * 0.4, ease: 'elastic.out(1, 0.4)' }, startAt + dur * 0.36); break;
+        case 'hold_spring_recoil': tl.to(t, { scale: 0.88, duration: dur * 0.15 }, startAt + dur * 0.2).to(t, { scale: 1, duration: dur * 0.5, ease: 'elastic.out(1.2, 0.35)' }, startAt + dur * 0.35); break;
+        case 'hold_gravity_dip': tl.to(t, { y: 16, duration: dur * 0.25, ease: 'power2.in' }, startAt + dur * 0.2).to(t, { y: 0, duration: dur * 0.4, ease: 'bounce.out' }, startAt + dur * 0.45); break;
+        case 'hold_harmonic_bob': tl.to(t, { y: -9, duration: q, yoyo: true, repeat: 3, ease: 'sine.inOut' }, startAt); break;
+        case 'hold_magnetic_drift': tl.to(t, { x: 10, y: -9, duration: dur * 0.33 }, startAt).to(t, { x: -10, y: 7, duration: dur * 0.34 }, startAt + dur * 0.33).to(t, { x: 0, y: 0, duration: dur * 0.33 }, startAt + dur * 0.67); break;
+        case 'hold_kinetic_skew': tl.to(t, { skewX: 7, duration: q, yoyo: true, repeat: 3, ease: 'sine.inOut' }, startAt); break;
+        case 'hold_glitch_jitter': tl.to(t, { x: 4, y: -2, duration: 0.07, repeat: 6, yoyo: true, ease: 'none' }, startAt + dur * 0.25).to(t, { x: 0, y: 0, duration: 0.1 }, startAt + dur * 0.72); break;
+        case 'hold_strobe_accent': tl.to(t, { opacity: 0.4, duration: 0.08, yoyo: true, repeat: 3 }, startAt + dur * 0.35); break;
+        case 'hold_scanline_flicker': tl.to(t, { scaleY: 0.96, opacity: 0.7, duration: 0.09, yoyo: true, repeat: 3 }, startAt + dur * 0.3); break;
+        case 'hold_cyber_slice': tl.to(t, { clipPath: 'inset(10% 0% 15% 0%)', duration: 0.1, yoyo: true, repeat: 1 }, startAt + dur * 0.35); break;
+        case 'hold_rgb_pulse': tl.to(t, { filter: 'drop-shadow(-6px 0 0 #00FFFF) drop-shadow(6px 0 0 #FACC15)', duration: 0.12, yoyo: true, repeat: 1 }, startAt + dur * 0.4); break;
+        case 'hold_static_buzz': tl.to(t, { x: 2, filter: 'contrast(1.8) brightness(1.3)', duration: 0.06, yoyo: true, repeat: 5 }, startAt + dur * 0.35).to(t, { x: 0, filter: 'none', duration: 0.08 }, startAt + dur * 0.75); break;
+        case 'hold_beacon_pulse': tl.to(t, { opacity: 0.7, scale: 0.97, duration: h, ease: 'sine.inOut' }, startAt).to(t, { opacity: 1, scale: 1, duration: h, ease: 'sine.inOut' }, startAt + h); break;
+        default: tl.to({}, { duration: dur }, startAt);
       }
     }
 
@@ -1178,65 +1318,87 @@
       const t = logoStageInner;
       const paths = getSvgPaths();
       const hasPaths = paths.length > 0;
+      const setDashReady = () => { paths.forEach(el => { const l = parseFloat(el.dataset.pathLen || '0'); if (l > 0) el.style.strokeDasharray = String(l); }); };
 
-      if (id === 'reverse_stroke_draw' && hasPaths) {
-        paths.forEach(el => {
-          const len = parseFloat(el.dataset.pathLen || '0');
-          if (len > 0) el.style.strokeDasharray = String(len);
-        });
-        tl.to(paths, { strokeDashoffset: (_, el) => parseFloat(el.dataset.pathLen || '0'), opacity: 0, duration: dur * 0.85, stagger: { amount: dur * 0.25, from: 'end' }, ease: 'power3.in' }, startAt);
-        return;
-      }
-      if (id === 'staggered_scatter' && hasPaths) {
-        tl.to(paths, { opacity: 0, scale: 0.15, y: -22, rotation: 20, duration: dur * 0.78, stagger: { amount: dur * 0.3, from: 'edges' }, ease: 'power3.in' }, startAt);
-        return;
-      }
-      if (id === 'blueprint_fade' && hasPaths) {
-        tl.to(paths, { opacity: 0, duration: dur * 0.8, stagger: { amount: dur * 0.3, from: 'random' }, ease: 'power2.in' }, startAt);
-        return;
-      }
-      if (id === 'radial_explode_out' && hasPaths) {
-        tl.to(paths, { opacity: 0, scale: 1.9, rotation: -35, duration: dur * 0.8, stagger: { amount: dur * 0.25, from: 'center' }, ease: 'power3.in' }, startAt);
-        return;
+      if (hasPaths) {
+        if (id === 'out_reverse_path_retract') { setDashReady(); tl.to(paths, { strokeDashoffset: (_, el) => parseFloat(el.dataset.pathLen || '0'), opacity: 0, duration: dur * 0.85, stagger: { amount: dur * 0.25, from: 'end' }, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_simul_dash_vanish') { setDashReady(); tl.to(paths, { strokeDashoffset: (_, el) => parseFloat(el.dataset.pathLen || '0'), opacity: 0, duration: dur, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_center_in_retract') { setDashReady(); tl.to(paths, { strokeDashoffset: (_, el) => -parseFloat(el.dataset.pathLen || '0'), opacity: 0, duration: dur * 0.82, stagger: { amount: dur * 0.28, from: 'edges' }, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_blueprint_fade') { tl.to(paths, { opacity: 0, duration: dur * 0.8, stagger: { amount: dur * 0.3, from: 'random' }, ease: 'power2.in' }, startAt); return; }
+        if (id === 'out_spiral_unwind') { tl.to(paths, { rotation: -220, scale: 0.05, opacity: 0, duration: dur * 0.85, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_alt_even_odd_exit') { tl.to(paths, { x: (i) => (i % 2 === 0 ? -70 : 70), opacity: 0, duration: dur * 0.8, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_dash_dissolve') { paths.forEach(el => el.setAttribute('stroke-dasharray', '4 10')); tl.to(paths, { strokeDashoffset: -80, opacity: 0, duration: dur * 0.85, ease: 'power2.in' }, startAt); return; }
+        if (id === 'out_fill_strip_stroke') { tl.to(paths, { fillOpacity: 0, duration: dur * 0.45 }, startAt).to(paths, { opacity: 0, duration: dur * 0.45 }, startAt + dur * 0.45); return; }
+        if (id === 'out_ink_evaporate') { tl.to(paths, { y: -26, scale: 1.15, filter: 'blur(10px)', opacity: 0, duration: dur * 0.85, stagger: 0.03, ease: 'power2.in' }, startAt); return; }
+        if (id === 'out_hue_fade_ripple') { tl.to(paths, { filter: 'hue-rotate(150deg)', opacity: 0, duration: dur * 0.8, stagger: { amount: dur * 0.3, from: 'center' }, ease: 'power2.in' }, startAt); return; }
+        if (id === 'out_cad_erase') { setDashReady(); tl.to(paths, { strokeDashoffset: (_, el) => parseFloat(el.dataset.pathLen || '0'), opacity: 0, duration: dur * 0.78, stagger: 0.04, ease: 'steps(6)' }, startAt); return; }
+        if (id === 'out_layer_z_peel') { tl.to(paths, { scale: 1.55, y: -20, opacity: 0, duration: dur * 0.8, stagger: { amount: dur * 0.3, from: 'end' }, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_stagger_opac_drop') { tl.to(paths, { opacity: 0, duration: dur * 0.45, stagger: { amount: dur * 0.5, from: 'random' } }, startAt); return; }
+        if (id === 'out_node_shrink_seq') { tl.to(paths, { scale: 0, opacity: 0, duration: dur * 0.78, stagger: { amount: dur * 0.3, from: 'start' }, ease: 'back.in(1.4)' }, startAt); return; }
+        if (id === 'out_outline_ghost_out') { tl.to(paths, { x: (i) => (i % 2 ? 24 : -24), opacity: 0, filter: 'blur(4px)', duration: dur * 0.85, ease: 'power2.in' }, startAt); return; }
+        if (id === 'out_gravity_shatter') { tl.to(paths, { y: 120, rotation: (i) => (i % 2 ? 40 : -40), opacity: 0, duration: dur * 0.9, stagger: { amount: dur * 0.2, from: 'random' }, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_radial_explode') { tl.to(paths, { x: (i) => Math.cos(i * 1.4) * 110, y: (i) => Math.sin(i * 1.4) * 110, scale: 0.3, opacity: 0, duration: dur * 0.85, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_vortex_pull') { tl.to(paths, { x: 0, y: 0, scale: 0, rotation: 240, opacity: 0, duration: dur * 0.85, stagger: 0.025, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_random_scatter_out') { tl.to(paths, { x: (i) => (seeded(i) - 0.5) * 180, y: (i) => (seeded(i + 9) - 0.5) * 180, rotation: (i) => (seeded(i + 3) - 0.5) * 200, opacity: 0, duration: dur * 0.9, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_domino_collapse') { tl.to(paths, { rotationX: 90, y: 24, opacity: 0, duration: dur * 0.72, stagger: { amount: dur * 0.35 }, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_checker_flip_out') { tl.to(paths, { rotationY: (i) => (i % 2 ? 95 : -95), opacity: 0, duration: dur * 0.82, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_diag_eject') { tl.to(paths, { x: 80, y: -80, opacity: 0, duration: dur * 0.78, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_mirror_fold_close') { tl.to(paths, { scaleX: 0, rotationY: -85, opacity: 0, duration: dur * 0.8, stagger: { amount: dur * 0.25, from: 'edges' }, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_ring_peel_out') { tl.to(paths, { scale: 1.8, opacity: 0, duration: dur * 0.78, stagger: { amount: dur * 0.3, from: 'edges' }, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_ribbon_unweave') { tl.to(paths, { x: (i) => (i % 2 ? 90 : -90), opacity: 0, duration: dur * 0.78, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_venetian_exit') { tl.to(paths, { y: (i) => (i % 2 ? 90 : -90), opacity: 0, duration: dur * 0.78, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_origami_hinge_out') { tl.to(paths, { rotation: 90, scale: 0.25, opacity: 0, transformOrigin: '0% 100%', duration: dur * 0.85, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_orbital_eject') { tl.to(paths, { rotation: 120, opacity: 0, transformOrigin: '50% 150%', duration: dur * 0.85, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_pinwheel_scatter') { tl.to(paths, { rotation: -180, scale: 0.2, opacity: 0, duration: dur * 0.82, stagger: 0.03, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_zipper_unzip') { tl.to(paths, { y: (i) => (i % 2 ? -60 : 60), scaleX: 0.5, opacity: 0, duration: dur * 0.8, stagger: 0.04, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_magnetic_pull_out') { tl.to(paths, { scale: 1.45, opacity: 0, duration: dur * 0.82, stagger: 0.02, ease: 'power3.in' }, startAt); return; }
+        if (id === 'out_grid_drift_away') { tl.to(paths, { x: (i) => ((i % 3) - 1) * 60, y: (i) => (Math.floor(i / 3) - 1) * 60, opacity: 0, duration: dur * 0.85, ease: 'power2.in' }, startAt); return; }
       }
 
       const map = {
-        cinema_fade_out: { opacity: 0 },
-        optical_blur_out: { opacity: 0, scale: 1.16, filter: 'blur(26px)' },
-        precision_scale_down: { opacity: 0, scale: 0.5 },
-        horizon_wipe_down: { clipPath: 'inset(0% 0% 100% 0%)', y: 34, opacity: 0.2 },
-        curtain_wipe_left: { clipPath: 'inset(0% 0% 0% 100%)', x: 20 },
-        iris_aperture_close: { clipPath: 'circle(0% at 50% 50%)', scale: 0.88, opacity: 0.3 },
-        diagonal_slice_out: { clipPath: 'polygon(100% 100%, 100% 100%, 100% 100%)', opacity: 0.2 },
-        glass_sink: { opacity: 0, y: 38, filter: 'blur(10px)' },
-        magnetic_pull_out: { opacity: 0, scale: 1.38 },
-        elastic_collapse: { opacity: 0, scale: 0.2 },
-        flip_y_out: { opacity: 0, rotationY: -90, scale: 0.84 },
-        tilt_x_out: { opacity: 0, rotationX: 85, y: -24 },
-        origami_fold: { opacity: 0, rotationX: -65, rotationY: 35, scale: 0.78 },
-        soft_dissolve: { opacity: 0, filter: 'blur(16px)' },
-        compress_exit: { opacity: 0, scaleX: 0.35, scaleY: 0.9 },
-        drop_out: { opacity: 0, y: 80 },
-        pop_vanish: { opacity: 0, scale: 1.28, filter: 'blur(6px)' },
-        shear_exit_left: { opacity: 0, x: -75, skewX: 18 },
-        shear_exit_right: { opacity: 0, x: 75, skewX: -18 },
-        split_gate_close: { clipPath: 'inset(0% 50% 0% 50%)', opacity: 0.3 },
-        corner_close_br: { clipPath: 'inset(100% 0% 0% 100%)', x: 16, y: 16 },
-        corner_close_tl: { clipPath: 'inset(0% 100% 100% 0%)', x: -16, y: -16 },
-        perspective_zoom_out: { opacity: 0, scale: 0.25, rotationX: -25, filter: 'blur(12px)' },
-        roll_out_cw: { opacity: 0, rotation: 180, scale: 0.55 },
-        roll_out_ccw: { opacity: 0, rotation: -180, scale: 0.55 },
-        swing_away: { opacity: 0, rotation: 32, transformOrigin: '50% 0%' },
-        dim_power_down: { opacity: 0, filter: 'brightness(0.15) blur(4px)', scale: 0.95 },
-        ink_evaporate: { opacity: 0, scale: 1.15, filter: 'blur(18px) contrast(1.8)' },
-        shutter_close: { clipPath: 'inset(50% 0% 50% 0%)' },
-        frame_unlock: { opacity: 0, scale: 1.14, filter: 'blur(4px)' },
-        ghost_trail_out: { opacity: 0, x: 32, filter: 'drop-shadow(-18px 0 0 rgba(250,204,21,0.45))' },
-        clean_lift_out: { opacity: 0, y: -28 }
+        out_iris_shrink: { clipPath: 'circle(0% at 50% 50%)', scale: 0.88, opacity: 0.3 },
+        out_diamond_close: { clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)', opacity: 0.2 },
+        out_diag_slice_eject: { clipPath: 'polygon(100% 100%, 100% 100%, 100% 100%)', opacity: 0.2 },
+        out_split_curtain_close: { clipPath: 'inset(0% 50% 0% 50%)', opacity: 0.2 },
+        out_shutter_close: { clipPath: 'circle(0% at 50% 50%)', rotation: 35, opacity: 0.2 },
+        out_horiz_band_close: { clipPath: 'inset(50% 0% 50% 0%)' },
+        out_film_gate_roll: { clipPath: 'inset(0% 0% 100% 0%)', y: -32 },
+        out_corner_close_br: { clipPath: 'inset(100% 0% 0% 100%)', x: 16, y: 16 },
+        out_vignette_fade_close: { clipPath: 'circle(10% at 50% 50%)', opacity: 0 },
+        out_optical_blur_out: { opacity: 0, scale: 1.18, filter: 'blur(26px)' },
+        out_glass_sink: { opacity: 0, y: 38, filter: 'blur(10px)' },
+        out_cinema_fade_out: { opacity: 0 },
+        out_dim_power_down: { opacity: 0, filter: 'brightness(0.15) blur(4px)', scale: 0.94 },
+        out_exposure_blowout: { opacity: 0, filter: 'brightness(3.2) blur(12px)' },
+        out_chromatic_split_out: { opacity: 0, filter: 'drop-shadow(-14px 0 0 #00FFFF) drop-shadow(14px 0 0 #FACC15) blur(6px)' },
+        out_soft_dissolve: { opacity: 0, filter: 'blur(18px)' },
+        out_ghost_trail_out: { opacity: 0, x: 34, filter: 'drop-shadow(-18px 0 0 rgba(250,204,21,0.45))' },
+        out_persp_fold_away: { opacity: 0, rotationY: 95, transformOrigin: '100% 50%' },
+        out_flip_y_out: { opacity: 0, rotationY: -180, scale: 0.7 },
+        out_tilt_x_out: { opacity: 0, rotationX: 85, y: -24 },
+        out_z_dolly_back: { opacity: 0, scale: 0.18, filter: 'blur(12px)' },
+        out_cylindrical_roll: { opacity: 0, rotationX: -90, scaleY: 0.35 },
+        out_gyro_exit: { opacity: 0, rotationX: -120, rotationY: 90, scale: 0.35 },
+        out_card_toss_out: { opacity: 0, x: 90, y: -40, rotation: 28 },
+        out_elastic_collapse: { opacity: 0, scale: 0.15 },
+        out_pop_vanish: { opacity: 0, scale: 1.32, filter: 'blur(6px)' },
+        out_shear_exit_left: { opacity: 0, x: -75, skewX: 20 },
+        out_shear_exit_right: { opacity: 0, x: 75, skewX: -20 },
+        out_roll_out_cw: { opacity: 0, rotation: 180, scale: 0.5 },
+        out_roll_out_ccw: { opacity: 0, rotation: -180, scale: 0.5 },
+        out_swing_away: { opacity: 0, rotation: 34, transformOrigin: '50% 0%' },
+        out_clean_lift_out: { opacity: 0, y: -34 },
+        out_drop_out: { opacity: 0, y: 85 },
+        out_ratchet_exit: { opacity: 0, rotation: 90 },
+        out_compress_exit: { opacity: 0, scaleY: 0.08, scaleX: 1.35 },
+        out_glitch_out: { opacity: 0, x: 26, skewX: -20, filter: 'contrast(2)' },
+        out_rgb_shatter: { opacity: 0, filter: 'drop-shadow(-16px 0 0 #00FFFF) drop-shadow(16px 0 0 #FACC15)' },
+        out_signal_loss: { opacity: 0, scaleY: 0.05, scaleX: 1.6, filter: 'brightness(2.5)' }
       };
 
-      const targetProps = map[id] || map.cinema_fade_out;
-      tl.to(t, { ...targetProps, duration: dur, ease: 'power3.in' }, startAt);
+      const targetProps = map[id] || { opacity: 0 };
+      const customEase = id === 'out_ratchet_exit' ? 'steps(6)' : id === 'out_elastic_collapse' ? 'back.in(1.6)' : 'power3.in';
+      tl.to(t, { ...targetProps, duration: dur, ease: customEase }, startAt);
     }
 
     function buildMasterTimeline(restart = false) {
@@ -1266,9 +1428,7 @@
         addOutPhase(masterTl, state.selectedOut, cursor, state.durOut, state.easing);
         cursor += state.durOut;
       }
-      if (cursor === 0) {
-        masterTl.to({}, { duration: 0.5 }, 0);
-      }
+      if (cursor === 0) masterTl.to({}, { duration: 0.5 }, 0);
 
       updateSegmentUI();
       if (restart) masterTl.progress(0);
@@ -1392,28 +1552,33 @@
 
       grid.innerHTML = '';
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="py-10 text-center text-[12px] text-mut">No matching animations found.</div>`;
+        grid.innerHTML = `<div class="col-span-2 py-12 text-center text-[12px] text-mut">No matching animations found.</div>`;
         return;
       }
 
       filtered.forEach(item => {
         const isActive = item.id === selectedId;
-        const row = document.createElement('div');
-        row.className = `preset-card rounded-xl px-2.5 py-2 flex items-center gap-2.5 cursor-pointer ${isActive ? 'active' : ''}`;
-        row.innerHTML = `
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isActive ? 'bg-[var(--accent)] text-[#0A0A0C]' : 'bg-black/25 text-sec border border-hairline'}">
-            <i class="ph ${item.icon} text-[16px]"></i>
+        const card = document.createElement('div');
+        card.className = `preset-card rounded-xl p-2.5 flex flex-col gap-2 cursor-pointer ${isActive ? 'active' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isActive ? 'bg-[var(--accent)] text-[#09090B]' : 'bg-black/30 text-sec border border-hairline'}">
+              <i class="ph ${item.icon} text-[16px]"></i>
+            </div>
+            <div class="flex items-center gap-1">
+              ${item.svg ? `<span class="text-[9px] font-semibold tracking-wider px-1.5 py-0.5 rounded bg-white/5 border border-hairline text-sec">SVG</span>` : ''}
+              <button data-play class="w-6 h-6 rounded-md flex items-center justify-center text-sec hover:text-[var(--text-primary)] hover:bg-white/10 transition" title="Preview">
+                <i class="ph-fill ph-play text-[10px]"></i>
+              </button>
+            </div>
           </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-[12px] font-medium truncate leading-tight">${item.name}</p>
+          <div class="min-w-0">
+            <p class="text-[11.5px] font-medium truncate leading-snug">${item.name}</p>
             <p class="text-[10px] text-mut truncate mt-0.5">${item.tag}</p>
           </div>
-          <button data-preview-only class="w-7 h-7 rounded-lg flex items-center justify-center text-sec hover:text-[var(--text-primary)] hover:bg-white/10 transition shrink-0" title="Preview animation">
-            <i class="ph-fill ph-play text-[11px]"></i>
-          </button>
         `;
 
-        row.addEventListener('click', () => {
+        card.addEventListener('click', () => {
           if (state.activeCat === 'in') { state.selectedIn = item.id; state.enableIn = true; }
           if (state.activeCat === 'hold') { state.selectedHold = item.id; state.enableHold = true; }
           if (state.activeCat === 'out') { state.selectedOut = item.id; state.enableOut = true; }
@@ -1422,7 +1587,7 @@
           renderPresetGrid();
         });
 
-        grid.appendChild(row);
+        grid.appendChild(card);
       });
     }
 
