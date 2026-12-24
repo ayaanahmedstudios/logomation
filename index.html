@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Logomation</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='24 24 208 208'%3E%3Cpath fill='%23FF3B8D' d='M116,72v48a44,44,0,0,1-44,44H68a4,4,0,0,1-4-4V128a4,4,0,0,1,4-4H72a4,4,0,0,0,4-4V116H48a16,16,0,0,1-16-16V72A16,16,0,0,1,48,56H100A16,16,0,0,1,116,72Zm92-16H156a16,16,0,0,0-16,16v28a16,16,0,0,0,16,16h28v4a4,4,0,0,1-4,4h-4a4,4,0,0,0-4,4v32a4,4,0,0,0,4,4h4a44,44,0,0,0,44-44V72A16,16,0,0,0,208,56Z'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23FF3B8D' transform='translate(0,18)' d='M116,72v48a44,44,0,0,1-44,44H68a4,4,0,0,1-4-4V128a4,4,0,0,1,4-4H72a4,4,0,0,0,4-4V116H48a16,16,0,0,1-16-16V72A16,16,0,0,1,48,56H100A16,16,0,0,1,116,72Zm92-16H156a16,16,0,0,0-16,16v28a16,16,0,0,0,16,16h28v4a4,4,0,0,1-4,4h-4a4,4,0,0,0-4,4v32a4,4,0,0,0,4,4h4a44,44,0,0,0,44-44V72A16,16,0,0,0,208,56Z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,7 +34,7 @@
       --text-primary: #F4F4F5;
       --text-secondary: #A1A1AA;
       --text-muted: #71717A;
-      --accent: #FACC15;
+      --accent: #FF3B8D;
       --checker-a: #18181B;
       --checker-b: #232329;
     }
@@ -116,8 +116,8 @@
     }
     .preset-card.active {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.35);
-      background-color: rgba(250, 204, 21, 0.06);
+      box-shadow: 0 0 0 1px rgba(255, 59, 141, 0.35);
+      background-color: rgba(255, 59, 141, 0.06);
     }
 
     .filter-pill {
@@ -347,15 +347,15 @@
               <span>Build In</span>
             </button>
             <button data-phase-toggle="hold" class="phase-pill-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-bg border border-hairline text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition">
-              <span id="toggleBarHold" class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+              <span id="toggleBarHold" class="w-2 h-2 rounded-full bg-[#FF3B8D]"></span>
               <span>Hold</span>
             </button>
             <button data-phase-toggle="inplace" class="phase-pill-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-bg border border-hairline text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition">
-              <span id="toggleBarInplace" class="w-2 h-2 rounded-full bg-[#A78BFA]"></span>
+              <span id="toggleBarInplace" class="w-2 h-2 rounded-full bg-[#FF3B8D]"></span>
               <span>In Place</span>
             </button>
             <button data-phase-toggle="out" class="phase-pill-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-bg border border-hairline text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition">
-              <span id="toggleBarOut" class="w-2 h-2 rounded-full bg-[#FB7185]"></span>
+              <span id="toggleBarOut" class="w-2 h-2 rounded-full bg-[#FF3B8D]"></span>
               <span>Build Out</span>
             </button>
           </div>
@@ -364,14 +364,14 @@
 
         <div id="timelineTrack" class="relative h-8 rounded-lg surface-bg border border-hairline overflow-hidden cursor-pointer flex">
           <div id="segDelay" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 border-r border-hairline text-mut" style="background: rgba(255,255,255,0.04);">DELAY</div>
-          <div id="segIn" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 border-r border-hairline text-[#FACC15]" style="background: rgba(250,204,21,0.14);">IN</div>
-          <div id="segHold" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 border-r border-hairline text-[#38BDF8]" style="background: rgba(56,189,248,0.12);">HOLD</div>
-          <div id="segInplace" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 border-r border-hairline text-[#A78BFA]" style="background: rgba(167,139,250,0.12);">IN PLACE</div>
-          <div id="segOut" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 text-[#FB7185]" style="background: rgba(251,113,133,0.14);">OUT</div>
+          <div id="segIn" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 border-r border-hairline text-[#FF3B8D]" style="background: rgba(255,59,141,0.14);">IN</div>
+          <div id="segHold" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 border-r border-hairline text-[#FF3B8D]" style="background: rgba(255,59,141,0.12);">HOLD</div>
+          <div id="segInplace" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 border-r border-hairline text-[#FF3B8D]" style="background: rgba(255,59,141,0.12);">IN PLACE</div>
+          <div id="segOut" class="h-full flex items-center justify-center text-[9.5px] font-semibold tracking-wider truncate px-1 text-[#FF3B8D]" style="background: rgba(255,59,141,0.14);">OUT</div>
           <div id="divIn" class="seg-divider hidden" data-div="in"></div>
           <div id="divHold" class="seg-divider hidden" data-div="hold"></div>
           <div id="divInplace" class="seg-divider hidden" data-div="inplace"></div>
-          <div id="playhead" class="absolute top-0 bottom-0 w-[2px] bg-[var(--accent)] pointer-events-none z-20 shadow-[0_0_8px_rgba(250,204,21,0.65)]" style="left: 0%;">
+          <div id="playhead" class="absolute top-0 bottom-0 w-[2px] bg-[var(--accent)] pointer-events-none z-20 shadow-[0_0_8px_rgba(255,59,141,0.65)]" style="left: 0%;">
             <div class="absolute -top-0.5 -left-[4px] w-[10px] h-[5px] rounded-b-sm bg-[var(--accent)]"></div>
           </div>
         </div>
@@ -422,28 +422,28 @@
           </div>
           <div id="wrapDurIn">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[12px] text-sec flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#FACC15]"></span>Build In</span>
+              <span class="text-[12px] text-sec flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#FF3B8D]"></span>Build In</span>
               <span id="valDurIn" class="text-[11px] tabular text-mut">1.2s</span>
             </div>
             <input id="sliderDurIn" type="range" min="0.1" max="10" step="0.1" value="1.2" class="studio-slider" />
           </div>
           <div id="wrapDurHold">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[12px] text-sec flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>Settled Hold</span>
+              <span class="text-[12px] text-sec flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#FF3B8D]"></span>Settled Hold</span>
               <span id="valDurHold" class="text-[11px] tabular text-mut">1.0s</span>
             </div>
             <input id="sliderDurHold" type="range" min="0.1" max="10" step="0.1" value="1.0" class="studio-slider" />
           </div>
           <div id="wrapDurInplace">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[12px] text-sec flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#A78BFA]"></span>In Place</span>
+              <span class="text-[12px] text-sec flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#FF3B8D]"></span>In Place</span>
               <span id="valDurInplace" class="text-[11px] tabular text-mut">1.8s</span>
             </div>
             <input id="sliderDurInplace" type="range" min="0.1" max="10" step="0.1" value="1.8" class="studio-slider" />
           </div>
           <div id="wrapDurOut">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[12px] text-sec flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#FB7185]"></span>Build Out</span>
+              <span class="text-[12px] text-sec flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#FF3B8D]"></span>Build Out</span>
               <span id="valDurOut" class="text-[11px] tabular text-mut">0.9s</span>
             </div>
             <input id="sliderDurOut" type="range" min="0.1" max="10" step="0.1" value="0.9" class="studio-slider" />
@@ -478,10 +478,10 @@
               <line x1="16" y1="84" x2="144" y2="84" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
               <line x1="16" y1="16" x2="16" y2="84" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
               <line x1="16" y1="84" x2="144" y2="16" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 3" />
-              <line id="bezierArm1" x1="16" y1="84" x2="44" y2="16" stroke="rgba(250,204,21,0.55)" stroke-width="1.2" />
-              <line id="bezierArm2" x1="144" y1="16" x2="62" y2="16" stroke="rgba(250,204,21,0.55)" stroke-width="1.2" />
-              <path id="bezierPath" d="M 16 84 C 44 16, 62 16, 144 16" fill="none" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round" />
-              <circle id="bezierP1" cx="44" cy="16" r="4.5" fill="#FACC15" stroke="#09090B" stroke-width="1.5" class="cursor-grab" />
+              <line id="bezierArm1" x1="16" y1="84" x2="44" y2="16" stroke="rgba(255,59,141,0.55)" stroke-width="1.2" />
+              <line id="bezierArm2" x1="144" y1="16" x2="62" y2="16" stroke="rgba(255,59,141,0.55)" stroke-width="1.2" />
+              <path id="bezierPath" d="M 16 84 C 44 16, 62 16, 144 16" fill="none" stroke="#FF3B8D" stroke-width="2.2" stroke-linecap="round" />
+              <circle id="bezierP1" cx="44" cy="16" r="4.5" fill="#FF3B8D" stroke="#09090B" stroke-width="1.5" class="cursor-grab" />
               <circle id="bezierP2" cx="62" cy="16" r="4.5" fill="#F4F4F5" stroke="#09090B" stroke-width="1.5" class="cursor-grab" />
             </svg>
           </div>
@@ -524,8 +524,8 @@
             <span class="text-[12px] text-sec">Color Tint / Override</span>
             <div class="flex items-center gap-2">
               <label class="w-6 h-6 rounded-md border border-hairline overflow-hidden cursor-pointer relative flex items-center justify-center surface-bg">
-                <span id="tintPreviewDot" class="w-4 h-4 rounded-sm" style="background:#FACC15;"></span>
-                <input id="logoTintPicker" type="color" value="#FACC15" class="absolute inset-0 opacity-0 cursor-pointer" />
+                <span id="tintPreviewDot" class="w-4 h-4 rounded-sm" style="background:#FF3B8D;"></span>
+                <input id="logoTintPicker" type="color" value="#FF3B8D" class="absolute inset-0 opacity-0 cursor-pointer" />
               </label>
               <button id="toggleTint" class="phase-toggle"></button>
             </div>
@@ -564,7 +564,7 @@
             <button data-bg="#18181B" class="bg-swatch h-7 rounded-lg border border-hairline" style="background:#18181B;"></button>
             <button data-bg="#FFFFFF" class="bg-swatch h-7 rounded-lg border border-hairline" style="background:#FFFFFF;"></button>
             <button data-bg="#F4F4F5" class="bg-swatch h-7 rounded-lg border border-hairline" style="background:#F4F4F5;"></button>
-            <button data-bg="#FACC15" class="bg-swatch h-7 rounded-lg border border-hairline" style="background:#FACC15;"></button>
+            <button data-bg="#FF3B8D" class="bg-swatch h-7 rounded-lg border border-hairline" style="background:#FF3B8D;"></button>
             <button data-bg="#00B140" class="bg-swatch h-7 rounded-lg border border-hairline" style="background:#00B140;"></button>
             <button data-bg="#0047BB" class="bg-swatch h-7 rounded-lg border border-hairline" style="background:#0047BB;"></button>
             <label class="col-span-2 h-7 rounded-lg border border-hairline surface-bg surface-hover cursor-pointer relative flex items-center justify-center gap-1 text-[10.5px] text-sec">
@@ -840,7 +840,7 @@
       rotation: 0,
       opacity: 100,
       tintEnabled: false,
-      tintColor: '#FACC15',
+      tintColor: '#FF3B8D',
       shadowEnabled: false,
       shadowBlur: 18,
       shadowOpacity: 55,
@@ -1767,7 +1767,7 @@
         case 'ipGlow': {
           const b = 8 + Math.abs(Math.sin(p * Math.PI * 2)) * (cfg.blur || 22);
           ctx.save();
-          ctx.shadowColor = state.tintEnabled ? state.tintColor : 'rgba(250,204,21,0.75)';
+          ctx.shadowColor = state.tintEnabled ? state.tintColor : 'rgba(255,59,141,0.75)';
           ctx.shadowBlur = b;
           ctx.drawImage(bmp, -dw / 2, -dh / 2, dw, dh);
           ctx.restore();
@@ -1868,7 +1868,7 @@
           drawLogoCentered(ctx, bmp, dw, dh);
           const y = -dh / 2 + p * dh;
           ctx.save();
-          ctx.fillStyle = 'rgba(250,204,21,0.55)';
+          ctx.fillStyle = 'rgba(255,59,141,0.55)';
           ctx.fillRect(-dw * 0.6, y - 2, dw * 1.2, 4);
           ctx.restore();
           return;
@@ -1890,7 +1890,7 @@
         case 'ipRadar': {
           drawLogoCentered(ctx, bmp, dw, dh);
           ctx.save();
-          ctx.strokeStyle = 'rgba(250,204,21,0.55)';
+          ctx.strokeStyle = 'rgba(255,59,141,0.55)';
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(0, 0, safeRadius(Math.max(dw, dh) * (0.25 + p * 0.55)), 0, Math.PI * 2);
@@ -1920,7 +1920,7 @@
         case 'ipHalo': {
           drawLogoCentered(ctx, bmp, dw, dh);
           ctx.save();
-          ctx.strokeStyle = 'rgba(250,204,21,0.5)';
+          ctx.strokeStyle = 'rgba(255,59,141,0.5)';
           ctx.lineWidth = 2;
           ctx.globalAlpha = safeAlpha(1 - p);
           const r = safeRadius(Math.max(dw, dh) * (0.35 + p * 0.5));
@@ -2045,7 +2045,7 @@
       const dummy = document.createElement('canvas');
       dummy.width = 64; dummy.height = 64;
       const dx = dummy.getContext('2d');
-      dx.fillStyle = '#FACC15';
+      dx.fillStyle = '#FF3B8D';
       dx.fillRect(10, 10, 44, 44);
 
       const savedBmp = state.logoBitmap;
@@ -2098,10 +2098,10 @@
       const badge = document.getElementById('auditBadgeText');
       const btn = document.getElementById('btnAuditAll');
       badge.textContent = `${passed}/${all.length} OK`;
-      btn.classList.toggle('border-[#22C55E]', passed === all.length);
-      btn.classList.toggle('text-[#22C55E]', passed === all.length);
-      btn.classList.toggle('border-[#FB7185]', passed !== all.length);
-      btn.classList.toggle('text-[#FB7185]', passed !== all.length);
+      btn.classList.toggle('border-[#FF3B8D]', passed === all.length);
+      btn.classList.toggle('text-[#FF3B8D]', passed === all.length);
+      btn.classList.toggle('border-[#FF3B8D]', passed !== all.length);
+      btn.classList.toggle('text-[#FF3B8D]', passed !== all.length);
       showToast(`Audit: ${passed}/${all.length} presets verified`);
     }
 
