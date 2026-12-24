@@ -241,6 +241,9 @@
     </div>
 
     <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btnShortcuts" title="Shortcuts (?)" class="w-7 h-7 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center text-sec hover:text-[var(--text-primary)] transition">
+        <i class="ph ph-question text-[14px]"></i>
+      </button>
       <button id="btnFocusExport" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold bg-[var(--accent)] text-[#09090B] hover:brightness-95 transition">
         <i class="ph ph-export text-[13px]"></i>
         <span>Export</span>
@@ -261,29 +264,36 @@
   </div>
 
   <main class="flex-1 flex min-h-0 overflow-hidden">
-
-    <aside id="panelAnimate" class="mobile-hidden lg:flex flex-col w-full lg:w-[292px] shrink-0 border-r panel-bg min-h-0 transition-all duration-150">
+    <aside id="panelAnimate" class="mobile-hidden lg:flex flex-col w-full lg:w-[296px] shrink-0 border-r panel-bg min-h-0 transition-all duration-150">
       <div class="px-3 pt-3 pb-2.5 border-b border-hairline space-y-2.5">
         <div class="grid grid-cols-3 gap-1 p-0.5 rounded-lg surface-bg border border-hairline">
           <button data-cat="in" class="cat-tab-btn py-1.5 rounded-md text-[11px] font-medium transition bg-[var(--bg-panel)] text-[var(--text-primary)] flex items-center justify-center gap-1">
             <span>In</span>
-            <span class="text-[9.5px] tabular text-mut">90</span>
+            <span id="countCatIn" class="text-[9.5px] tabular text-mut">105</span>
           </button>
           <button data-cat="inplace" class="cat-tab-btn py-1.5 rounded-md text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition flex items-center justify-center gap-1">
             <span>In Place</span>
-            <span class="text-[9.5px] tabular text-mut">60</span>
+            <span id="countCatInplace" class="text-[9.5px] tabular text-mut">80</span>
           </button>
           <button data-cat="out" class="cat-tab-btn py-1.5 rounded-md text-[11px] font-medium text-sec hover:text-[var(--text-primary)] transition flex items-center justify-center gap-1">
             <span>Out</span>
-            <span class="text-[9.5px] tabular text-mut">60</span>
+            <span id="countCatOut" class="text-[9.5px] tabular text-mut">80</span>
           </button>
         </div>
 
-        <div class="relative">
-          <i class="ph ph-magnifying-glass text-[12.5px] text-mut absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="presetSearch" type="text" placeholder="Search 210 presets (/)" class="w-full surface-bg border border-hairline rounded-lg pl-7 pr-6 py-1.5 text-[11.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] transition" />
-          <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-mut hover:text-[var(--text-primary)]">
-            <i class="ph ph-x text-[11px]"></i>
+        <div class="flex items-center gap-1.5">
+          <div class="relative flex-1">
+            <i class="ph ph-magnifying-glass text-[12.5px] text-mut absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="presetSearch" type="text" placeholder="Search 265 presets (/)" class="w-full surface-bg border border-hairline rounded-lg pl-7 pr-6 py-1.5 text-[11.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] transition" />
+            <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-mut hover:text-[var(--text-primary)]">
+              <i class="ph ph-x text-[11px]"></i>
+            </button>
+          </div>
+          <button id="btnFavFilter" title="Favorites Only" class="w-8 h-8 rounded-lg surface-bg border border-hairline surface-hover flex items-center justify-center text-sec hover:text-[var(--text-primary)] transition shrink-0">
+            <i class="ph ph-star text-[13px]"></i>
+          </button>
+          <button id="btnSvgFilter" title="SVG Only" class="px-2 h-8 rounded-lg surface-bg border border-hairline surface-hover text-[10px] font-semibold text-sec hover:text-[var(--text-primary)] transition shrink-0">
+            SVG
           </button>
         </div>
 
@@ -333,6 +343,28 @@
       </div>
 
       <div class="shrink-0 px-4 sm:px-5 py-3 border-t panel-bg space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button data-phase-toggle="in" class="phase-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-bg border border-hairline text-[10.5px] font-medium text-sec hover:text-[var(--text-primary)] transition">
+              <span id="pillDotIn" class="w-1.5 h-1.5 rounded-full bg-[#FF3B8D]"></span>
+              <span>In</span>
+            </button>
+            <button data-phase-toggle="hold" class="phase-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-bg border border-hairline text-[10.5px] font-medium text-sec hover:text-[var(--text-primary)] transition">
+              <span id="pillDotHold" class="w-1.5 h-1.5 rounded-full bg-white/70"></span>
+              <span>Hold</span>
+            </button>
+            <button data-phase-toggle="inplace" class="phase-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-bg border border-hairline text-[10.5px] font-medium text-sec hover:text-[var(--text-primary)] transition">
+              <span id="pillDotInplace" class="w-1.5 h-1.5 rounded-full bg-[#60A5FA]"></span>
+              <span>In Place</span>
+            </button>
+            <button data-phase-toggle="out" class="phase-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-bg border border-hairline text-[10.5px] font-medium text-sec hover:text-[var(--text-primary)] transition">
+              <span id="pillDotOut" class="w-1.5 h-1.5 rounded-full bg-[#A78BFA]"></span>
+              <span>Out</span>
+            </button>
+          </div>
+          <span id="activePhaseBadge" class="text-[10px] text-mut tabular">4 active</span>
+        </div>
+
         <div id="timelineTrack" class="relative h-6 rounded-md surface-bg border border-hairline overflow-hidden cursor-pointer flex">
           <div id="segDelay" class="h-full flex items-center justify-center text-[9px] font-medium tracking-wider truncate px-1 border-r border-hairline text-mut" style="background: rgba(255,255,255,0.03);">DELAY</div>
           <div id="segIn" class="h-full flex items-center justify-center text-[9px] font-semibold tracking-wider truncate px-1 border-r border-hairline text-[#FF3B8D]" style="background: rgba(255,59,141,0.16);">IN</div>
@@ -354,6 +386,12 @@
             </button>
             <button id="btnReplay" title="Restart (R)" class="w-7 h-7 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center transition">
               <i class="ph ph-arrow-counter-clockwise text-[12px]"></i>
+            </button>
+            <button id="btnStepBack" title="Step Back 1 Frame (Left Arrow)" class="w-7 h-7 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+              <i class="ph ph-skip-back text-[12px]"></i>
+            </button>
+            <button id="btnStepFwd" title="Step Forward 1 Frame (Right Arrow)" class="w-7 h-7 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+              <i class="ph ph-skip-forward text-[12px]"></i>
             </button>
             <button id="btnLoop" title="Toggle Loop" class="px-2.5 h-7 rounded-full surface-bg border border-[var(--accent)] text-[var(--accent)] text-[10.5px] font-medium flex items-center gap-1 transition">
               <i class="ph ph-repeat text-[12px]"></i>
@@ -598,25 +636,48 @@
             <i class="ph ph-download-simple text-[14px]"></i>
             <span id="exportBtnLabel">Export Video</span>
           </button>
+
           <div id="exportProgressWrap" class="hidden p-3 rounded-xl surface-bg border border-hairline space-y-2">
             <div class="flex items-center justify-between text-[10.5px]">
-              <span id="exportStatusText" class="text-sec tabular">Rendering</span>
+              <span id="exportStatusText" class="text-sec tabular">Rendering 0/0</span>
               <span id="exportPctText" class="tabular text-mut">0%</span>
             </div>
             <div class="w-full h-1.5 rounded-full bg-black/40 overflow-hidden">
               <div id="exportProgressBar" class="h-full bg-[var(--accent)] rounded-full transition-all duration-75" style="width: 0%;"></div>
             </div>
-            <button id="btnCancelExport" class="w-full py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[10.5px] text-sec transition">Cancel</button>
+            <button id="btnCancelExport" class="w-full py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[10.5px] text-sec hover:text-[var(--text-primary)] transition">
+              Cancel Export
+            </button>
           </div>
         </div>
       </div>
     </aside>
   </main>
 
+  <div id="shortcutsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl panel-bg border border-hairline shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between">
+        <h3 class="text-[13.5px] font-semibold">Keyboard Shortcuts</h3>
+        <button id="btnCloseShortcuts" class="w-7 h-7 rounded-full surface-bg border border-hairline surface-hover flex items-center justify-center transition">
+          <i class="ph ph-x text-[13px]"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-2.5 text-[12px]">
+        <div class="flex items-center justify-between"><span class="text-sec">Play / Pause</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">Space</kbd></div>
+        <div class="flex items-center justify-between"><span class="text-sec">Restart</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">R</kbd></div>
+        <div class="flex items-center justify-between"><span class="text-sec">Step 1 Frame</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">Left / Right</kbd></div>
+        <div class="flex items-center justify-between"><span class="text-sec">Step 10 Frames</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">Shift + Arrows</kbd></div>
+        <div class="flex items-center justify-between"><span class="text-sec">Search Presets</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">/</kbd></div>
+        <div class="flex items-center justify-between"><span class="text-sec">Shortcuts</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">?</kbd></div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-[var(--text-primary)] text-[#09090B] text-[11.5px] font-semibold shadow-xl opacity-0 translate-y-2 transition-all duration-200"></div>
 
   <script>
     const TAG_ICONS = {
+      'None': 'ph-prohibit',
       'Draw': 'ph-pen-nib',
       'Morph': 'ph-bezier-curve',
       'Stagger': 'ph-stack',
@@ -727,25 +788,25 @@
         list.push({ id: `in_kin_${i}`, name, tag: 'Kinetic', engine: 'kinetic', cfg: { mode, tx, ty, s0, rot } });
       });
 
-      const optSpecs = [
-        ['Focus Pull Sharp', 'Optical', 'blur', 22, 1.18, 1.0],
-        ['Luminance Flare Bloom', 'Optical', 'bloom', 16, 0.92, 2.5],
-        ['Chromatic Split In', 'Optical', 'rgb', 14, 1.0, 1.0],
-        ['Specular Sheen Sweep', 'Optical', 'sheen', 0, 1.0, 1.0],
-        ['Contrast Punch In', 'Optical', 'contrast', 8, 1.05, 1.8],
-        ['Saturation Bloom', 'Optical', 'sat', 6, 0.95, 1.0],
-        ['Gaussian Mist In', 'Optical', 'blur', 30, 0.85, 1.0],
-        ['Liquid Displacement', 'Morph', 'disp', 26, 1.0, 1.0],
-        ['Turbulence Settle', 'Morph', 'disp', 40, 1.04, 1.0],
-        ['Organic Warp In', 'Morph', 'warp', 18, 0.92, 1.0],
-        ['Elastic Skew Morph', 'Morph', 'skew', 0.5, 0.9, 1.0],
-        ['Wave Ripple Morph', 'Glitch', 'wave', 16, 1.0, 1.0],
-        ['Digital Glitch Lock', 'Glitch', 'glitch', 22, 1.0, 1.0],
-        ['CRT Power-On Beam', 'Glitch', 'crt', 0, 1.0, 1.0],
-        ['Scanline Sync In', 'Glitch', 'scan', 12, 1.0, 1.0]
+      const extraIn = [
+        ['Starburst Iris Open', 'Clip & Mask', 'clip', { mode: 'diamond', dir: 1 }],
+        ['Pentagon Aperture Open', 'Clip & Mask', 'clip', { mode: 'hex', dir: 1 }],
+        ['Split Curtain H', 'Clip & Mask', 'clip', { mode: 'slitH', dir: 1 }],
+        ['Split Curtain V', 'Clip & Mask', 'clip', { mode: 'slitV', dir: 1 }],
+        ['Laser Draw Fast', 'Draw', 'draw', { mode: 'laser', dir: 1 }],
+        ['Neon Blueprint Draw', 'Draw', 'draw', { mode: 'neon', dir: 1 }],
+        ['Calligraphy Thick Draw', 'Draw', 'draw', { mode: 'callig', dir: 1 }],
+        ['Dotted Line Trace', 'Draw', 'draw', { mode: 'dotted', dir: 1 }],
+        ['Double Trace Sweep', 'Draw', 'draw', { mode: 'double', dir: 1 }],
+        ['Elastic Pop Overshoot', 'Kinetic', 'kinetic', { mode: 'overshoot', tx: 0, ty: 0, s0: 0.25, rot: 0 }],
+        ['Swing Hinge Left', 'Kinetic', 'kinetic', { mode: 'pivot', tx: -0.2, ty: 0, s0: 0.9, rot: -0.6 }],
+        ['Swing Hinge Right', 'Kinetic', 'kinetic', { mode: 'pivot', tx: 0.2, ty: 0, s0: 0.9, rot: 0.6 }],
+        ['Liquid Morph Soft', 'Morph', 'optical', { mode: 'disp', amp: 18, s0: 1, b0: 1 }],
+        ['Chromatic Pop In', 'Optical', 'optical', { mode: 'rgb', amp: 20, s0: 0.95, b0: 1 }],
+        ['Hologram Sync Lock', 'Glitch', 'optical', { mode: 'glitch', amp: 32, s0: 1, b0: 1 }]
       ];
-      optSpecs.forEach(([name, tag, mode, amp, s0, b0], i) => {
-        list.push({ id: `in_opt_${i}`, name, tag, engine: 'optical', cfg: { mode, amp, s0, b0 } });
+      extraIn.forEach(([name, tag, engine, cfg], i) => {
+        list.push({ id: `in_ext_${i}`, name, tag, engine, cfg });
       });
       return list;
     }
@@ -817,6 +878,31 @@
       specs.forEach(([name, tag, mode, a, b], i) => {
         list.push({ id: `ip_${i}`, name, tag, engine: 'inplace', cfg: { mode, a, b } });
       });
+      const extraIp = [
+        ['Slow Pendulum Wide', 'Kinetic', 'sway', 0.24, 0],
+        ['Crisp Clock Tick', 'Kinetic', 'tick', 0.22, 0],
+        ['Subtle Heartbeat', 'Kinetic', 'beat', 0.08, 0],
+        ['Figure-8 Wide', 'Kinetic', 'fig8', 0.11, 0.08],
+        ['Orbit Reverse Loop', 'Kinetic', 'orbit', -0.07, 0],
+        ['Outline Dash Fast', 'Draw', 'dash', 2.8, 0],
+        ['Outline Dash Reverse', 'Draw', 'dash', -2.4, 0],
+        ['Stroke Width Deep', 'Draw', 'strokeW', 4.2, 0],
+        ['Part Wave Y Wide', 'Stagger', 'partWaveY', 0.14, 0],
+        ['Part Wave X Wide', 'Stagger', 'partWaveX', 0.14, 0],
+        ['Part Radial Wide', 'Stagger', 'partRadial', 0.11, 0],
+        ['Part Scale Subtle', 'Stagger', 'partScale', 0.09, 0],
+        ['Part Fade Slow', 'Stagger', 'partFade', 0.3, 0],
+        ['Part Rotate Gentle', 'Stagger', 'partRot', 0.12, 0],
+        ['Specular Flash Pulse', 'Optical', 'bright', 0.75, 0],
+        ['Hue Cycle Wide', 'Optical', 'hue', 90, 0],
+        ['Focus Pulse Subtle', 'Optical', 'blur', 3, 0],
+        ['Liquid Ripple Soft', 'Morph', 'disp', 7, 0],
+        ['Glitch Stutter Micro', 'Glitch', 'glitch', 18, 0],
+        ['Hologram Flicker Fast', 'Glitch', 'flicker', 2.4, 0]
+      ];
+      extraIp.forEach(([name, tag, mode, a, b], i) => {
+        list.push({ id: `ip_ext_${i}`, name, tag, engine: 'inplace', cfg: { mode, a, b } });
+      });
       return list;
     }
 
@@ -887,13 +973,44 @@
       specs.forEach(([name, tag, engine, mode, amp], i) => {
         list.push({ id: `out_${i}`, name, tag, engine, cfg: { mode, dir: amp, dist: amp, amp, tx: typeof amp === 'number' ? amp : 0, ty: mode === 'sink' ? amp : 0, s0: mode === 'scale' ? amp : 1, rot: mode === 'spin' ? amp : 0 } });
       });
+      const extraOut = [
+        ['Slow Stroke Erase', 'Draw', 'draw', 'seq', -1],
+        ['Dashed Reverse Out', 'Draw', 'draw', 'dash', -1],
+        ['Blueprint Fade Out', 'Draw', 'draw', 'dotted', 1],
+        ['Double Trace Exit', 'Draw', 'draw', 'double', 1],
+        ['Neon Burn Out', 'Draw', 'draw', 'neon', -1],
+        ['Radial Burst Wide', 'Stagger', 'stagger', 'radial', 1.4],
+        ['Drop Fall Fast', 'Stagger', 'stagger', 'drop', 1.3],
+        ['Rise Float Away', 'Stagger', 'stagger', 'rise', 1.3],
+        ['Spiral Drain Fast', 'Stagger', 'stagger', 'spiral', 1.6],
+        ['Zipper Split Wide', 'Stagger', 'stagger', 'zipH', 1.4],
+        ['Iris Snap Close', 'Clip & Mask', 'clip', 'circle', -1],
+        ['Slit Shut Center', 'Clip & Mask', 'clip', 'slitH', 1],
+        ['Blinds Collapse V', 'Clip & Mask', 'clip', 'blindsV', 1],
+        ['Diagonal Slash Out', 'Clip & Mask', 'clip', 'diag', -1],
+        ['Zoom Pop Vanish', 'Kinetic', 'kinetic', 'scale', 1.85],
+        ['Shrink Spin Away', 'Kinetic', 'kinetic', 'spin', -2.2],
+        ['Focus Melt Heavy', 'Optical', 'optical', 'blur', 36],
+        ['Flare Whiteout', 'Optical', 'optical', 'bloom', 28],
+        ['Liquid Melt Out', 'Morph', 'optical', 'disp', 56],
+        ['Glitch Shred Out', 'Glitch', 'optical', 'glitch', 42]
+      ];
+      extraOut.forEach(([name, tag, engine, mode, amp], i) => {
+        list.push({ id: `out_ext_${i}`, name, tag, engine, cfg: { mode, dir: amp, dist: amp, amp, tx: typeof amp === 'number' ? amp : 0, ty: mode === 'sink' ? amp : 0, s0: mode === 'scale' ? amp : 1, rot: mode === 'spin' ? amp : 0 } });
+      });
       return list;
     }
 
+    const NONE_PRESETS = {
+      in: { id: 'in_none', name: 'None', tag: 'None', engine: 'none', svg: true, cfg: {} },
+      inplace: { id: 'ip_none', name: 'None', tag: 'None', engine: 'none', svg: true, cfg: {} },
+      out: { id: 'out_none', name: 'None', tag: 'None', engine: 'none', svg: true, cfg: {} }
+    };
+
     const PRESETS = {
-      in: buildInPresets(),
-      inplace: buildInplacePresets(),
-      out: buildOutPresets()
+      in: [NONE_PRESETS.in, ...buildInPresets()],
+      inplace: [NONE_PRESETS.inplace, ...buildInplacePresets()],
+      out: [NONE_PRESETS.out, ...buildOutPresets()]
     };
     const ALL_MAP = new Map();
     [...PRESETS.in, ...PRESETS.inplace, ...PRESETS.out].forEach(p => ALL_MAP.set(p.id, p));
@@ -939,15 +1056,15 @@
       bezier: [0.22, 1.0, 0.36, 1.0],
       fps: 30,
       exportFormat: 'webm',
-      loop: true,
-      isPlaying: true,
-      currentTime: 0,
-      selectedIn: PRESETS.in[0].id,
-      selectedInplace: PRESETS.inplace[0].id,
-      selectedOut: PRESETS.out[0].id,
+      selectedIn: PRESETS.in[1].id,
+      selectedInplace: PRESETS.inplace[1].id,
+      selectedOut: PRESETS.out[1].id,
       activeCat: 'in',
       activeTag: 'All',
       searchQuery: '',
+      favOnly: false,
+      svgOnly: false,
+      favorites: new Set(),
       isExporting: false,
       cancelExportFlag: false
     };
@@ -1018,10 +1135,10 @@
 
     function getTotalDuration() {
       let total = state.preDelay;
-      if (state.enableIn) total += state.durIn;
+      if (state.enableIn && state.selectedIn !== 'in_none') total += state.durIn;
       if (state.enableHold) total += state.durHold;
-      if (state.enableInplace) total += state.durInplace;
-      if (state.enableOut) total += state.durOut;
+      if (state.enableInplace && state.selectedInplace !== 'ip_none') total += state.durInplace;
+      if (state.enableOut && state.selectedOut !== 'out_none') total += state.durOut;
       return Math.max(0.1, total);
     }
 
@@ -1544,7 +1661,10 @@
     function getPhaseAtTime(time) {
       let cursor = state.preDelay;
       if (time < cursor) return { phase: 'delay', p: 0 };
-      if (state.enableIn) {
+      const inOn = state.enableIn && state.selectedIn !== 'in_none';
+      const ipOn = state.enableInplace && state.selectedInplace !== 'ip_none';
+      const outOn = state.enableOut && state.selectedOut !== 'out_none';
+      if (inOn) {
         if (time <= cursor + state.durIn) return { phase: 'in', p: clamp((time - cursor) / Math.max(0.01, state.durIn), 0, 1) };
         cursor += state.durIn;
       }
@@ -1552,11 +1672,11 @@
         if (time <= cursor + state.durHold) return { phase: 'hold', p: 1 };
         cursor += state.durHold;
       }
-      if (state.enableInplace) {
+      if (ipOn) {
         if (time <= cursor + state.durInplace) return { phase: 'inplace', p: clamp((time - cursor) / Math.max(0.01, state.durInplace), 0, 1) };
         cursor += state.durInplace;
       }
-      if (state.enableOut) {
+      if (outOn) {
         const outStart = getTotalDuration() - state.durOut;
         if (time >= outStart) return { phase: 'out', p: clamp((time - outStart) / Math.max(0.01, state.durOut), 0, 1) };
       }
@@ -1768,36 +1888,48 @@
       const segInplace = document.getElementById('segInplace');
       const segOut = document.getElementById('segOut');
 
+      const inOn = state.enableIn && state.selectedIn !== 'in_none';
+      const ipOn = state.enableInplace && state.selectedInplace !== 'ip_none';
+      const outOn = state.enableOut && state.selectedOut !== 'out_none';
+
       segDelay.style.display = state.preDelay > 0 ? 'flex' : 'none';
-      segIn.style.display = state.enableIn ? 'flex' : 'none';
+      segIn.style.display = inOn ? 'flex' : 'none';
       segHold.style.display = state.enableHold ? 'flex' : 'none';
-      segInplace.style.display = state.enableInplace ? 'flex' : 'none';
-      segOut.style.display = state.enableOut ? 'flex' : 'none';
+      segInplace.style.display = ipOn ? 'flex' : 'none';
+      segOut.style.display = outOn ? 'flex' : 'none';
 
       if (state.preDelay > 0) segDelay.style.width = `${(state.preDelay / total) * 100}%`;
-      if (state.enableIn) segIn.style.width = `${(state.durIn / total) * 100}%`;
+      if (inOn) segIn.style.width = `${(state.durIn / total) * 100}%`;
       if (state.enableHold) segHold.style.width = `${(state.durHold / total) * 100}%`;
-      if (state.enableInplace) segInplace.style.width = `${(state.durInplace / total) * 100}%`;
-      if (state.enableOut) segOut.style.width = `${(state.durOut / total) * 100}%`;
+      if (ipOn) segInplace.style.width = `${(state.durInplace / total) * 100}%`;
+      if (outOn) segOut.style.width = `${(state.durOut / total) * 100}%`;
 
       let acc = state.preDelay;
       const divIn = document.getElementById('divIn');
       const divHold = document.getElementById('divHold');
       const divInplace = document.getElementById('divInplace');
-      if (state.enableIn && (state.enableHold || state.enableInplace || state.enableOut)) {
+      if (inOn && (state.enableHold || ipOn || outOn)) {
         acc += state.durIn; divIn.style.left = `${(acc / total) * 100}%`; divIn.classList.remove('hidden');
       } else divIn.classList.add('hidden');
-      if (state.enableHold && (state.enableInplace || state.enableOut)) {
+      if (state.enableHold && (ipOn || outOn)) {
         acc += state.durHold; divHold.style.left = `${(acc / total) * 100}%`; divHold.classList.remove('hidden');
       } else divHold.classList.add('hidden');
-      if (state.enableInplace && state.enableOut) {
+      if (ipOn && outOn) {
         acc += state.durInplace; divInplace.style.left = `${(acc / total) * 100}%`; divInplace.classList.remove('hidden');
       } else divInplace.classList.add('hidden');
 
-      document.getElementById('dotPhaseIn').style.opacity = state.enableIn ? '1' : '0.25';
+      document.getElementById('dotPhaseIn').style.opacity = inOn ? '1' : '0.25';
       document.getElementById('dotPhaseHold').style.opacity = state.enableHold ? '1' : '0.25';
-      document.getElementById('dotPhaseInplace').style.opacity = state.enableInplace ? '1' : '0.25';
-      document.getElementById('dotPhaseOut').style.opacity = state.enableOut ? '1' : '0.25';
+      document.getElementById('dotPhaseInplace').style.opacity = ipOn ? '1' : '0.25';
+      document.getElementById('dotPhaseOut').style.opacity = outOn ? '1' : '0.25';
+
+      document.getElementById('pillDotIn').style.opacity = inOn ? '1' : '0.25';
+      document.getElementById('pillDotHold').style.opacity = state.enableHold ? '1' : '0.25';
+      document.getElementById('pillDotInplace').style.opacity = ipOn ? '1' : '0.25';
+      document.getElementById('pillDotOut').style.opacity = outOn ? '1' : '0.25';
+
+      const activeCount = [inOn, state.enableHold, ipOn, outOn].filter(Boolean).length;
+      document.getElementById('activePhaseBadge').textContent = activeCount === 0 ? 'Static logo' : `${activeCount} active`;
 
       const { w, h } = getCanvasDims();
       document.getElementById('exportMetaReadout').textContent = `${w}x${h} · ${state.fps} fps · ${total.toFixed(2)}s`;
@@ -1859,6 +1991,9 @@
       const rawList = PRESETS[state.activeCat];
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = rawList.filter(p => {
+        if (p.engine === 'none') return true;
+        if (state.favOnly && !state.favorites.has(p.id)) return false;
+        if (state.svgOnly && p.tag !== 'Draw' && p.tag !== 'Stagger' && p.tag !== 'Morph') return false;
         const matchTag = state.activeTag === 'All' || p.tag === state.activeTag;
         const matchQ = !q || p.name.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q);
         return matchTag && matchQ;
@@ -1872,25 +2007,44 @@
       const frag = document.createDocumentFragment();
       filtered.forEach(item => {
         const isActive = item.id === selectedId;
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = `preset-row w-full rounded-lg px-2.5 py-2 flex items-center gap-2.5 text-left ${isActive ? 'active' : ''}`;
+        const isFav = state.favorites.has(item.id);
+        const row = document.createElement('div');
+        row.className = `preset-row w-full rounded-lg px-2.5 py-2 flex items-center gap-2.5 text-left cursor-pointer ${isActive ? 'active' : ''}`;
         row.innerHTML = `
           <div class="w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${isActive ? 'bg-[var(--accent)] text-[#09090B]' : 'surface-bg text-sec border border-hairline'}">
             <i class="ph ${TAG_ICONS[item.tag] || 'ph-sparkle'} text-[13px]"></i>
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-[11.5px] font-medium truncate leading-tight ${isActive ? 'text-[var(--text-primary)]' : 'text-[var(--text-primary)]/90'}">${item.name}</p>
-            <p class="text-[9.5px] text-mut truncate mt-0.5">${item.tag}</p>
+            <p class="text-[9.5px] text-mut truncate mt-0.5">${item.engine === 'none' ? 'Disable this phase' : item.tag}</p>
           </div>
-          ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></span>' : ''}
+          ${item.engine === 'none' ? '' : `<button data-fav class="w-6 h-6 rounded flex items-center justify-center ${isFav ? 'text-[var(--accent)]' : 'text-mut hover:text-[var(--text-primary)]'} transition shrink-0" title="Favorite"><i class="${isFav ? 'ph-fill' : 'ph'} ph-star text-[12px]"></i></button>`}
         `;
+        const favBtn = row.querySelector('[data-fav]');
+        if (favBtn) {
+          favBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            if (state.favorites.has(item.id)) state.favorites.delete(item.id);
+            else state.favorites.add(item.id);
+            renderPresetList();
+          });
+        }
         row.addEventListener('click', () => {
-          if (state.activeCat === 'in') { state.selectedIn = item.id; state.enableIn = true; }
-          if (state.activeCat === 'inplace') { state.selectedInplace = item.id; state.enableInplace = true; }
-          if (state.activeCat === 'out') { state.selectedOut = item.id; state.enableOut = true; }
+          if (state.activeCat === 'in') {
+            state.selectedIn = item.id;
+            state.enableIn = item.id !== 'in_none';
+          }
+          if (state.activeCat === 'inplace') {
+            state.selectedInplace = item.id;
+            state.enableInplace = item.id !== 'ip_none';
+          }
+          if (state.activeCat === 'out') {
+            state.selectedOut = item.id;
+            state.enableOut = item.id !== 'out_none';
+          }
           updateSegmentUI();
-          previewPhase(state.activeCat);
+          if (item.engine === 'none') renderCurrentStage();
+          else previewPhase(state.activeCat);
           renderPresetList();
         });
         frag.appendChild(row);
@@ -2359,6 +2513,29 @@
 
     document.getElementById('btnPlayPause').addEventListener('click', togglePlayPause);
     document.getElementById('btnReplay').addEventListener('click', restartPlayback);
+    document.getElementById('btnStepBack').addEventListener('click', () => stepFrame(-1));
+    document.getElementById('btnStepFwd').addEventListener('click', () => stepFrame(1));
+    document.getElementById('btnFavFilter').addEventListener('click', e => {
+      state.favOnly = !state.favOnly;
+      e.currentTarget.classList.toggle('border-[var(--accent)]', state.favOnly);
+      e.currentTarget.classList.toggle('text-[var(--accent)]', state.favOnly);
+      renderPresetList();
+    });
+    document.getElementById('btnSvgFilter').addEventListener('click', e => {
+      state.svgOnly = !state.svgOnly;
+      e.currentTarget.classList.toggle('border-[var(--accent)]', state.svgOnly);
+      e.currentTarget.classList.toggle('text-[var(--accent)]', state.svgOnly);
+      renderPresetList();
+    });
+    const shortcutsModal = document.getElementById('shortcutsModal');
+    document.getElementById('btnShortcuts').addEventListener('click', () => shortcutsModal.classList.toggle('hidden'));
+    document.getElementById('btnCloseShortcuts').addEventListener('click', () => shortcutsModal.classList.add('hidden'));
+    shortcutsModal.addEventListener('click', e => { if (e.target === shortcutsModal) shortcutsModal.classList.add('hidden'); });
+    window.addEventListener('keydown', e => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === '?') { e.preventDefault(); shortcutsModal.classList.toggle('hidden'); }
+    });
     document.getElementById('btnLoop').addEventListener('click', e => {
       state.loop = !state.loop;
       e.currentTarget.classList.toggle('border-[var(--accent)]', state.loop);
