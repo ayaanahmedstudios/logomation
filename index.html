@@ -190,12 +190,11 @@
     #liveSvgHost svg {
       width: 100%;
       height: 100%;
-      overflow: visible;
+      overflow: hidden;
     }
     #liveSvgHost svg * {
       transform-box: fill-box;
       transform-origin: center center;
-      vector-effect: non-scaling-stroke;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -1312,12 +1311,13 @@
           }
         } catch (err) {}
         const origFill = el.getAttribute('fill') || '#F4F4F5';
-        const origStroke = el.getAttribute('stroke') || (origFill !== 'none' ? origFill : '#F4F4F5');
+        const origStroke = el.getAttribute('stroke') || '';
+        const hasNativeStroke = Boolean(origStroke && origStroke !== 'none');
         const origSw = parseFloat(el.getAttribute('stroke-width')) || Math.max(1.4, Math.min(box.w, box.h) * 0.02);
         parts.push({
           idx, el, len, cx, cy,
           angle: Math.atan2(cy - scy, cx - scx),
-          origFill, origStroke, origSw
+          origFill, origStroke: hasNativeStroke ? origStroke : (origFill !== 'none' ? origFill : '#F4F4F5'), hasNativeStroke, origSw
         });
       });
       state.svgEl = clone;
@@ -1421,13 +1421,14 @@
         el.style.transform = '';
         el.style.opacity = '';
         el.style.fillOpacity = '';
+        el.style.clipPath = '';
         el.style.strokeDasharray = '';
         el.style.strokeDashoffset = '';
         el.style.strokeWidth = '';
         el.style.strokeOpacity = '';
         if (state.tintEnabled) {
           if (part.origFill !== 'none') el.style.fill = state.tintColor;
-          el.style.stroke = state.tintColor;
+          el.style.stroke = part.hasNativeStroke ? state.tintColor : 'none';
         } else {
           el.style.fill = '';
           el.style.stroke = '';
@@ -1621,7 +1622,7 @@
       let hostClip = '';
       let hostFilter = state.shadowEnabled ? `drop-shadow(0 6px ${state.shadowBlur}px rgba(0,0,0,${safeAlpha(state.shadowOpacity / 100)}))` : '';
       if (state.svgEl) {
-        state.svgEl.style.overflow = (phase === 'in' || phase === 'out') ? 'visible' : 'hidden';
+        state.svgEl.style.overflow = 'hidden';
       }
 
       const preset = phase === 'in'
@@ -1654,42 +1655,48 @@
           let lp = clamp((ep - start) / seg, 0, 1);
           if (isOut) lp = 1 - lp;
 
-          const col = state.tintEnabled ? state.tintColor : part.origStroke;
-          el.style.stroke = col;
-          if (mode === 'dash' || mode === 'dotted' || mode === 'chalk') {
-            const dLen = mode === 'dotted' ? '2 7' : mode === 'chalk' ? '6 4 2 4' : '12 7';
-            el.style.strokeDasharray = dLen;
-            el.style.strokeDashoffset = `${((1 - lp) * 140 * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.min(2.2, Math.max(1, part.origSw)).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.72) / 0.28, 0, 1).toFixed(3)}`;
-            el.style.strokeOpacity = `${clamp(0.15 + lp * 0.85, 0, 1).toFixed(3)}`;
-          } else if (mode === 'alt') {
-            const altDir = idx % 2 === 0 ? 1 : -1;
-            el.style.strokeDasharray = `${part.len} ${part.len}`;
-            el.style.strokeDashoffset = `${((1 - lp) * part.len * altDir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.min(2, Math.max(1, part.origSw)).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.75) / 0.25, 0, 1).toFixed(3)}`;
-          } else if (mode === 'double') {
-            el.style.strokeDasharray = `${part.len} ${part.len}`;
-            el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.min(2.6, part.origSw * (1 + Math.sin(lp * Math.PI) * 0.65)).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.75) / 0.25, 0, 1).toFixed(3)}`;
-          } else if (mode === 'weight' || mode === 'callig') {
-            el.style.strokeDasharray = `${part.len} ${part.len}`;
-            el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.min(2.4, part.origSw * (0.5 + lp * 1.1)).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.78) / 0.22, 0, 1).toFixed(3)}`;
-          } else if (mode === 'neon' || mode === 'laser') {
-            el.style.strokeDasharray = `${part.len} ${part.len}`;
-            el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.min(2.2, Math.max(1.2, part.origSw)).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.82) / 0.18, 0, 1).toFixed(3)}`;
-            hostFilter = `drop-shadow(0 0 ${(4 + (1 - lp) * 6).toFixed(1)}px ${col})`;
+          if (part.hasNativeStroke) {
+            const col = state.tintEnabled ? state.tintColor : part.origStroke;
+            el.style.stroke = col;
+            el.style.strokeWidth = `${part.origSw.toFixed(2)}`;
+            el.style.strokeOpacity = `${clamp(lp * 1.4, 0, 1).toFixed(3)}`;
+            if (mode === 'dash' || mode === 'dotted' || mode === 'chalk') {
+              const dLen = mode === 'dotted' ? '2 7' : mode === 'chalk' ? '6 4 2 4' : '12 7';
+              el.style.strokeDasharray = dLen;
+              el.style.strokeDashoffset = `${((1 - lp) * 140 * dir).toFixed(2)}`;
+            } else if (mode === 'alt') {
+              const altDir = idx % 2 === 0 ? 1 : -1;
+              el.style.strokeDasharray = `${part.len} ${part.len}`;
+              el.style.strokeDashoffset = `${((1 - lp) * part.len * altDir).toFixed(2)}`;
+            } else {
+              el.style.strokeDasharray = `${part.len} ${part.len}`;
+              el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
+            }
+            el.style.fillOpacity = `${clamp((lp - 0.35) / 0.65, 0, 1).toFixed(3)}`;
           } else {
-            el.style.strokeDasharray = `${part.len} ${part.len}`;
-            el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.min(2, Math.max(1, cfg.thin ? part.origSw * 0.75 : part.origSw)).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.74) / 0.26, 0, 1).toFixed(3)}`;
+            el.style.stroke = 'none';
+            el.style.strokeOpacity = '0';
+            el.style.strokeWidth = '0';
+            const invP = ((1 - lp) * 100).toFixed(2);
+            if (mode === 'dash' || mode === 'dotted' || mode === 'chalk') {
+              el.style.clipPath = `inset(0 ${invP}% 0 0)`;
+              el.style.opacity = `${clamp(lp * 1.25, 0, 1).toFixed(3)}`;
+            } else if (mode === 'alt') {
+              el.style.clipPath = idx % 2 === 0 ? `inset(0 ${invP}% 0 0)` : `inset(0 0 0 ${invP}%)`;
+              el.style.opacity = `${clamp(lp * 1.2, 0, 1).toFixed(3)}`;
+            } else if (mode === 'weight' || mode === 'callig') {
+              el.style.clipPath = `inset(${invP}% 0 0 0)`;
+              el.style.transform = `scale(${(0.92 + 0.08 * lp).toFixed(3)})`;
+              el.style.opacity = `${clamp(lp * 1.3, 0, 1).toFixed(3)}`;
+            } else if (mode === 'neon' || mode === 'laser') {
+              const col = state.tintEnabled ? state.tintColor : part.origFill;
+              el.style.clipPath = `inset(0 ${invP}% 0 0)`;
+              el.style.opacity = `${clamp(lp * 1.3, 0, 1).toFixed(3)}`;
+              hostFilter = `drop-shadow(0 0 ${((1 - lp) * 6).toFixed(1)}px ${col})`;
+            } else {
+              el.style.clipPath = dir >= 0 ? `inset(0 ${invP}% 0 0)` : `inset(0 0 0 ${invP}%)`;
+              el.style.opacity = `${clamp(lp * 1.3, 0, 1).toFixed(3)}`;
+            }
           }
         });
       } else if (eng === 'fx') {
