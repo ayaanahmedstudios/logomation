@@ -195,6 +195,9 @@
     #liveSvgHost svg * {
       transform-box: fill-box;
       transform-origin: center center;
+      vector-effect: non-scaling-stroke;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     #fxLayer {
       position: absolute;
@@ -1259,10 +1262,10 @@
       }
       const f = document.createElementNS(ns, 'filter');
       f.setAttribute('id', 'lmFilter');
-      f.setAttribute('x', '-30%');
-      f.setAttribute('y', '-30%');
-      f.setAttribute('width', '160%');
-      f.setAttribute('height', '160%');
+      f.setAttribute('x', '-15%');
+      f.setAttribute('y', '-15%');
+      f.setAttribute('width', '130%');
+      f.setAttribute('height', '130%');
 
       const turb = document.createElementNS(ns, 'feTurbulence');
       turb.setAttribute('type', 'fractalNoise');
@@ -1617,6 +1620,9 @@
       let hostTx = 0, hostTy = 0, hostRot = 0, hostSx = 1, hostSy = 1, hostSkx = 0, hostOp = 1;
       let hostClip = '';
       let hostFilter = state.shadowEnabled ? `drop-shadow(0 6px ${state.shadowBlur}px rgba(0,0,0,${safeAlpha(state.shadowOpacity / 100)}))` : '';
+      if (state.svgEl) {
+        state.svgEl.style.overflow = (phase === 'in' || phase === 'out') ? 'visible' : 'hidden';
+      }
 
       const preset = phase === 'in'
         ? ALL_PRESET_MAP.get(state.selectedIn)
@@ -1653,37 +1659,37 @@
           if (mode === 'dash' || mode === 'dotted' || mode === 'chalk') {
             const dLen = mode === 'dotted' ? '2 7' : mode === 'chalk' ? '6 4 2 4' : '12 7';
             el.style.strokeDasharray = dLen;
-            el.style.strokeDashoffset = `${((1 - lp) * 180 * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.max(1.2, part.origSw).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.65) / 0.35, 0, 1).toFixed(3)}`;
+            el.style.strokeDashoffset = `${((1 - lp) * 140 * dir).toFixed(2)}`;
+            el.style.strokeWidth = `${Math.min(2.2, Math.max(1, part.origSw)).toFixed(2)}`;
+            el.style.fillOpacity = `${clamp((lp - 0.72) / 0.28, 0, 1).toFixed(3)}`;
             el.style.strokeOpacity = `${clamp(0.15 + lp * 0.85, 0, 1).toFixed(3)}`;
           } else if (mode === 'alt') {
             const altDir = idx % 2 === 0 ? 1 : -1;
             el.style.strokeDasharray = `${part.len} ${part.len}`;
             el.style.strokeDashoffset = `${((1 - lp) * part.len * altDir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.max(1.2, part.origSw).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.72) / 0.28, 0, 1).toFixed(3)}`;
+            el.style.strokeWidth = `${Math.min(2, Math.max(1, part.origSw)).toFixed(2)}`;
+            el.style.fillOpacity = `${clamp((lp - 0.75) / 0.25, 0, 1).toFixed(3)}`;
           } else if (mode === 'double') {
             el.style.strokeDasharray = `${part.len} ${part.len}`;
             el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${(part.origSw * (1 + Math.sin(lp * Math.PI) * 1.4)).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.72) / 0.28, 0, 1).toFixed(3)}`;
+            el.style.strokeWidth = `${Math.min(2.6, part.origSw * (1 + Math.sin(lp * Math.PI) * 0.65)).toFixed(2)}`;
+            el.style.fillOpacity = `${clamp((lp - 0.75) / 0.25, 0, 1).toFixed(3)}`;
           } else if (mode === 'weight' || mode === 'callig') {
             el.style.strokeDasharray = `${part.len} ${part.len}`;
             el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${(part.origSw * (0.4 + lp * 1.6)).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.75) / 0.25, 0, 1).toFixed(3)}`;
+            el.style.strokeWidth = `${Math.min(2.4, part.origSw * (0.5 + lp * 1.1)).toFixed(2)}`;
+            el.style.fillOpacity = `${clamp((lp - 0.78) / 0.22, 0, 1).toFixed(3)}`;
           } else if (mode === 'neon' || mode === 'laser') {
             el.style.strokeDasharray = `${part.len} ${part.len}`;
             el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.max(1.5, part.origSw * 1.2).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.8) / 0.2, 0, 1).toFixed(3)}`;
-            hostFilter = `drop-shadow(0 0 ${(6 + (1 - lp) * 10).toFixed(1)}px ${col})`;
+            el.style.strokeWidth = `${Math.min(2.2, Math.max(1.2, part.origSw)).toFixed(2)}`;
+            el.style.fillOpacity = `${clamp((lp - 0.82) / 0.18, 0, 1).toFixed(3)}`;
+            hostFilter = `drop-shadow(0 0 ${(4 + (1 - lp) * 6).toFixed(1)}px ${col})`;
           } else {
             el.style.strokeDasharray = `${part.len} ${part.len}`;
             el.style.strokeDashoffset = `${((1 - lp) * part.len * dir).toFixed(2)}`;
-            el.style.strokeWidth = `${Math.max(1.2, cfg.thin ? part.origSw * 0.75 : part.origSw).toFixed(2)}`;
-            el.style.fillOpacity = `${clamp((lp - 0.7) / 0.3, 0, 1).toFixed(3)}`;
+            el.style.strokeWidth = `${Math.min(2, Math.max(1, cfg.thin ? part.origSw * 0.75 : part.origSw)).toFixed(2)}`;
+            el.style.fillOpacity = `${clamp((lp - 0.74) / 0.26, 0, 1).toFixed(3)}`;
           }
         });
       } else if (eng === 'fx') {
@@ -1861,11 +1867,11 @@
         } else if (m === 'disp' || m === 'wave' || m === 'dispRgb' || m === 'inkBloom') {
           if (state.filterRefs) {
             if (cfg.freq) state.filterRefs.turb.setAttribute('baseFrequency', cfg.freq);
-            state.filterRefs.disp.setAttribute('scale', ((cfg.amp || 20) * outInv).toFixed(1));
+            state.filterRefs.disp.setAttribute('scale', (Math.min(12, cfg.amp || 10) * outInv).toFixed(1));
             hostFilter = m === 'dispRgb'
-              ? `url(#lmFilter) drop-shadow(${(-10*outInv).toFixed(1)}px 0 0 rgba(255,59,141,0.65)) drop-shadow(${(10*outInv).toFixed(1)}px 0 0 rgba(56,189,248,0.65))`
+              ? `url(#lmFilter) drop-shadow(${(-6*outInv).toFixed(1)}px 0 0 rgba(255,59,141,0.55)) drop-shadow(${(6*outInv).toFixed(1)}px 0 0 rgba(56,189,248,0.55))`
               : m === 'inkBloom'
-                ? `url(#lmFilter) blur(${(6 * outInv).toFixed(1)}px) contrast(${(1 + outInv * 2).toFixed(2)})`
+                ? `url(#lmFilter) blur(${(4 * outInv).toFixed(1)}px) contrast(${(1 + outInv * 1.4).toFixed(2)})`
                 : 'url(#lmFilter)';
           }
           hostOp = inv;
@@ -1970,9 +1976,9 @@
         } else if (m === 'disp' || m === 'inkPulse' || m === 'dispRgbLoop') {
           if (state.filterRefs) {
             if (typeof cfg.b === 'string') state.filterRefs.turb.setAttribute('baseFrequency', cfg.b);
-            state.filterRefs.disp.setAttribute('scale', (Math.abs(Math.sin(a)) * (cfg.a || 12)).toFixed(1));
+            state.filterRefs.disp.setAttribute('scale', (Math.abs(Math.sin(a)) * Math.min(8, cfg.a || 6)).toFixed(1));
             hostFilter = m === 'dispRgbLoop'
-              ? `url(#lmFilter) drop-shadow(${(-6*Math.sin(a)).toFixed(1)}px 0 0 rgba(255,59,141,0.6)) drop-shadow(${(6*Math.sin(a)).toFixed(1)}px 0 0 rgba(56,189,248,0.6))`
+              ? `url(#lmFilter) drop-shadow(${(-4*Math.sin(a)).toFixed(1)}px 0 0 rgba(255,59,141,0.55)) drop-shadow(${(4*Math.sin(a)).toFixed(1)}px 0 0 rgba(56,189,248,0.55))`
               : 'url(#lmFilter)';
           }
         } else if (m === 'iris') hostClip = `circle(${(42 + Math.sin(a) * 14).toFixed(1)}% at 50% 50%)`;
