@@ -667,6 +667,7 @@
         <div class="flex items-center justify-between"><span class="text-sec">Restart</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">R</kbd></div>
         <div class="flex items-center justify-between"><span class="text-sec">Step 1 Frame</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">Left / Right</kbd></div>
         <div class="flex items-center justify-between"><span class="text-sec">Step 10 Frames</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">Shift + Arrows</kbd></div>
+        <div class="flex items-center justify-between"><span class="text-sec">Cycle Animations</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">Up / Down</kbd></div>
         <div class="flex items-center justify-between"><span class="text-sec">Search Presets</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">/</kbd></div>
         <div class="flex items-center justify-between"><span class="text-sec">Shortcuts</span><kbd class="px-2 py-0.5 rounded surface-bg border border-hairline tabular">?</kbd></div>
       </div>
@@ -1135,10 +1136,10 @@
 
     function getTotalDuration() {
       let total = state.preDelay;
-      if (state.enableIn && state.selectedIn !== 'in_none') total += state.durIn;
+      if (state.enableIn) total += state.durIn;
       if (state.enableHold) total += state.durHold;
-      if (state.enableInplace && state.selectedInplace !== 'ip_none') total += state.durInplace;
-      if (state.enableOut && state.selectedOut !== 'out_none') total += state.durOut;
+      if (state.enableInplace) total += state.durInplace;
+      if (state.enableOut) total += state.durOut;
       return Math.max(0.1, total);
     }
 
@@ -1661,10 +1662,7 @@
     function getPhaseAtTime(time) {
       let cursor = state.preDelay;
       if (time < cursor) return { phase: 'delay', p: 0 };
-      const inOn = state.enableIn && state.selectedIn !== 'in_none';
-      const ipOn = state.enableInplace && state.selectedInplace !== 'ip_none';
-      const outOn = state.enableOut && state.selectedOut !== 'out_none';
-      if (inOn) {
+      if (state.enableIn) {
         if (time <= cursor + state.durIn) return { phase: 'in', p: clamp((time - cursor) / Math.max(0.01, state.durIn), 0, 1) };
         cursor += state.durIn;
       }
@@ -1672,11 +1670,11 @@
         if (time <= cursor + state.durHold) return { phase: 'hold', p: 1 };
         cursor += state.durHold;
       }
-      if (ipOn) {
+      if (state.enableInplace) {
         if (time <= cursor + state.durInplace) return { phase: 'inplace', p: clamp((time - cursor) / Math.max(0.01, state.durInplace), 0, 1) };
         cursor += state.durInplace;
       }
-      if (outOn) {
+      if (state.enableOut) {
         const outStart = getTotalDuration() - state.durOut;
         if (time >= outStart) return { phase: 'out', p: clamp((time - outStart) / Math.max(0.01, state.durOut), 0, 1) };
       }
@@ -1888,15 +1886,25 @@
       const segInplace = document.getElementById('segInplace');
       const segOut = document.getElementById('segOut');
 
-      const inOn = state.enableIn && state.selectedIn !== 'in_none';
-      const ipOn = state.enableInplace && state.selectedInplace !== 'ip_none';
-      const outOn = state.enableOut && state.selectedOut !== 'out_none';
+      const inOn = state.enableIn;
+      const ipOn = state.enableInplace;
+      const outOn = state.enableOut;
+      const inNull = state.selectedIn === 'in_none';
+      const ipNull = state.selectedInplace === 'ip_none';
+      const outNull = state.selectedOut === 'out_none';
 
       segDelay.style.display = state.preDelay > 0 ? 'flex' : 'none';
       segIn.style.display = inOn ? 'flex' : 'none';
       segHold.style.display = state.enableHold ? 'flex' : 'none';
       segInplace.style.display = ipOn ? 'flex' : 'none';
       segOut.style.display = outOn ? 'flex' : 'none';
+
+      segIn.style.opacity = inNull ? '0.42' : '1';
+      segInplace.style.opacity = ipNull ? '0.42' : '1';
+      segOut.style.opacity = outNull ? '0.42' : '1';
+      segIn.textContent = inNull ? 'IN (NONE)' : 'IN';
+      segInplace.textContent = ipNull ? 'IN PLACE (NONE)' : 'IN PLACE';
+      segOut.textContent = outNull ? 'OUT (NONE)' : 'OUT';
 
       if (state.preDelay > 0) segDelay.style.width = `${(state.preDelay / total) * 100}%`;
       if (inOn) segIn.style.width = `${(state.durIn / total) * 100}%`;
@@ -1946,51 +1954,13 @@
 
     function updatePlayPauseIcon() {
       document.getElementById('playPauseIcon').className = state.isPlaying ? 'ph-fill ph-pause text-[12px]' : 'ph-fill ph-play text-[12px] ml-0.5';
+      return Math.max(0, getTotalDuration() - state.durOut);
     }
 
-    function togglePlayPause() {
-      if (!state.hasLogo) { showToast('Upload a logo first'); return; }
-      state.isPlaying = !state.isPlaying;
-      if (state.isPlaying && state.currentTime >= getTotalDuration() - 0.001) state.currentTime = 0;
-      updatePlayPauseIcon();
-    }
-
-    function restartPlayback() {
-      if (!state.hasLogo) return;
-      state.isPlaying = true;
-      state.currentTime = 0;
-      updatePlayPauseIcon();
-      renderCurrentStage();
-    }
-
-    function stepFrame(dir, mult = 1) {
-      if (!state.hasLogo) return;
-      state.isPlaying = false;
-      updatePlayPauseIcon();
-      state.currentTime = clamp(state.currentTime + dir * mult * (1 / state.fps), 0, getTotalDuration());
-      renderCurrentStage();
-    }
-
-    function previewPhase(phase) {
-      if (!state.hasLogo) return;
-      state.isPlaying = true;
-      updatePlayPauseIcon();
-      let start = state.preDelay;
-      if (phase === 'inplace') {
-        if (state.enableIn) start += state.durIn;
-        if (state.enableHold) start += state.durHold;
-      } else if (phase === 'out') {
-        start = Math.max(0, getTotalDuration() - state.durOut);
-      }
-      state.currentTime = start;
-      renderCurrentStage();
-    }
-
-    function renderPresetList() {
-      const container = document.getElementById('presetList');
+    function getFilteredPresets() {
       const rawList = PRESETS[state.activeCat];
       const q = state.searchQuery.trim().toLowerCase();
-      const filtered = rawList.filter(p => {
+      return rawList.filter(p => {
         if (p.engine === 'none') return true;
         if (state.favOnly && !state.favorites.has(p.id)) return false;
         if (state.svgOnly && p.tag !== 'Draw' && p.tag !== 'Stagger' && p.tag !== 'Morph') return false;
@@ -1998,6 +1968,44 @@
         const matchQ = !q || p.name.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q);
         return matchTag && matchQ;
       });
+    }
+
+    function selectPreset(item, scrollIntoView = false) {
+      if (state.activeCat === 'in') {
+        state.selectedIn = item.id;
+        state.enableIn = true;
+      }
+      if (state.activeCat === 'inplace') {
+        state.selectedInplace = item.id;
+        state.enableInplace = true;
+      }
+      if (state.activeCat === 'out') {
+        state.selectedOut = item.id;
+        state.enableOut = true;
+      }
+      updateSegmentUI();
+      if (item.engine === 'none') renderCurrentStage();
+      else previewPhase(state.activeCat);
+      renderPresetList();
+      if (scrollIntoView) {
+        const activeRow = document.querySelector('#presetList .preset-row.active');
+        if (activeRow) activeRow.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function cyclePreset(dir) {
+      const list = getFilteredPresets();
+      if (!list.length) return;
+      const selectedId = state.activeCat === 'in' ? state.selectedIn : state.activeCat === 'inplace' ? state.selectedInplace : state.selectedOut;
+      let idx = list.findIndex(p => p.id === selectedId);
+      if (idx === -1) idx = dir > 0 ? 0 : list.length - 1;
+      else idx = (idx + dir + list.length) % list.length;
+      selectPreset(list[idx], true);
+    }
+
+    function renderPresetList() {
+      const container = document.getElementById('presetList');
+      const filtered = getFilteredPresets();
       const selectedId = state.activeCat === 'in' ? state.selectedIn : state.activeCat === 'inplace' ? state.selectedInplace : state.selectedOut;
       container.innerHTML = '';
       if (filtered.length === 0) {
@@ -2016,7 +2024,7 @@
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-[11.5px] font-medium truncate leading-tight ${isActive ? 'text-[var(--text-primary)]' : 'text-[var(--text-primary)]/90'}">${item.name}</p>
-            <p class="text-[9.5px] text-mut truncate mt-0.5">${item.engine === 'none' ? 'Disable this phase' : item.tag}</p>
+            <p class="text-[9.5px] text-mut truncate mt-0.5">${item.engine === 'none' ? 'Empty shell (no effect)' : item.tag}</p>
           </div>
           ${item.engine === 'none' ? '' : `<button data-fav class="w-6 h-6 rounded flex items-center justify-center ${isFav ? 'text-[var(--accent)]' : 'text-mut hover:text-[var(--text-primary)]'} transition shrink-0" title="Favorite"><i class="${isFav ? 'ph-fill' : 'ph'} ph-star text-[12px]"></i></button>`}
         `;
@@ -2030,22 +2038,7 @@
           });
         }
         row.addEventListener('click', () => {
-          if (state.activeCat === 'in') {
-            state.selectedIn = item.id;
-            state.enableIn = item.id !== 'in_none';
-          }
-          if (state.activeCat === 'inplace') {
-            state.selectedInplace = item.id;
-            state.enableInplace = item.id !== 'ip_none';
-          }
-          if (state.activeCat === 'out') {
-            state.selectedOut = item.id;
-            state.enableOut = item.id !== 'out_none';
-          }
-          updateSegmentUI();
-          if (item.engine === 'none') renderCurrentStage();
-          else previewPhase(state.activeCat);
-          renderPresetList();
+          selectPreset(item, false);
         });
         frag.appendChild(row);
       });
@@ -2660,6 +2653,8 @@
       else if (e.key === 'r' || e.key === 'R') restartPlayback();
       else if (e.key === 'ArrowLeft') { e.preventDefault(); stepFrame(-1, e.shiftKey ? 10 : 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepFrame(1, e.shiftKey ? 10 : 1); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); cyclePreset(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); cyclePreset(-1); }
       else if (e.key === '/') { e.preventDefault(); presetSearch.focus(); }
     });
 
