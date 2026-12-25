@@ -1954,7 +1954,44 @@
 
     function updatePlayPauseIcon() {
       document.getElementById('playPauseIcon').className = state.isPlaying ? 'ph-fill ph-pause text-[12px]' : 'ph-fill ph-play text-[12px] ml-0.5';
-      return Math.max(0, getTotalDuration() - state.durOut);
+    }
+
+    function togglePlayPause() {
+      if (!state.hasLogo) { showToast('Upload a logo first'); return; }
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying && state.currentTime >= getTotalDuration() - 0.001) state.currentTime = 0;
+      updatePlayPauseIcon();
+    }
+
+    function restartPlayback() {
+      if (!state.hasLogo) return;
+      state.isPlaying = true;
+      state.currentTime = 0;
+      updatePlayPauseIcon();
+      renderCurrentStage();
+    }
+
+    function stepFrame(dir, mult = 1) {
+      if (!state.hasLogo) return;
+      state.isPlaying = false;
+      updatePlayPauseIcon();
+      state.currentTime = clamp(state.currentTime + dir * mult * (1 / state.fps), 0, getTotalDuration());
+      renderCurrentStage();
+    }
+
+    function previewPhase(phase) {
+      if (!state.hasLogo) return;
+      state.isPlaying = true;
+      updatePlayPauseIcon();
+      let start = state.preDelay;
+      if (phase === 'inplace') {
+        if (state.enableIn) start += state.durIn;
+        if (state.enableHold) start += state.durHold;
+      } else if (phase === 'out') {
+        start = Math.max(0, getTotalDuration() - state.durOut);
+      }
+      state.currentTime = start;
+      renderCurrentStage();
     }
 
     function getFilteredPresets() {
